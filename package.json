@@ -1,0 +1,54 @@
+{
+  "name": "physique-2cps",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "check:i18n": "npx vite-node scripts/check-i18n.ts",
+    "emulators": "firebase emulators:start",
+    "test:rules": "firebase emulators:exec --only firestore,auth \"vitest run tests/firestore.rules.test.ts\"",
+    "migrate:modules": "npx vite-node scripts/migrate-modules.ts"
+  },
+  "dependencies": {
+    "firebase": "^13.4.0",
+    "framer-motion": "^11.11.17",
+    "katex": "^0.19.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-katex": "^3.1.0",
+    "react-router-dom": "^7.18.7",
+    "zustand": "^5.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "@types/katex": "^0.16.7",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/react-katex": "^3.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^9.15.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "firebase-admin": "^14.5.1",
+    "firebase-tools": "^15.38.1",
+    "globals": "^15.12.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "~5.6.3",
+    "typescript-eslint": "^8.15.0",
+    "vite": "^5.4.11",
+    "vite-plugin-pwa": "^0.20.5",
+    "vitest": "^2.1.5"
+  },
+  "overrides": {
+    "@grpc/grpc-js": "^1.14.7",
+    "katex": "^0.19.1"
+  }
+}

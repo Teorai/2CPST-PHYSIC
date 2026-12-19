@@ -1,0 +1,62 @@
+[
+  {
+    "file": "Chapitre 3 physique.pdf",
+    "pages": 10,
+    "extractedChars": 9,
+    "ocrNeeded": true
+  },
+  {
+    "file": "Corrigé-Type de l'examen-13-05-2025 (1).pdf",
+    "pages": 2,
+    "extractedChars": 3172,
+    "ocrNeeded": false
+  },
+  {
+    "file": "Cour chapitre 2.pdf",
+    "pages": 7,
+    "extractedChars": 6,
+    "ocrNeeded": true
+  },
+  {
+    "file": "Cour chapitre 4.pdf",
+    "pages": 10,
+    "extractedChars": 9,
+    "ocrNeeded": true
+  },
+  {
+    "file": "Cour chapitre 5 (1).pdf",
+    "pages": 11,
+    "extractedChars": 10,
+    "ocrNeeded": true
+  },
+  {
+    "file": "exam2023.pdf",
+    "pages": 2,
+    "extractedChars": 23,
+    "ocrNeeded": true
+  },
+  {
+    "file": "Examen 2026-15-05-2026.pdf",
+    "pages": 2,
+    "extractedChars": 3778,
+    "ocrNeeded": false
+  },
+  {
+    "file": "Examen-Physique 4.pdf",
+    "pages": 2,
+    "extractedChars": 4415,
+    "ocrNeeded": false
+  },
+  {
+    "file": "Final Exam answer key of physics 4 (1).pdf",
+    "pages": 2,
+    "extractedChars": 2856,
+    "ocrNeeded": false
+  },
+  {
+    "file": "RCVER_AI.pdf",
+    "pages": 146,
+    "extractedChars": 182003,
+    "ocrNeeded": false
+  }
+]

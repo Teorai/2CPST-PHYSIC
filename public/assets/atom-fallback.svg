@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" fill="none">
+  <defs>
+    <radialGradient id="halo">
+      <stop stop-color="#fff" stop-opacity=".92"/>
+      <stop offset=".08" stop-color="#c5f3ff" stop-opacity=".78"/>
+      <stop offset=".24" stop-color="#49c9ff" stop-opacity=".23"/>
+      <stop offset="1" stop-color="#3b9eff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="core">
+      <stop stop-color="#fff"/>
+      <stop offset=".28" stop-color="#edfbff"/>
+      <stop offset=".62" stop-color="#9deaff" stop-opacity=".84"/>
+      <stop offset="1" stop-color="#55cfff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="flare">
+      <stop stop-color="#8cddff" stop-opacity="0"/>
+      <stop offset=".45" stop-color="#b9efff" stop-opacity=".12"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".75"/>
+      <stop offset=".55" stop-color="#b9efff" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#8cddff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bokeh">
+      <stop stop-color="#9ee6ff" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#9ee6ff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="bloom" x="-120%" y="-120%" width="340%" height="340%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+  </defs>
+  <g opacity=".6">
+    <circle cx="1030" cy="142" r="44" fill="url(#bokeh)"/>
+    <circle cx="1250" cy="400" r="70" fill="url(#bokeh)"/>
+    <circle cx="880" cy="520" r="42" fill="url(#bokeh)"/>
+    <circle cx="1330" cy="740" r="52" fill="url(#bokeh)"/>
+    <circle cx="1095" cy="660" r="34" fill="url(#bokeh)"/>
+  </g>
+  <g transform="translate(1260 235)">
+    <g stroke="#c7edff" stroke-width="1.1">
+      <ellipse rx="386" ry="134" transform="rotate(-22)" opacity=".34"/>
+      <ellipse rx="380" ry="130" transform="rotate(-22)" opacity=".24"/>
+      <ellipse rx="374" ry="126" transform="rotate(-22)" opacity=".19"/>
+      <ellipse rx="356" ry="168" transform="rotate(39)" opacity=".42"/>
+      <ellipse rx="350" ry="164" transform="rotate(39)" opacity=".29"/>
+      <ellipse rx="344" ry="160" transform="rotate(39)" opacity=".21"/>
+      <ellipse rx="332" ry="192" transform="rotate(82)" opacity=".32"/>
+      <ellipse rx="326" ry="188" transform="rotate(82)" opacity=".23"/>
+      <ellipse rx="320" ry="184" transform="rotate(82)" opacity=".17"/>
+    </g>
+    <g stroke="#f1a08f" stroke-width="1.3" opacity=".34">
+      <path d="M-277-182a332 192 0 0 1 124-9" transform="rotate(82)"/>
+      <path d="M177 273a386 134 0 0 0 95-59" transform="rotate(-22)"/>
+    </g>
+    <circle r="126" fill="url(#halo)" filter="url(#bloom)"/>
+    <circle r="50" fill="url(#core)" filter="url(#soft)"/>
+    <circle r="12" fill="#fff"/>
+    <path d="M-180 0H180" stroke="url(#flare)" stroke-width="1.5"/>
+    <circle cx="351" cy="-107" r="5" fill="#f8fdff"/>
+    <circle cx="-165" cy="51" r="4.5" fill="#f8fdff"/>
+    <circle cx="92" cy="345" r="5" fill="#f8fdff"/>
+    <circle cx="351" cy="-107" r="18" fill="#91e4ff" opacity=".16" filter="url(#soft)"/>
+    <circle cx="-165" cy="51" r="18" fill="#91e4ff" opacity=".16" filter="url(#soft)"/>
+    <circle cx="92" cy="345" r="18" fill="#91e4ff" opacity=".16" filter="url(#soft)"/>
+  </g>
+</svg>

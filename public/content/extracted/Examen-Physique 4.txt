@@ -1,0 +1,119 @@
+1/2 
+ 
+Module: Physics 4                                  Final Exam                         Date: 10 May 2025 
+Academic year: 2024-2025                                                                         Duration: 2 hours                          
+ 
+Exercise 1: (5 points) 
+In the figure below, a string of length L is 
+stretched between two points located at x=0 
+and x=L. The point at x=L is connected to a 
+spring with stiffness constant 𝐾3, and the 
+point at x=0 is connected to two springs 
+with stiffness constants 𝐾1 and 𝐾2, both 
+assumed to be infinitely stiff, and to a 
+damper with damping coefficient α=0. The 
+string is under tension T. At equilibrium, 
+the string is horizontal, and its weight can 
+be 
+neglected. 
+We 
+study 
+transverse 
+sinusoidal waves of angular frequency ω. 
+The wave propagation speed is V. 
+1) Write the transverse displacement y(x,t) at any point x and time t. 
+2) By applying the boundary condition at x=0, show that the solution can be written as: 
+y(x,t) = 𝑓(𝑥)𝑒𝑗𝜔𝑡,where 𝑓(𝑥) is a function to be determined explicitly. 
+3) Write the boundary condition at x=L and deduce the equation for the natural frequencies? 
+Exercise 2: (5 points) 
+A tube of length L and constant cross-sectional area S is filled with air of mass density 𝜌0, in 
+which the speed of sound is C. The 
+tube lies along the x-axis. At the end 
+x=0, a mass M is connected to a spring 
+of stiffness k, with k→∞. At the other 
+end x=L, a thin, mobile wall of mass m 
+is free to move in response to the 
+acoustic pressure inside the tube. A 
+progressive plane pressure wave propagates from left to right inside the tube:  
+𝑃𝑖(𝑥, 𝑡) = 𝐴 𝑒𝑗(𝜔𝑡−𝑘𝑥). 
+The pressure is denoted p(x,t) and the particle velocity of the air by 𝑢̇(𝑥, 𝑡). It is assumed that 
+to the right of the moving boundary (beyond x=L), the pressure remains equal to atmospheric 
+pressure 𝑃0. This is a one-dimensional acoustic propagation problem. 
+1) Write the general expressions for the pressure wave p(x,t) and the velocity wave 𝑢̇(𝑥, 𝑡), as 
+functions of position x and time t. 
+2) By applying the boundary condition at x=0, show that standing waves of pressure and 
+velocity are formed in the tube. Provide an example of such a solution using complex notation. 
+3) Applying the boundary condition at x=L, derive the equation that gives the natural 
+frequencies of the system. 
+ 
+ الجـمـهـوريـة الجـزائـريـة الـديـمـقـراطـيـة الـشـعـبـيـة 
+ وزارة الـتـعـلـيـم الـعـالـي و الـبـحـث الـعـلـمي 
+ 
+NATIONAL HIGHER SCHOOL FOR 
+HYDRAULICS 
+ 
+"The Mujahid Abdellah ARBAOUI" 
+ 
+المدرسة الوطنية العليا للري 
+ ""المجاهد عبد هللا عرباوي
+ 
+ 
+ 
+K
+Moving boundary
+M
+S
+m
+
+2/2 
+ 
+Exercise 3: (5 points) 
+ 
+Consider a semi-infinite solid bar of density 
+𝜌 and coefficient of rigidity E, whose end 
+𝑥 = 0 is connected to a damper 𝛼. An incident 
+wave coming from the left gives rise to a 
+reflected wave at  𝑥 = 0. we assume 𝑍𝑐≥𝛼, 
+where 𝑍𝑐 specify the characteristic impedance 
+of the solid rod. 
+1)           a- Provide the reflection coefficient r for displacement at 𝑥= 0 as function of 𝛼 𝑎𝑛𝑑 𝑍𝑐. 
+b- Show that the resulting displacement wave can be expressed in the form: 
+𝑢(𝑥, 𝑡) = 𝑈(𝑥)𝑒𝑗(𝜔𝑡−𝑘𝑥) 
+Where 𝑈(𝑥) is a complex function to be determined as a function of r and the given 
+parameters of the problem; 
+c- Determine the positions and amplitude 𝑈𝑚𝑖𝑛 of the amplitude minima, as well as the 
+positions and amplitude of the amplitude maxima. Deduce the standing wave ratio 
+(SWR), denoted as T.O.S, defined by 𝜏= 
+𝑈𝑚𝑎𝑥
+𝑈𝑚𝑖𝑛. 
+ 
+2) We know assume that 𝛼= ∞. 
+a- What does the expression of 𝑢(𝑥, 𝑡) become? 
+b- Determine the points that vibrate with maximum amplitude (antinodes) and 
+minimum amplitude (nodes). 
+ 
+3) What is the nature of  𝑢(𝑥, 𝑡) in the case where 𝛼= 𝑍𝑐? 
+ 
+Exercise 4: (5 points) 
+Let a regressive electromagnetic wave with angular frequency 𝜔 propagates in vacuum, in the 
+absence of charge and current. The electric field 𝐸⃗  is defined by its components with respect 
+to an orthonormal coordinate system Oxyz as: 
+ 
+𝐸⃗       {
+𝐸0 cos(2𝜋
+𝑇𝑡+ 𝜔
+𝑐𝑦)
+0
+0
+ 
+1) What is the direction of polarization? What is the direction of propagation? What is the 
+nature of the wave? Explain why we can say that this wave is a plane wave. 
+2) Using Maxwell’s equations, calculate the magnetic field 𝐵⃗  and give its amplitude. 
+3) Calculate the electromagnetic energy density 𝜔𝐸𝑀 and the Poynting vector 𝑅⃗ . 
+ 
+ 
+ 
+ 
+ Good luck!! 
+ 
+𝑢𝑖(𝑥, 𝑡) 

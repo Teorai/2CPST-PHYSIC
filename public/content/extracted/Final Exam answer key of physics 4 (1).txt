@@ -1,0 +1,169 @@
+1/2 
+ 
+ENSH                    2nd year FBST              Physics 4               Academic year 2025-2026 
+Final Exam answer key 
+Exercice 1: 
+ 
+1) yi(x,t)=    A 𝑒j(ωt−kx)   and yr(x,t)=    B 𝑒j(ωt+kx) , with   k = 
+𝜔
+𝑉       (0.5 point) 
+ 
+2) Zc= √𝜇𝑇  and   V = √
+𝑇
+𝜇     (1 point) 
+ 
+3) FyG→D (0, t) - K y (0, t) - α ẏ (0, t) = m ÿ (0, t)  
+ 
+⇒ FyG→D (0, t) = mÿ (0, t) +αẏ (0, t) +Ky (0, t). En régime sinusoïdal : ÿ=jωẏ   et   y=ẏ/jω  
+ 
+⇒ FyG→D (0, t) = mÿ + αẏ + Ky    where: 
+ 
+ZT = 
+𝐹𝑌𝐺→𝐷(0,𝑡)
+ỳ(0,𝑡)
+ = α + j(mω -
+𝑘
+𝜔)     (1 points) 
+ 
+4) R= 
+𝑦̇𝑟 (0,t)  
+𝑦̇𝑖 (0,t)   = 
+𝑍𝑐−𝑍𝑇 
+𝑍𝑐+𝑍𝑇  = 
+[(Zc−α) −j(mω−𝑘
+𝜔)]
+[(Zc+α) +j(mω−𝑘
+𝜔)]  ; R=|R| 𝑒𝑗𝜃, with:     
+ 
+ |R| =  [
+(𝑍𝑐 − 𝛼)2+ (𝑚𝜔 − 𝑘
+𝜔)
+2
+(𝑍𝑐 + 𝛼)2+ (𝑚𝜔 − 𝑘
+𝜔)
+2]
+1
+2
+  (0.5 point) and  𝜃 = - arctg (
+mω−𝑘
+𝜔
+(Zc−α)- arctg  (
+mω−𝑘
+𝜔
+(Zc+α) (0.5 point) 
+ 
+ 
+ 5) y(x,t) = A 𝑒j(ωt−kx) + B 𝑒j(ωt+kx) and  R =   
+𝐵
+𝐴
+ 
+ 
+⇒ y(x,t)= Y(x) 𝑦𝑖(x,t) with : Y(x) = |1+ |R| 𝑒𝑗(2𝑘𝑥+𝜃)|    (1 point) 
+ 
+6) 
+ 
+a)  ω=√𝑘
+𝑚  ⇒  ZT = α and R = 
+Zc−α
+Zc+α  real   
+ 
+T < 
+𝛼2
+𝜇 ⇒ √𝜇𝑇 < α ⇒ R < 0 let: |R| = 
+α − Zc
+α+ Zc  and θ = π    (1 point) 
+ 
+b)  Y(x) = |1- |R| 𝑒𝑗(2𝑘𝑥)|   
+ 
+ 
+Maxima: 𝑒𝑗(2𝑘𝑥) = -1⇒ x = 
+(2n+1) λ 
+4
+ ˂ 0 and Ymax= (1+|R|) A. (0.5 point) 
+ 
+Minima: 𝑒𝑗(2𝑘𝑥) = +1⇒ x =  
+𝑛 𝜆
+2 nλ/2 ≤ 0 and Ymin= (1-|R|) A. (0.5 point) 
+ 
+c)  τ = 
+𝑌𝑚𝑎𝑥
+𝑌𝑚𝑖𝑛 =  
+1+|R|
+1−|R|    (0.5 point) 
+d)  T < 
+𝛼2
+𝜇⇒ √𝜇𝑇 = α ⇒ R=0 (0.5 point) where: yr(x,t) = 0 ; The string supports a progressive 
+wave (0.5 point) 
+
+2/2 
+ 
+Exercice 2: 
+1) 𝑝(𝑥, 𝑡) = 𝐴 . 𝑒𝑗(𝜔𝑡−𝑘𝑥) + 𝐵 𝑒𝑗(𝜔𝑡+𝑘𝑥)  (0.5 point) 
+    𝑢̇(𝑥, 𝑡) = 
+1
+𝜌𝑉(𝐴 𝑒𝑗(𝜔𝑡−𝑘𝑥) − 𝐵 𝑒𝑗(𝜔𝑡+𝑘𝑥)) (0.5 point) 
+2) S . p (0,t) - 𝛼 𝑢̇(0, 𝑡) = 0  (1 point) 
+    S (𝐴 𝑒𝑗(𝜔𝑡) + 𝐵 𝑒𝑗(𝜔𝑡))- 
+𝛼
+𝜌𝑉 (A 𝑒𝑗(𝜔𝑡) − 𝐵 𝑒𝑗(𝜔𝑡))= 0   (1 point)  
+ 𝑅𝑝= 
+𝑃𝑟
+𝑃𝑖= 
+𝛼−𝜌𝑉𝑆
+𝛼+𝜌𝑉𝑆  (1 point) 
+3) Z(x) = 
+𝑃
+𝑢̇ = 𝜌𝑉 
+𝐴 𝑒𝑗(𝜔𝑡−𝑘𝑥)+ 𝐵 𝑒𝑗(𝜔𝑡+𝑘𝑥)
+𝐴 𝑒𝑗(𝜔𝑡−𝑘𝑥)− 𝐵 .𝑒𝑗(𝜔𝑡+𝑘𝑥) = 𝜌𝑉 
+ 𝑒−𝑗𝑘𝑥+ 𝑅 𝑒𝑗𝑘𝑥
+ 𝑒−𝑗𝑘𝑥− 𝑅 𝑒𝑗𝑘𝑥⟹ Z(x) = 𝜌𝑉  (1 point) 
+Exercice 3 :  
+1)  See the answer to this question in Chapter 4 of the course (electromagnetic waves in 
+vacuum). (1 point) 
+2) See the answer to this question in Chapter 4 of the course (electromagnetic waves in vacuum). 
+(1 point) 
+3) In vacuum: ∇⃗⃗  . 𝐵⃗ = 0 ⇒ 
+𝜕𝐵𝑥
+𝜕𝑥 + 
+𝜕𝐵𝑦
+𝜕𝑦+ 
+𝜕𝐵𝑧
+𝜕𝑧 = 0  ⇒ 
+𝜕𝐵𝑥
+𝜕𝑥 + 
+𝜕𝐵𝑦
+𝜕𝑦= 0 ⇒  
+𝜕𝐵𝑦
+𝜕𝑦= − 
+𝜕𝐵𝑥
+𝜕𝑥  
+𝐵𝑦= − ∫
+𝜕𝐵𝑥
+𝜕𝑥 𝑑𝑦⇒ 𝐵𝑦= − 𝐵𝑥⇒ 𝐵⃗ = 𝐵𝑥 ( 𝑒 𝑥− 𝑒 𝑦).  (0.5 point) 
+4)  
+- This was is a plane wave because when we stop time 𝐵⃗  is constant when: 2x+2y+z=0 and this 
+equation is a plane equation. (0.5 point) 
+- 𝑬⃗⃗ = 𝒄 (𝒆𝒌⃗⃗⃗⃗  × 𝐵⃗ ) = 
+𝑐𝐵𝑥
+3 ( 𝒆𝒙⃗⃗⃗⃗  + 𝒆𝒚⃗⃗⃗⃗  − 𝟒𝒆𝒁⃗⃗⃗⃗ ). (0.5 point) 
+5) 𝜔𝐸𝑀= 
+2𝐸02
+𝜇0𝐶2 𝑐𝑜𝑠2 (𝜔𝑡 − 
+𝑘
+3 (2𝑥 + 2𝑦 + 𝑧) (0.5 point) 
+〈𝜔𝐸𝑀〉= 
+𝐸02
+𝜇0𝑐2  J/𝑚3 (1 point) 
+6) 𝑅⃗ = 
+𝐸⃗ ×𝐵⃗ 
+𝜇0 = 
+2𝐸𝑥2
+3𝜇0𝑐  (2 𝒆𝒙⃗⃗⃗⃗  + 𝟐 𝒆𝒚⃗⃗⃗⃗  + 𝒆𝒁⃗⃗⃗⃗ ). (0.5 point) 
+- 〈𝑅⃗ 〉= 
+𝐸02
+3𝜇0𝑐 (2 𝒆𝒙⃗⃗⃗⃗  + 𝟐 𝒆𝒚⃗⃗⃗⃗  + 𝒆𝒁⃗⃗⃗⃗ )  (0.5 point) 
+- In conclusion, the direction of energy flow is parallel to the direction of wave propagation 
+(1 point) 
+ 
+ 

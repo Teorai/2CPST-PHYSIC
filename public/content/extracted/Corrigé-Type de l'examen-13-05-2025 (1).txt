@@ -1,0 +1,113 @@
+1 
+ 
+Higher National School for Hydraulics (ENSH) 
+Physics 4 exam answer key (10 May 2025) 
+Academic year 2024-2025 
+Exercice 1 : (5 pts) 
+1) y(x, t) = uiej(ωt−kx) + urej(ωt+kx)………………………………………………(1 pt) 
+2) En x = 0: 𝑦(0, 𝑡) = 𝑢𝑖𝑒𝑗𝜔𝑡+ 𝑢𝑟𝑒𝑗𝜔𝑡 = 0 ⟹ 𝑢𝑟= 𝑢𝑖= − 𝑢0……………………(0.5 pt) 
+𝑦(𝑥, 𝑡) = 𝑢0𝑒𝑗(𝜔𝑡−𝑘𝑥) − 𝑢0𝑒𝑗(𝜔𝑡+𝑘𝑥) = 𝑢0𝑒𝑗𝜔𝑡(𝑒−𝑗𝑘𝑥− 𝑒𝑗𝑘𝑥) = 𝑢0𝑒𝑗𝜔𝑡(−2𝑗sin 𝑘𝑥) 
+𝑦 (𝑥, 𝑡) = −2𝑗𝑢0 sin(𝑘𝑥) 𝑒𝑗𝜔𝑡 = 𝑓(𝑥)𝑔(𝑡)………………………………………..( 1.5 pt) 
+3) At x =L : we apply the fundamental principle of dynamics:  
+F (String) + F (Spring) = 0 ⟹ −𝑇 
+𝜕𝑦
+𝜕𝑥|
+𝑥=𝐿−𝐾3 𝑦(𝑥, 𝑡) = 0 ⟹−𝑇 
+𝜕𝑦
+𝜕𝑥|
+𝑥=𝐿= 𝐾3 𝑦(𝑥, 𝑡)  
+This gives : - T k cos (kL) = 𝐾3 sin (kL) ⟹ tg (kL) = − 
+𝑇𝐾
+𝐾3…..(2 pt) 
+Exercice 2: (5 pts) 
+1) The expressions for the pressure 𝑝(𝑥, 𝑡) and velocity waves 𝑢̇(𝑥, 𝑡) are given by: 
+𝑝(𝑥, 𝑡) = 𝑝0𝑖𝑒𝑗(𝜔𝑡−𝑘𝑥) + 𝑝0𝑟𝑒𝑗(𝜔𝑡+𝑘𝑥) (0.5 pt) 
+and 𝑢̇(𝑥, 𝑡) = 
+𝑝0𝑖
+𝜌0𝑐 𝑒𝑗(𝜔𝑡−𝑘𝑥) −  
+𝑝0𝑟
+𝜌0𝑐 𝑒𝑗(𝜔𝑡+𝑘𝑥) (0.5 pt) 
+2) The boundary condition at x = 0: 𝑢̇(0, 𝑡) = 0 (0.5 pt) ∀ t, gives 𝑝0𝑟 = 𝑝0𝑖 . Thus, the 
+expressions for both waves 𝑝(𝑥, 𝑡) and 𝑢̇(𝑥, 𝑡)  become: 
+𝑝(𝑥, 𝑡) = 𝑝0𝑖𝑒𝑗(𝜔𝑡−𝑘𝑥) + 𝑝0𝑖𝑒𝑗(𝜔𝑡+𝑘𝑥) = 2 𝑝0𝑖 cos 𝑘𝑥 𝑒𝑗𝜔𝑡 (0.5 pt) 
+and 𝑢̇(𝑥, 𝑡) = − 2𝑗 
+𝑝0𝑖
+𝜌0𝑐 sin 𝑘𝑥 𝑒𝑗𝜔𝑡 (0.5 pt) 
+3) The boundary condition at x = L is expressed through the equation of motion of the wall, 
+which is written: 
+𝑆𝑃(𝐿, 𝑡) − 𝑆𝑃0 = 𝑚 
+𝜕𝑢̇(𝑥,𝑡)
+𝜕𝑡
+ (0.5 pt) 
+⇒ 2 𝑆 𝑝0𝑖 cos 𝑘𝑥 𝑒𝑗𝜔𝑡= 𝑗𝑚𝜔 (− 2𝑗 
+𝑝0𝑖
+𝜌0𝑐 sin 𝑘𝑥 𝑒𝑗𝜔𝑡)  (1 pt) 
+Which simplifies to: 
+tan(𝑘𝐿) = 
+𝜌0𝑐𝑆
+𝑚𝜔   (1 pt) 
+Exercice 3: (5 pts) 
+1-a. The displacement reflection coefficient is expressed as: r = 
+𝑧𝑐−𝛼
+𝑧𝑐+𝛼 (0.25 pt) 
+
+2 
+ 
+    b.  The resulting wave in terms of displacement is given by: 
+𝒚(x, t) = 𝑦0[𝑒𝑗(𝜔𝑡−𝑘𝑥) + 𝑟𝑒𝑗(𝜔𝑡−𝑘𝑥)] = 𝑦0(1 + 𝑟𝑒2𝑗𝑘𝑥)𝑒𝑗(𝜔𝑡−𝑘𝑥) (0.5 pt) 
+         Where 𝑌(𝑥) = 𝑦0(1 + 𝑟𝑒2𝑗𝑘𝑥) (0.25 pt) 
+    c. The magnitude of the displacement amplitude is given by: 
+|𝑌(𝑥)| = 𝑦0|1 + 𝑟𝑒2𝑗𝑘𝑥| = 𝑦0√1 + 𝑟2 + 2𝑟cos(2𝑘𝑥) (0.25 pt) 
+▪ The amplitude reaches its maxima when cos 2𝑘𝑥= +1 so: 
+|𝑌(𝑥)| = 𝑌𝑚𝑎𝑥= 1 + 𝑟 (0.25 pt) 
+Let: cos 2𝑘𝑥= +1 ⟹2𝑘𝑥𝑚𝑎𝑥= 2𝑛𝜋⟹𝑥𝑚𝑎𝑥= 𝑛
+𝜆
+2 (𝑛= 0, −1, −2 … . ) (0.25 pt) 
+ 
+▪ The amplitude reaches its minima whencos 2𝑘𝑥= −1 so: 
+|𝑌(𝑥)| = 𝑌𝑚𝑖𝑛= 1 −𝑟 (0.25 pt) 
+Let: cos 2𝑘𝑥= −1 ⟹𝑥𝑚𝑖𝑛= (2𝑛−1)
+𝜆
+4 (𝑛= 0, −1, −2 … . . ) (0.25 pt) 
+From this, the Standing Wave Ratio (SWR) is deduced: 𝜏= 
+𝑌𝑚𝑎𝑥
+𝑌𝑚𝑖𝑛 (0.25 pt) 
+2- a. If 𝛼= 0, 𝑟= +1 
+𝑦(𝑥, 𝑡) = 𝑦0[𝑒𝑗(𝜔𝑡−𝑘𝑥) + 𝑒𝑗(𝜔𝑡+𝑘𝑥)] = 2𝑦0 cos(𝑘𝑥)𝑒𝑗𝜔𝑡 (0.25 pt) 
+b. The antinodes are located at positions where cos(𝑘𝑥) = ± 1, let 𝑘𝑥𝑚𝑎𝑥= 𝑛𝜋. (0.25 pt) 
+Where: 𝑥𝑚𝑎𝑥=
+𝑛𝜆
+2 (𝑛= 0, −1, −2, … ) (0.5 pt) 
+The nodes occur at positions where cos(𝑘𝑥) = ±0, let 𝑘𝑥𝑚𝑖𝑛=
+(2𝑛−1)𝜋
+2
+ (0.5 pt) 
+Where: 𝑥𝑚𝑖𝑛=
+(2𝑛−1)𝜆
+4
+ (𝑛= 0, −1, −2, … ) (0.5 pt) 
+3- if 𝛼= 𝑍𝑐, 𝑟= 0: 
+𝑦(𝑥, 𝑡) = 𝑦0𝑒𝑗(𝜔𝑡−𝑘𝑥) (0.5 pt) 
+Exercice 4: (5 pts) 
+1) The direction of polarization is along x (0.5 pt), the direction of propagations is: regressive 
+along y (0.5 pt), we have a transverse wave because 𝐸⃗  ⊥ 𝑘⃗ (0.5 pt), This is a plane wave, since 
+at any fixed time, the electric field is constant along planes where y=; this condition defines a 
+plane in space (0.5 pt). 
+2) In the case of a plane wave: 𝐵⃗ = 
+𝑘⃗ ×𝐸⃗ 
+𝜔= 
+𝐸
+𝑐𝑒 𝑧= 
+𝐸0
+𝑐 cos(𝜔𝑡− 𝑘𝑦) 𝑒 𝑧 (1 pt) 
+3) 𝜔𝐸𝑀= 
+1
+2 (𝜀0𝐸2 + 
+𝐵2
+𝜇0) = 
+𝐸2
+𝜇0𝑐    (1 pt) and  𝑅⃗ = 
+𝐸⃗ ×𝐵⃗ 
+𝜇0 = 
+𝐸2
+𝜇0𝑐 𝑒 𝑧  (1 pt) 

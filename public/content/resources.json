@@ -1,0 +1,184 @@
+[
+  {
+    "id": "resource-cours-rcver",
+    "chapterId": "ch1",
+    "kind": "cours",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Polycopié RCVER — Vibrations (Ch. I à V)",
+      "ar": "مطبوعة RCVER — الاهتزازات (الفصول I إلى V)",
+      "en": "RCVER course booklet — Vibrations (Ch. I–V)"
+    },
+    "fileUrl": "/content/RCVER_AI.pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-cours-2",
+    "chapterId": "ch1",
+    "kind": "cours",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Cours — Oscillations libres non amorties (1 DDL)",
+      "ar": "الدرس — التذبذبات الحرة غير المخمدة (درجة حرية واحدة)",
+      "en": "Course — Free undamped oscillations (1 DOF)"
+    },
+    "fileUrl": "/content/Cour chapitre 2.pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-cours-3",
+    "chapterId": "ch2",
+    "kind": "cours",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Cours — Oscillations libres amorties (1 DDL)",
+      "ar": "الدرس — التذبذبات الحرة المخمدة (درجة حرية واحدة)",
+      "en": "Course — Free damped oscillations (1 DOF)"
+    },
+    "fileUrl": "/content/Chapitre 3 physique.pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-cours-4",
+    "chapterId": "ch3",
+    "kind": "cours",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Cours — Oscillations forcées amorties (1 DDL)",
+      "ar": "الدرس — التذبذبات القسرية المخمدة (درجة حرية واحدة)",
+      "en": "Course — Forced damped oscillations (1 DOF)"
+    },
+    "fileUrl": "/content/Cour chapitre 4.pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-cours-5",
+    "chapterId": "ch4",
+    "kind": "cours",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Cours — Systèmes à 2 DDL couplés",
+      "ar": "الدرس — أنظمة مقترنة بدرجتي حرية",
+      "en": "Course — Coupled 2-DOF systems"
+    },
+    "fileUrl": "/content/Cour chapitre 5 (1).pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-exam2023",
+    "chapterId": "ch2",
+    "kind": "emd",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Examen de rattrapage Physique 03 — 17/03/2024",
+      "ar": "امتحان الاستدراك فيزياء 03 — 2024",
+      "en": "Physics 03 resit exam — 17/03/2024"
+    },
+    "fileUrl": "/content/exam2023.pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-enhs-exam-2026",
+    "chapterId": "ch5",
+    "kind": "emd",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Examen final Physique 4 — 2025-2026 (ondes)",
+      "ar": "الامتحان النهائي فيزياء 4 — 2025-2026 (موجات)",
+      "en": "Physics 4 final exam — 2025-2026 (waves)"
+    },
+    "fileUrl": "/content/Examen 2026-15-05-2026.pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-enhs-answer-2026",
+    "chapterId": "ch5",
+    "kind": "emd_corrige",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Corrigé de l'examen final 2025-2026",
+      "ar": "تصحيح الامتحان النهائي 2025-2026",
+      "en": "2025-2026 final exam answer key"
+    },
+    "fileUrl": "/content/Final Exam answer key of physics 4 (1).pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-enhs-exam-2025",
+    "chapterId": "ch5",
+    "kind": "emd",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Examen final Physique 4 — 10 mai 2025 (ondes)",
+      "ar": "الامتحان النهائي فيزياء 4 — 2025 (موجات)",
+      "en": "Physics 4 final exam — 10 May 2025 (waves)"
+    },
+    "fileUrl": "/content/Examen-Physique 4.pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-enhs-answer-2025",
+    "chapterId": "ch5",
+    "kind": "emd_corrige",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "Corrigé-type ENSH — mai 2025",
+      "ar": "نموذج التصحيح ENSH — ماي 2025",
+      "en": "ENSH answer key — May 2025"
+    },
+    "fileUrl": "/content/Corrigé-Type de l'examen-13-05-2025 (1).pdf",
+    "needsReview": true
+  },
+  {
+    "id": "resource-tw01",
+    "chapterId": "ch1",
+    "kind": "tw",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "TW N°01 — Systèmes tige-ressort et poulie (Lagrange)",
+      "ar": "TW N°01 — أنظمة قضيب-نابض وبكرة (لاغرانج)",
+      "en": "TW No. 01 — Rod–spring systems and pulley (Lagrange)"
+    },
+    "fileUrl": "/content/tw/tw01.jpg",
+    "needsReview": true
+  },
+  {
+    "id": "resource-tw02",
+    "chapterId": "ch1",
+    "kind": "tw",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "TW N°02 — Mouvement harmonique et poulie suspendue",
+      "ar": "TW N°02 — حركة توافقية وبكرة معلقة",
+      "en": "TW No. 02 — Harmonic motion and suspended pulley"
+    },
+    "fileUrl": "/content/tw/tw02.jpg",
+    "needsReview": true
+  },
+  {
+    "id": "resource-tw03",
+    "chapterId": "ch3",
+    "kind": "tw",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "TD/TW — Tige 3L forcée et disque-frein (résonance)",
+      "ar": "TD/TW — قضيب 3L قسري وقرص (رنين)",
+      "en": "TD/TW — Forced 3L rod and disk (resonance)"
+    },
+    "fileUrl": "/content/tw/tw03.jpg",
+    "needsReview": true
+  },
+  {
+    "id": "resource-tw04",
+    "chapterId": "ch3",
+    "kind": "tw",
+    "moduleId": "physique_03",
+    "title": {
+      "fr": "TD/TW — Cylindre oscillant, masses aux extrémités (forcé)",
+      "ar": "TD/TW — أسطوانة متذبذبة وكتلتان في الطرفين (قسري)",
+      "en": "TD/TW — Oscillating cylinder with end masses (forced)"
+    },
+    "fileUrl": "/content/tw/tw04.jpg",
+    "needsReview": true
+  }
+]

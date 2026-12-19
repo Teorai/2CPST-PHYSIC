@@ -1,0 +1,82 @@
+1/2 
+ 
+ENSH                    2nd year FBST              Physics 4               Academic year 2025-2026 
+                                                               Final Exam                   Duration : 2h00 
+Exercice 1: (08 points) 
+We consider a semi-infinite string of linear mass density μ, subjected to a tension T, and 
+terminated at x=0 by a system composed 
+of a mass m, a spring of stiffness K, and a 
+viscous damper with coefficient α (see 
+Figure 1). A sinusoidal wave of amplitude 
+y0 and angular frequency ω is launched 
+along the string from x = − ∞.We assume 
+small-amplitude oscillations of the string 
+and neglect its weight compared to the 
+other forces. At equilibrium, the string is 
+horizontal and the mass m is located at O. 
+1- What is the expression of the particle displacement of both incident and reflected wave.  
+2- Recall the expressions of the characteristic impedance 𝑍𝑐 of the string and the 
+propagation velocity 𝑉 of waves propagating along it. 
+3- By applying Newton’s second law to the mass m, derive the expression of the terminal 
+impedance of the string.  
+4- Give the expression of the reflection coefficient R for the particle displacement at the 
+end of the string, specifying its modulus ∣R∣ and phase θ. 
+5- Show that the total displacement in the string can be written as: 
+ 𝑦(𝑥, 𝑡) = 𝑌(𝑥)𝑦𝑖(𝑥, 𝑡) , and give the expression of 𝑌(𝑥) as a function of ω, k, x, ∣R∣, 
+and θ. 
+6- For the angular frequency ω=√
+𝐾
+𝑚, and when the string tension satisfies T< 𝛼2/μ: 
+a) What are the values of ∣R∣ and θ? 
+b) What are the positions of vibration minima and maxima, and the corresponding 
+amplitudes Ymax and Ymin? 
+c) The standing wave ratio is defined as 𝜏 = 
+𝑌𝑚𝑎𝑥
+𝑌𝑚𝑖𝑛 . Express τ in terms of ∣R∣ and θ. 
+d) What becomes of the nature of these waves if: T = 
+𝛼2
+𝜇. 
+ 
+Figure 1 
+
+2/2 
+ 
+ Exercice 2: (05 points) 
+A tube of cross-sectional area S is filled with a gas of mass density ρ, in which acoustic waves 
+propagate with velocity 𝑉. The tube is terminated at 
+𝑥 = 0  by a damper with viscous friction coefficient 
+𝛼 (see Figure 2). An incident acoustic pressure wave 
+of amplitude 𝑃𝑖 and angular frequency ω is sent from 
+−∞. This wave corresponds to an acoustic pressure 
+given by: 𝑝𝑖= 𝐴 𝑒𝑗(𝜔𝑡−𝑘𝑥)  
+Where 𝑘 represents the magnitude of the wave vector. 
+1- Give the mathematical expression of the resulting acoustic pressure 𝑝(𝑥, 𝑡) at every 
+point in the tube, as a function of 𝐴, 𝐵, 𝜔, 𝑘, and 𝑥 (B being the amplitude of the 
+reflected wave). Deduce the expression of the particle velocity 𝑢̇(𝑥, 𝑡) in terms of the 
+same quantities, as well as 𝜌 𝑎𝑛𝑑 𝑉. 
+2- By applying Newton’s second law at 𝑥 = 0, deduce the pressure reflection coefficient 
+𝑅𝑝 as a function of 𝜌, 𝑉 𝑎𝑛𝑑 𝑆. 
+3- Determine the acoustic impedance at a point as a function of 𝜌, 𝑉, 𝑥 𝑎𝑛𝑑 𝑅. Give the 
+value of 𝑍(𝑥), and express 𝛼 as a function of 𝜌, 𝑉 𝑎𝑛𝑑 𝑆 in the case where the reflection 
+coefficient R is zero?  
+ 
+Exercice 3: (07 points) 
+Let us consider an electromagnetic wave of angular frequency ω and wavelength λ propagating 
+in vacuum, in the absence of charges and currents. Its magnetic field is given by: 
+𝐵⃗ = 𝐵𝑥𝑒 𝑥+ 𝐵𝑦𝑒 𝑦 with 𝐵𝑥= 𝐵0𝑒𝑖[(𝜔𝑡−𝑘
+3(2𝑥+2𝑦+𝑧)] and 𝐵0 =
+𝐸0
+𝐶 
+Where C is the velocity of light. 
+ 
+1- Recall the four Maxwell equations in vacuum.  
+2- Derive the d’Alembert wave equation in vacuum and show that vacuum is a non-
+dispersive medium. 
+3-  Express 𝐵𝑦  as a function of 𝐵𝑥 . 
+4- Show that this wave is a plane wave, then calculate the electric field 𝐸⃗  of this wave. 
+5-  Calculate the electromagnetic energy density 𝜔𝐸𝑀 of this wave, as well as its average 
+value 〈𝜔𝐸𝑀〉. 
+6- Calculate the Poynting vector 𝑅⃗  of this wave and its time average 〈𝑅⃗ 〉. What conclusions 
+can be drawn from this result ?  
+Good Luck ! 
+Figure 2 

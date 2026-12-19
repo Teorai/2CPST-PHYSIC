@@ -1,0 +1,7311 @@
+   
+République Algérienne Démocratique et Populaire 
+Ministère de l’Enseignement Supérieur Et de la Recherche Scientifique 
+ 
+Université des Sciences et de la Technologie d’Oran Mohamed BOUDIAF 
+Faculté de Physique 
+Département de Technologies des matériaux 
+ 
+Polycopié 
+ 
+ 
+Rappels de cours sur les vibrations  
+et exercices résolus 
+ 
+ 
+ 
+Dr. Issam ASFOUR 
+ 
+ 
+ 
+ 
+ 
+Année Universitaire 2021/2022 
+
+ 
+Préface 
+ 
+Ce polycopié est destiné aux étudiants de la deuxième année Licence LMD de la faculté de 
+chimie, Spécialités : ''Génie des Procédés'', ''Raffinage et pétrochimiques'' et ''Hygiène et 
+sécurité industrielle''. Ce manuel comporte un rappel de cours et des exercices  résolus sur les 
+différents  chapitres du module de Vibrations. Le rappel de cours a été introduit afin de mettre 
+en  exergue les notions de base des vibrations permettant ainsi la compréhension des exercices 
+de Travaux Dirigés. Il peut servir comme un support  au cours dispensé aux étudiants. Il est 
+présenté avec un style très simple qui permet aux étudiants une  compréhension très rapide. 
+Le contenu de ce polycopié est structuré en cinq chapitres : 
+- 
+Chapitre I : Généralités sur les Vibrations et les équations de Lagrange 
+- 
+Chapitre II : Oscillations libres non amortis des systèmes à un degré de liberté 
+- 
+Chapitre III : Oscillations libres amorties à un degré de liberté 
+- 
+Chapitre IV : Oscillations forcées des systèmes à un degré de liberté 
+- 
+Chapitre V : Oscillations libres des systèmes à plusieurs degrés de liberté 
+Chaque chapitre s’ouvre par la précision des objectifs visés et des prérequis nécessaires. 
+Pour ce mettre en situation d’épreuves, de nombreux exercices et problèmes supplémentaires 
+sont proposés à la fin de chaque chapitre. Je dois souligner que ce document ne remplace en 
+aucun cas le TD en présentiel. Comme pour tous les exercices autocorrectifs, les solutions 
+profitent plus aux étudiants qui fournissent l’effort nécessaire pour réfléchir et essayer de 
+résoudre les exercices proposés. 
+Je souhaite que ce recueil d’exercices corrigés et exercices supplémentaires en vibrations 
+puisse aider de manière efficace la majorité d’étudiants.
+
+ 
+Table des matières 
+ 
+Chapitre I : Généralités sur les Vibrations et les équations de Lagrange 
+I.1 Définitions............................................................................................................................. 1 
+I.1.1 Définition d’une oscillation (Vibration) ......................................................................... 1 
+I.1.2 Mouvement périodique .................................................................................................. 1 
+I.1.3 Mouvement vibratoire .................................................................................................... 1 
+I.1.4 Mouvement sinusoïdale .................................................................................................. 1 
+I.1.5 Mouvement Oscillatoire  ................................................................................................ 2 
+I.2 Coordonnées généralisées d’un système physique ............................................................... 2 
+I.2.1 Coordonnées généralisées .............................................................................................. 2 
+I.2.2 Degré de liberté .............................................................................................................. 3 
+I.3 Choix de la méthode ............................................................................................................. 4 
+I.3.1 Equation de Newton  ...................................................................................................... 4 
+I.3.1.1 Mouvement de translation ....................................................................................... 4 
+I.3.1.1 Mouvement de rotation ............................................................................................ 4 
+I.3.2 Equation de Lagrange  .................................................................................................... 5 
+I.3.2.1 Cas des systèmes conservatifs ................................................................................. 5 
+I.3.2.2 Cas des forces de frottement dépendant de la vitesse .............................................. 6 
+I.3.2.3 Cas d’une force extérieure dépendant du temps ...................................................... 6 
+I.4  Exercices corrigés  sur les vibrations ................................................................................... 7 
+I.5  Exercices supplémentaires ................................................................................................. 12 
+Chapitre II : Oscillations libres non amortis des systèmes à un degré de liberté 
+II.1 Les systèmes libres non amortis (Oscillateurs libres) ....................................................... 15 
+II.2 Oscillateur harmonique...................................................................................................... 15 
+II.3 Équation du mouvement .................................................................................................... 15 
+II.4 L’énergie cinétique et l’énergie potentielle ....................................................................... 15 
+II.4.1 L’énergie cinétique Ec  ............................................................................................... 15 
+II.4.2 L’énergie potentielle Ep  ............................................................................................. 16 
+II.4.2.1 Énergie potentielle de pesanteur  ......................................................................... 16 
+II.4.2.2 Énergie potentielle électrique  .............................................................................. 16 
+II.4.2.3 Énergie potentielle élastique  ............................................................................... 17 
+II.5 Conditions d’équilibre ....................................................................................................... 17 
+
+ 
+II.6 Systèmes équivalents ......................................................................................................... 18 
+II.6.1 Ressorts équivalents  ................................................................................................... 18 
+II.6.1.1 Ressorts en série ................................................................................................... 18 
+II.6.2.1 Ressorts en parallèle et solide intercalé entre deux ressorts ................................. 18 
+II.6.2 Cas d’un ressort de masse non négligeable. ............................................................ 18 
+II.7 Moments d’inertie des solides réguliers ............................................................................ 19 
+II.8 Exercices résolus ............................................................................................................... 20 
+II.9 Exercices supplémentaires ................................................................................................. 31 
+Chapitre III : Oscillations libres amorties des systèmes à un degré de liberté 
+III.1 Introduction ...................................................................................................................... 34 
+III.2 Oscillateur amorti ............................................................................................................. 34 
+III.3 Frottement et coefficient d’amortissement ....................................................................... 34 
+III.3.1 Frottements visqueux ................................................................................................. 34 
+III.3.2 Frottements solides .................................................................................................... 34 
+III.4 Equation de Lagrange....................................................................................................... 34 
+III.5 Régimes de l’oscillateur amorti........................................................................................ 35 
+III.5.1 Régime apériodique ................................................................................................... 35 
+III.5.2 Régime critique .......................................................................................................... 35 
+III.5.3 Régime pseudopériodique ......................................................................................... 35 
+III.6 Décrément logarithmique ................................................................................................. 36 
+III.7 Coefficient de Qualité ...................................................................................................... 37 
+III.8 Energie Mécanique ........................................................................................................... 37 
+III.9 Exercices résolus .............................................................................................................. 38 
+III.10 Exercices supplémentaires ............................................................................................. 54 
+Chapitre IV : Oscillations forcées des systèmes à un degré de liberté 
+IV.1Introduction ....................................................................................................................... 58 
+IV.2 Équation différentielle du mouvement ............................................................................. 58 
+IV.2.1 Exemple d’un système forcé amorti (système masse-ressort-amortisseur) ............... 58 
+IV.3 Solution de l’équation différentielle du mouvement ........................................................ 59 
+IV.3.1 Excitation sinusoïdale ................................................................................................ 60 
+IV.3.1.1 Calcul de l’amplitude 𝐴 ...................................................................................... 60 
+IV.3.1.2 Calcul de 𝜑 ......................................................................................................... 61 
+IV.3.2 La pulsation de Résonnance ...................................................................................... 61 
+
+ 
+IV.3.3 Bande passante .......................................................................................................... 63 
+IV.3.4 Coefficient de qualité ................................................................................................ 63 
+IV.3.5 Excitation périodique ................................................................................................ 64 
+IV.4 Impédance mécanique ...................................................................................................... 64 
+IV.4.1 Impédances mécaniques ............................................................................................ 64 
+IV.5 Exercices résolus .............................................................................................................. 65 
+IV.6 Exercices supplémentaires ............................................................................................... 84 
+Chapitre V : Oscillations libres des systèmes à plusieurs degrés de liberté 
+V.1 Introduction ....................................................................................................................... 87 
+V.2 Systèmes à deux degrés de liberté ..................................................................................... 87 
+V.2.1 Types de couplage ...................................................................................................... 87 
+V.2.1.1 Couplage Elastique............................................................................................... 87 
+V.2.1.2 Couplage Inertiel .................................................................................................. 88 
+V.2.1.3 Couplage Visqueux .............................................................................................. 88 
+V.2.2 Equations différentielles du mouvement .................................................................... 89 
+V.2.3 Méthode générale de résolution des équations de mouvement................................... 90 
+V.2.4 Etude d’un système mécanique à deux degrés de liberté ........................................... 90 
+V.2.4.1 Système complexe (masses-ressorts) ................................................................... 90 
+V.2.4.2 Étude des modes propres ...................................................................................... 93 
+V.2.4.3 Phénomène de battement...................................................................................... 94 
+V.3 Oscillations forcées des systèmes à deux degrés de liberté............................................... 96 
+V.3.1 Equations de Lagrange ............................................................................................... 96 
+V.3.2 Equation différentielle d’un système forcé à deux degrés de liberté  ......................... 96 
+V.3.3 Etude du régime permanent sinusoïdal (Résolution des d’équations différentielles) . 97 
+V.3.4 Calcul de X1 et X2 dans le cas de faible amortissement : ........................................... 98 
+V.3.4.1 Amortissement négligeable .................................................................................. 98 
+V.3.5 Les variations des amplitudes X1et X2 ........................................................................ 99 
+V.3.6 Application ............................................................................................................... 100 
+V.4 Oscillations de système mécaniques à N degrés de liberté ............................................. 102 
+V.4.1 définition ................................................................................................................... 102 
+V.4.2 Méthode de Lagrange de mise en équation de système à N degrés de liberté .......... 103 
+V.4.3 Mise en équation de système à N degrés de liberté .................................................. 103 
+V.4.3.1 Cas général de N degrés de liberté ..................................................................... 103 
+V.4.3.2 Modes propres de vibration d’un système mécanique à trois degrés de liberté . 103 
+
+ 
+V.5 Exercices résolus ............................................................................................................. 108 
+V.6 Exercices supplémentaires .............................................................................................. 130 
+Références Bibliographiques.................................................................................................. 134 
+ 
+ 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Chapitre I : 
+Généralités sur les Vibrations et les 
+équations de Lagrange 
+ 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+1 
+ 
+I.1 Définitions  
+I.1.1 Définition d’une oscillation (Vibration) 
+La vibration est un phénomène physique oscillatoire d’un corps en mouvement autour de sa 
+position d’équilibre. 
+I.1.2 Mouvement périodique : 
+ 
+Un mouvement périodique c'est un mouvement qui se répète et dont chaque cycle se reproduit 
+identiquement. La durée d'un cycle est appelée période T qui s’exprime en seconde (s).  
+- 
+Le nombre de répétition par seconde est appelé fréquence (notée ƒ, mesurée en (Hertz) 
+ou (s-1)). Elle est reliée à la période par : 
+ 
+ 
+ 
+ 
+ 
+𝑓= 
+1
+ T                      (I.1) 
+ 
+  
+- 
+Le nombre de tours par seconde est appelé pulsation (notée ω, mesurée en rad/s.) 
+𝜔= 2𝜋ƒ =
+2𝜋
+𝑇                 (I.2) 
+  Mathématiquement, le mouvement périodique de période T est défini par : x(t + T) = x(t). 
+I.I.3  Mouvement vibratoire : 
+ 
+Un mouvement vibratoire est un mouvement périodique se produisant de part est 
+d’autre d’une position d’équilibre. 
+I.1.4  Mouvement sinusoïdale : 
+Un mouvement vibratoire est sinusoïdal, si l’élongation x (y ou z) d’un point vibrant 
+est une fonction sinusoïdale simple du temps de type : 
+x(t) = A sin( ωt + φ) Ou bien x(t) = A cos( ωt + φ) 
+ x(t) est appelée l’élongation (ou la position) à l’instant t. 
+ A : l’amplitude d’un mouvement ou L’élongation maximale. 
+ω: La pulsation du mouvement et exprimée en (𝑟𝑎𝑑 /𝑠). 
+𝜑 : la phase initiale, correspond à la phase à l’instant 𝑡 = 0 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+2 
+ 
+ 
+Figure I.1 Exemple d’un mouvement périodique sinusoïdal 
+Exemple : Sur la figure I.1 considérons un mouvement vibratoire sinusoïdal de la forme : 
+x(t) = Acos( ωt + φ) , de période T= 1s et d’amplitude 1cm. 
+ω = 2π
+T = 6.28
+1
+= 6.28 rad. s−1 
+A = 1 ⇒x(t) = cos( 2πt + φ). 
+À t = 0 ⇒x(0) = 0 ⇒φ = 
+π
+2 ⇒x(t) = cos( 2πt +
+π
+2) (cm) 
+I.1.5  Mouvement Oscillatoire :  
+Un système oscillant est caractérisé par des mouvements périodiques au voisinage d’une 
+position d’équilibre sous l’effet d’une perturbation extérieure. Lorsque le mouvement est 
+sinusoïdal, l’oscillateur est dit harmonique. 
+On distingue deux types de types de vibrations (oscillations) : 
+- Les oscillations mécaniques (pendule simple, corde vibrante, …) 
+- Les oscillations électromagnétiques (Lumière, ondes radio, …) 
+I.2 Coordonnées généralisées d’un système physique 
+I.2.1  Coordonnées généralisées : 
+Les coordonnées généralisées sont tout ensemble de variables permettant de spécifier l'état 
+d'un système physique. Les coordonnées généralisées ne sont pas toujours supposées 
+indépendantes, et leur intérêt, par rapport aux seules coordonnées cartésiennes, est de pouvoir 
+choisir les coordonnées les plus adaptées pour représenter le système, en tenant compte de ses 
+contraintes.  
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+3 
+ 
+Exemple : dans le cas d'un pendule, il est avantageux d'utiliser l'angle du pendule parmi les 
+coordonnées généralisées. 
+Les coordonnées généralisées sont au nombre de n ≤3N, où N est le nombre de points 
+permettant de décrire le système et sont souvent notées : q1(t), q2(t) … … … qN(t). 
+I.2.2  Degré de liberté : 
+On appel degré de liberté (ddl) d’un système, la capacité de ce système d’effectuer le 
+mouvement de translation et de rotation par rapport aux axes. Où, le nombre de coordonnées 
+généralisées liées, pour configurer tous les éléments du système à tout instant 
+moins (-) le nombre de relations reliant ces coordonnées entre elles : 𝑑= 𝑁−𝑟. 
+ 𝑑: Degré de liberté. 
+𝑁 : Nombre de coordonnées généralisées. 
+𝑟 : Nombre de relations reliant ces coordonnées entre elles. 
+ Exemple :  
+Un cylindre homogène de masse M et de rayon R, roule sans glisser 
+sur une plate-forme horizontale. 
+On a deux coordonnées généralisées 𝑥 et 𝜃 donc : 𝑁= 2. 
+𝑥 et 𝜃 sont liées avec une relation: 𝑥 = 𝑟𝜃 donc : 𝑟= 1.                         Figure I.2 : cylindre 
+Donc : le nombre de degrés de liberté 𝑑= 𝑁−𝑟= 1. 
+ 
+Il est possible aussi de déterminer le degré de liberté DDL par la relation suivante : 
+DDL= [nombre de coordonnée générales]-[coordonnée = 0   ou Cst]. Nous pouvons citer 
+quelques exemples :  
+ Exemple : Particule en chute libre :       
+Sur les trois coordonnées x, y, z   
+ Nombre de coordonnée générales : 03.  
+On a deux coordonnées constantes : y et z.                                               Figure I.3 : Particule 
+ DDL= 3-2 =1.                                                                                
+ 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+4 
+ 
+I.3 Choix de la méthode  
+Le choix de la méthode de calcul à utiliser pour en aboutir à l’équation du mouvement  
+(EDM), on distingue : 
+- 
+L’équation de Newton. 
+- 
+L’équation de Lagrange. 
+I.3.1  Equation de Newton : 
+Ce formalisme est basé sur le principe fondamental de la dynamique il est appliqué selon 
+le cas de figure du mouvement à savoir : translation ou bien rotation. 
+I.3.1.1  Mouvement de translation : 
+Si un système de masse m est soumis à des forces extérieures, la loi fondamentale de la 
+dynamique (L.F.D.) nous donne :  
+∑F⃗ i
+i
+= mγ⃗ i= ma⃗ i                                  (I.3) 
+I.3.1.1  Mouvement de rotation : 
+La Loi fondamentale de la dynamique d’un mouvement de rotation s’écrit : 
+∑MΔ
+i
+(F⃗ i) = J Ӫ = J
+d2ϴ
+dt2                      (I.4) 
+ Exemple : (Masse-ressort)    
+Considérons une masse attachée à un ressort de constante de raideur K,  
+appliquant un déplacement sur la masse dans la direction x  
+F : Force de rappel du ressort : F = −Kx 
+L’application du formalisme de newton (PFD) en translation 
+conduit:                                                                                               Figure I.4 : Masse-
+ressort 
+∑F⃗ = Mẍ => −Kx = Mẍ ⇒ẍ +
+K
+M x = 0                                          
+De la forme : ẍ + ω0
+2 x = 0 = 0 =>  ω0 = √K
+M   
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+5 
+ 
+I.3.2  Equation de Lagrange : 
+La fonction de Lagrange (lagrangien du système) qui est la différence de l’énergie cinétique 
+Ec et de l’énergie potentielle Ep : 
+ L = Ec −EP                                       (I.5) 
+d
+dt (
+∂L
+∂q̇) −
+∂L
+ðq = Fext,q                           (I.6) 
+avec :  
+q: est la coordonnée généralisée qui caractérise le mouvement vibratoire. 
+Fext,q: Les forces extérieures généralisées. 
+I.3.2.1 Cas des systèmes conservatifs : 
+Pour un système conservatif, la force appliquée dérive d’un potentiel, l’équation de Lagrange 
+des systèmes conservatifs en absences des forces dépendantes du temps (libres) et définis par 
+une seule cordonnée généralisée (1DDL) s’écrit :  
+d
+dt (
+∂L
+∂q̇) −
+∂L
+∂q = 0                                   (I.7) 
+Pour un mouvement unidimensionnel x (translation), l’équation s’écrit :   
+d
+dt (
+∂L
+∂ẋ) −
+∂L
+∂x = 0                                         (I.8) 
+Pour un mouvement rotationnel θ  (rotation), l’équation s’écrit :  
+d
+dt (
+∂L
+∂θ̇) −
+∂L
+∂θ = 0                                         (I.9) 
+- 
+L’énergie cinétique de translation Ectran d’une masse ‟ m ”et de vitesse  ‟ v ” est : 
+Ec =
+1
+2 mV2 ⇒Ec =
+1
+2 mẋ2                     (I.10) 
+- 
+L’énergie cinétique de rotation Ecrot d’un corps de moment d’inertie I/Δ est : 
+Ec =
+1
+2 I/Δθ̇2                                             (I.11) 
+- 
+L’énergie potentielle Ep d’une masse dans un champ gravitationnel : 
+Ep = mgh                                               (I.12) 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+6 
+ 
+- 
+L’énergie potentielle d’un ressort :   
+Ep =
+1
+2 Kx2                                    (I.13) 
+ Exemple :  
+Reprenons le même exemple déjà traité par le formalisme de Newton, par le formalisme de 
+Lagrange (Masse-ressort).     
+Ec = 1
+2 M ẋ2 
+EP = EP(K) = 1
+2 K x2  
+ L = Ec −EP = 1
+2 M ẋ2 −1
+2 K x2 
+L’équation de Lagrange est donnée comme suit : 
+d
+dt (
+∂L
+∂ẋ) −
+∂L
+∂x = 0 ⇒  Mẍ +Kx = 0 ⇒ 𝐱̈ +
+K
+M x = 0  de la forme  ẍ + ω0
+2 x = 0 
+  Pulsation propre du système ω0 = √K
+M  
+ 
+I.3.2.2 Cas des forces de frottement dépendant de la vitesse : 
+Dans le cas de présence des forces de frottement qui dépendent de la vitesse [Amortissement], 
+l’équation de Lagrange s’écrit : 
+                  
+d
+ dt (
+∂L
+∂q̇) −
+∂L
+∂q +
+∂D
+∂q̇ = 0                                          (I.14) 
+D est la fonction de dissipation donnée par : D =
+1
+2 Гq̇2 
+I.3.2.3 Cas d’une force extérieure dépendant du temps 
+Dans le cas d’une force extérieure dépendant du temps, l’équation de Lagrange  s’écrit 
+comme :  
+                                             
+d
+dt (
+∂L
+∂q̇) −
+∂L
+∂q +
+∂D
+∂q̇ = Fext,q                           (I.15) 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+7 
+ 
+Et pour un système à plusieurs degrés de liberté, l’équation de Lagrange s’écrit :    
+                         
+d
+dt (
+∂L
+∂q̇) −
+∂L
+∂q +
+∂D
+∂q̇ = Fext,qi , i = 1,2 … . N                  (I.16) 
+I.4  Exercices corrigés  sur les vibrations  
+Exercice N°1 
+Un mouvement vibratoire est caractérisé par le déplacement suivant :  
+x(t) = 10 cos(50t + π
+2) 
+Ou x en centimètres (cm), t en secondes (s) et la phase en radians (rad).  
+1- Déterminer l’amplitude maximale. 
+2- Donner la pulsation,  
+3- la fréquence et la période du mouvement. 
+4- Exprimer la phase initiale (déphasage à l’origine). 
+5- Calculer le déplacement x et la vitesse v a l’instant t=0s. 
+Solution N°1 
+L’équation x(t) = 10 cos(50t +
+π
+2)  De la forme x(t) = A cos( ωt + φ) alors : 
+1-  L’amplitude maximale est 5 cm. (A=5cm). 
+2-  La pulsation  est ω=50 rad.s-1 
+3-  La fréquence ƒ : ƒ=
+ω
+2π =
+50
+2π =7.98 Hz , la période T = 
+1
+ f = 
+1
+ 7.98 = 0.125 s.  
+ 
+4-  La phase initiale :φ =
+π
+2  rad. 
+5-  Le déplacement, la vitesse : 
+A t = 0 s,  x(0) = 10 cos (50(0) +
+π
+2) = 0 m 
+ 
+           v(t) = ẋ(t) = −Aω sin( ωt + φ)         
+          v(0) = ẋ(0) = −10 ∗50 sin( 50(0) +
+π
+2) = −500 m/s2 
+ 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+8 
+ 
+ Exercice N°2 
+Les oscillations harmoniques d’un point matériel sont décrites par l’équation : 
+x(t) = 0.5 sin(25t +
+π
+4) (m)  
+1-  Trouvez l’amplitude A  et la pulsation 𝛚. 
+2-  Déterminer la fréquence f, la période du mouvement T et déphasage initiale 𝛗. 
+Solution N°2 
+1- L’amplitude A= 0.5 (m), La pulsation  est ω=25 rad.s-1. 
+2- La fréquence ƒ : ƒ=
+ω
+2π =
+25
+2π =3.98 Hz. 
+  - La période T = 
+1
+ f = 
+1
+ 3.98 = 0.25 s,  
+  - La phase initiale :φ =
+π
+4  rad      
+Exercice N°3 
+Une particule vibre autour d'une position d'équilibre prise comme origine avec une fréquence 
+de 100 Hz et une amplitude de 2 mm. Sachant que v(0) = 0. Ecrire l'équation horaire du 
+mouvement sous la forme x(t) = A cos( ωt + φ) et x(t) = A sin( ωt + φ). 
+Solution N°3 
+1-  l'équation horaire : 
+ L’amplitude A= 2. 10−3 (m) 
+ La pulsation  ω = 2πf , ω=628 rad.s-1 
+a- L'équation horaire : x(t) = A cos( ωt + φ) 
+                             v(t) = ẋ(t) = −Aω sin( ωt + φ) 
+                             v(0) = ẋ(0) = 0 ⇒sin(0) = 0 ⇒φ = 0 
+L'équation horaire demandée s'écrit : x(t) = 2. 10−3 cos(628. t) m 
+b- L'équation horaire : x(t) = A sin( ωt + φ) 
+L'équation horaire demandée s'écrit : x(t) = 2. 10−3 cos (628. t +
+π
+2) m 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+9 
+ 
+Exercice N°4 
+1- Déterminer l’équation de mouvement d’un pendule simple  
+de la Figure ci contre, constitué  d’une masse m et fils de  
+longueur L de masse négligeable pour  des faibles oscillations  
+par la méthode de Lagrange. 
+2- Quel est le nombre de degré de liberté. Justifier 
+Solution N°4 
+1-  L’équation de Lagrange caractérisant le système est donnée par :  
+d
+dt (
+∂L
+∂θ̇) −
+∂L
+∂θ = 0   
+Le lagrangien est donné par  L = Ec −EP  
+Ec = 1
+2 I/Δθ̇2 = 1
+2 ml2θ̇2 
+Ep = −mgh = −mglcosθ 
+Pour les faibles oscillations sinθ ≈θ et  
+cosθ = 1 −θ2
+2 
+L’énergie potentielle s’écrit : Ep = −mgh + mgl
+θ2
+2  
+Et le Lagrangien :  
+L = 1
+2 ml2θ̇2 −mgh + mgl θ2
+2 
+d
+dt (
+∂L
+∂θ̇) −
+∂L
+∂θ = 0 ⇒ ml2θ̈ + mglθ = 0  ⇒θ̈ +
+g
+l θ = 0                
+La pulsation propre du système ω0 = √
+g
+l  
+2-  le nombre de degré de liberté : 
+On a trois coordonnées généralisées 𝑥, y et 𝜃 donc : 𝑵 = 3. 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+10 
+ 
+x et θ sont liées avec une relation: x = Lcosθ   
+y et 𝜃 sont liées avec une relation: y = lsinθ 
+Donc  𝑟 = 2. 
+Donc : le nombre de degrés de liberté 𝑑= 𝑁−𝑟= 1. 
+Exercice N°5 
+Un oscillateur a pour équation réduite ẍ + 4ẋ + 16x = 0.  
+Calculer sa pulsation propre ω0, son coefficient d’amortissement 𝛿, pseudo pulsation ω, sa 
+pseudo-période T 
+Solution N°5 
+L’équation d’un oscillateur harmonique peut s’écrire sous la forme: ẍ + 2𝛿ẋ + ω0
+2x = 0         
+Par identification on trouve : 
+ 
+La pulsation propre ω0 :  ω0
+2 = 16 𝑟𝑎𝑑. 𝑠−1 ⇒ω0 = 4 𝑟𝑎𝑑. 𝑠−1 
+ le coefficient d’amortissement 𝛿 : 2𝛿= 4 ⇒ 𝛿= 2𝑠−1 
+ pseudo pulsation ω :  
+ω = √ω0
+2 −𝛿2 ⇒√16 −4 = √12 𝑟𝑎𝑑. 𝑠−1 
+ le pseudo-période T: 
+T =
+2π
+ω =
+6,28
+√12
+= 1.815  s 
+Exercice N°6 
+Un mouvement harmonique est décrit par : x(t) = 10 cos (
+π
+5) t , (x en (mm), t en secondes). 
+1- Déterminer la fréquence et la période du mouvement. 
+2- Déterminer l’amplitude du déplacement, de la  vitesse et de l’accélération. 
+3- Le déplacement, la vitesse et l’accélération aux instants t=0 s et t=1,2 s 
+ 
+ 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+11 
+ 
+Solution N°6 
+x(t) = 10 cos (π
+5) t 
+1-  La fréquence et la période du mouvement : 
+L'équation horaire : x(t) = Acos(ωt + φ) 
+ω = 2π𝑓= π
+5 ⇒𝑓= 1
+10 = 0.1 Hz 
+la période du mouvement T : 
+ T = 1
+𝑓= 1
+0.1 = 10 𝑠 
+2-  l’amplitude du déplacement, de la vitesse et de l’accélération : 
+x(t) = 𝐴𝑐𝑜𝑠(𝜔0𝑡+ 𝜑) 
+⇒ẋ(𝑡) = −𝐴𝜔𝑠𝑖𝑛(𝜔0𝑡+ 𝜑)  
+⇒ẍ(t) = −A𝜔2𝑐𝑜𝑠(𝜔0𝑡+ 𝜑)  
+x(t) = 10 cos
+π
+5 t ⇒ ẋ(t) = −2πsin
+π
+5 t ⇒ẍ(t) = −
+10π2
+25 cos (
+π
+5) t   
+-L’amplitude du déplacement A : A = 10 mm 
+-L’amplitude du déplacement ẋ0 : 
+ẋ0 = −2π mm. s−1 
+-L’amplitude de l’accélération : ẍ0  
+ẍ0 = −10 × (π
+5)
+2
+= −3,943mm/s2 
+3-  Le déplacement, la vitesse et l’accélération aux instants t=0 s et t=1,2 s : 
+à 𝑡= 0 ⇒{ 
+x(0) = 10 mm                
+ẋ(0) = 0 mm. s−1              
+ẍ(0) = −3,943mm/s2 
+     
+à 𝑡= 1.2 𝑠⇒{ 
+x(1,2) = 7,29 mm                
+ẋ(1,2) = 4,3 mm. s−1              
+ẍ(1,2) = 1,23mm/s2          
+     
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+12 
+ 
+I.5  Exercices supplémentaires   
+Exercice N°1 
+Les oscillations harmoniques d’un point matériel sont décrites par l’équation : 
+x(t) = 0.2 cos(πt + π
+4) 
+Trouvez : l’amplitude A, la pulsation ω, la période T, la fréquence 𝑓 et le déphasage initiale φ 
+Exercice N°2 
+Un mouvement harmonique est décrit par : x(t) = Acos(ω0t + φ) 
+Les conditions initiales sont : x(0) = x0, ẋ(0) = ẋ0 
+1-  Calculer A et φ . 
+2- Exprimer x(t) sous la forme x(t) = Bcos(ω0t) + Bsin(ω0t) et en déduire B et C. 
+Exercice N°3 
+Un système mécanique masse-ressort, oscille harmoniquement avec une amplitude A = 2cm, 
+et une fréquence 𝑓 = 1Hz. A l’instant t = 0, son déplacement est maximum. Sachant que la 
+masse m = 10 kg. 
+Calculer l’énergie cinétique, potentielle et totale de cet oscillateur à l’instant t = 2s . 
+Exercice N°4 
+L’´equation d’un oscillateur harmonique peut s’´ecrire sous la forme: 
+ẍ + 2δẍ + ω0
+2x = 0                             (∗)    
+Si l’on considère que les solutions sont de la forme x = ert. Donner : 
+1- L’équation caractéristique. 
+2- Déterminer la solution de cette équation pour le cas Δ< 0. 
+3- Dans le cas ou δ = 0, déduire la solution de l’´equation (*). 
+Exercice N°5 
+On considère un point matériel astreint à se déplacer sur un cercle de rayon R et de centre O 
+contenu dans le plan XOY. 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+13 
+ 
+1-  Traduire la liaison par une ou des relations mathématiques. 
+2-  Quel est le nombre de  degrés de liberté de ce point ? 
+3-  quelles sont les coordonnées généralisées que l’on peut utiliser pour repérer ce point ? 
+Exercice N°6 
+On considère un point matériel astreint à se déplacer sur une sphère. Répondre aux mêmes 
+questions que l’exercice précédent.   
+Exercice N°7 
+On considère un haltère constituée de deux masses identiques m, supposées ponctuelles, 
+reliées par une tige de longueur L, de diamètre et de masses négligeables. 
+1-  Comment s’écrit mathématiquement la liaison entre deux masses ? 
+2-  Quel est le nombre de  degrés de liberté de ce système ? 
+Exercice N°8 
+Pour repérer la position d'un solide dans l'espace, il faut repérer la position de trois points non 
+alignés A, B et C de ce solide. 
+1- Traduire les liaisons physiques par des relations mathématiques; quel est le nombre de 
+degrés de liberté de ce solide? 
+2- Quelles sont les coordonnées généralisées les plus couramment utilisées pour décrire le 
+mouvement d'un solide? 
+Exercice N°9 
+Un oscillateur a pour équation réduite ẍ + 16ẋ + 64x = 0.  
+1- Calculer sa pulsation propre ω0, la fréquence propre 𝑓0et  la période propre T0. 
+2- Déterminer le coefficient d’amortissement 𝛿 
+3- Déduire le pseudo- pulsation ω, pseudo période T 
+ 
+ 
+
+Chapitre I                                Généralités sur les Vibrations et les équations de Lagrange 
+ 
+14 
+ 
+Exercice N°10 
+Dans les systèmes mécaniques représentés sur les figures ci-dessous, les positions d’équilibre 
+sont représentées en pointillés. 
+   
+  
+ 
+ 
+ 
+          
+       Figure (a)                                     Figure (b) 
+                                     Figure (c) 
+1-  Quel est le nombre de degré de liberté du point matériel dans chaque système. 
+2-  Quelles sont les coordonnées généralisées que l’on peut utiliser pour définir le mouvement  
+       de ce point. 
+Exercice N°11 
+Un système mécanique est constitué d’un ressort de constante  
+de raideur k relié à une masse ponctuelle m, oscille autour  
+de sa position d’équilibre. 
+1-  Quel est le nombre de degré de liberté. Justifier. 
+2-  Retrouver l’équation différentielle du mouvement en appliquant les deux formalismes. 
+Exercice N°12 
+Un cylindre homogène de masse M et de rayon R, roule 
+sans glisser sur une plate-forme horizontale. Le centre du 
+cylindre est relié à un bâti par un ressort de raideur 2K 
+(Voir le schéma ci-contre). 
+Rappel : le moment d’inertie du cylindre J =
+1
+2 MR2 
+Répondre aux mêmes questions que l’exercice précédent.
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Chapitre II : 
+Oscillations libres non amortis des 
+systèmes à un degré de liberté 
+ 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+15 
+ 
+II.1  Les systèmes libres non amortis (Oscillateurs libres)   
+Un système oscillant en absence de toute force d’excitation (forces extérieures) est appelé 
+libre (oscillateur libre non amorti). Le nombre des variables indépendantes décrivant le 
+système est appelé degré de liberté (DDL). 
+II.2  Oscillateur harmonique 
+ En mécanique, on appelle oscillateur harmonique qui, dés qu’il soit écarté de sa position 
+d’équilibre d’une distance x (ou angle 𝜃), est soumis à une force de rappel opposée et 
+proportionnelle à l’écartement x (ou 𝜃). 
+II.3  Équation du mouvement 
+L’équation différentielle d’un mouvement libre non amorti est de la forme :  
+𝑞̈ + 𝜔0
+2𝑞= 0                                    (II.1) 
+L’équation de Lagrange pour les oscillations libres d’un système conservatif est donnée par : 
+𝑑
+𝑑𝑡(
+𝜕𝐿
+𝜕𝑞̇) −
+𝜕𝐿
+𝜕𝑞= 0                              (II.2) 
+La solution de l’équation (II.1) est donnée par : 
+ 
+𝑞(t) = Acos(ω0t + φ)                    (II.3) 
+ 
+A : Amplitude des oscillations, φ  : Phase initial. 
+ω0: La pulsation du système, elle dépend des éléments constitutifs (masse, ressort, fils…). 
+Les constantes  A et φ sont calculés à partir des conditions initiales : 
+{𝑞(𝑡= 0) = 𝑞0
+𝑞̇(𝑡= 0) = 𝑞0̇
+                               (II.4) 
+L’amplitude des oscillations d’un oscillateur harmonique libre ne dépend pas du temps. 
+De telles oscillations sont dites non amorties. 
+II.4  L’énergie cinétique et l’énergie potentielle  
+II.4.1  L’énergie cinétique 𝐄𝐜 : 
+L’énergie cinétique est une notion fondamentale en physique, en particulier en  
+dynamique. Comme toute énergie, l’énergie cinétique s'exprime en joules (J). 
+L'énergie cinétique d'un système est la somme des énergies cinétiques des corps qui le  
+composent. On distingue deux formes d’énergie cinétique : 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+16 
+ 
+ l’énergie cinétique de translation ; 
+ 
+ l’énergie cinétique de rotation. 
+Dans le cas d’un corps en translation, de masse m et de vitesse v, l'énergie cinétique Ec est  
+proportionnelle à la masse du corps et au carré de sa vitesse, soit la relation : 
+                        Ec =
+1
+2 mV2 ⇒Ec =
+1
+2 mẋ2                                (II.5) 
+Dans le cas d’un corps en rotation, l’énergie cinétique est proportionnelle au carré de la  
+vitesse angulaire θ̇, selon la relation : 
+                        Ec =
+1
+2 I/Δθ̇2                                                       (II.6) 
+Où  I/Δ représente le moment d’inertie du système. 
+II.4.2  L’énergie potentielle 𝐄𝐩 : 
+L’énergie potentielle est une notion fondamentale en physique, en particulier en dynamique. 
+Comme toute énergie, l’énergie potentielle s'exprime en joules (J).À chaque type d'interaction  
+correspond une énergie potentielle particulière : de pesanteur, électrique, élastique, etc. 
+II.4.2.1  Énergie potentielle de pesanteur : 
+L’énergie potentielle de pesanteur est proportionnelle à l’altitude h du corps et à l’intensité g  
+du champ de pesanteur considéré. Elle se note Ep et est exprimée en joules (J). Cette énergie  
+est définie par rapport à une position choisie arbitrairement servant de référence, en général : 
+ 
+   Ep = mgh                                                          (II.7) 
+avec m en kilogrammes (kg), g en newtons par kilogramme (𝑁. 𝑘𝑔−1) et h en mètres (m). 
+II.4.2.2  Énergie potentielle électrique : 
+Une particule chargée placée dans un champ électrique possède une énergie potentielle  
+électrique, notée Epe. Cette énergie dépend de la charge 𝑞 de la particule et du 
+potentiel  électrique 𝑉 du point où se trouve la particule : 
+                          Ep = 𝑞. 𝑉                                          (II.8) 
+avec 𝑞 en coulombs (𝐶) et 𝑉 en volts (𝑉). 
+ 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+17 
+ 
+II.4.2.3  Énergie potentielle élastique : 
+L’énergie potentielle élastique est l'énergie potentielle emmagasinée dans un corps élastique    
+lorsque  ce dernier est compressé ou étiré par rapport à sa position naturelle. Lorsque la force  
+comprimant ou  étirant le corps élastique cesse, celui-ci tend naturellement à retourner à sa  
+position naturelle et  transforme ainsi son énergie potentielle en énergie cinétique. 
+Dans le cas classique d’un ressort, l’énergie potentielle élastique Epdépend de l’allongement  
+ou du  raccourcissement du ressort, noté x, et de la constante de raideur K du ressort selon la  
+relation : 
+                           Ep =
+1
+2 Kx2                                         (II.9) 
+Avec K en newtons par mètre (N. m −1) et x en mètres (m). 
+II.5 Conditions d’équilibre 
+Deux conditions définissent le mouvement vibratoire : 
+ La condition d’équilibre : 
+∂Ep
+∂q |
+q=0
+= 0 
+ La condition de stabilité est donnée par : 
+∂2Ep
+∂q2 |
+q=0
+> 0 
+La figure II.1 montre la variation des énergies cinétique, potentielle et totale en fonction de x. 
+Dans un mouvement vibratoire, l’énergie totale est constante. L’énergie se transforme d’une 
+énergie cinétique à une énergie potentielle. Quand l’énergie cinétique diminue, l’énergie 
+potentielle augmente et vis versa. Cette propriété est appelée conservation 
+de l’énergie totale du système.  
+ 
+ 
+ 
+ 
+ 
+Figure. II.1 : Variation des énergies cinétique, potentielle et totale en fonction de x 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+18 
+ 
+L’énergie totale du système est égale à une constante. Elle est proportionnelle au carré de 
+l’amplitude et de la fréquence de l’oscillation.  
+          Em = Ec + Ep                                      (II.10) 
+II.6  Systèmes équivalents 
+C’est un système simple qu’on représente en générale par un ressort équivalent ou une masse 
+équivalente. 
+II.6.1 Ressorts équivalents : On a deux cas : 
+II.6.1.1 Ressorts en série  
+La constante de ressort équivalent 𝐊𝐞𝐪:  
+ 
+ 
+ 
+II.6.1.2 Ressorts en parallèle et solide intercalé entre 
+deux ressorts 
+La constante de ressort équivalent 𝐊𝐞𝐪: 
+ 
+Keq = K1 + K2  
+ 
+ 
+ 
+ 
+II.6.2 Cas d’un ressort de masse non négligeable. 
+m : La masse du ressort.  
+Au repos : 
+ 𝑙 : La longueur du ressort. 
+ dm : masse élémentaire située à une distance y  
+du point de suspension. 
+En mouvement : 
+ 𝑥(𝑡) : Déplacement instantané de l’extrémité mobile du ressort. 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+19 
+ 
+ 𝑑𝑦 =
+𝑦
+𝑙𝑥(𝑡) : Déplacement de la masse élémentaire 
+𝑠𝑎 𝑣𝑖𝑡𝑒𝑠𝑠𝑒=
+𝑦
+𝑙𝑥̇(𝑡)  
+-La masse linéique du ressort à une distance 𝑙: 𝜌=
+𝑚
+𝑙⇒𝑚= 𝜌𝑙 
+-La masse de l’élément 𝑑𝑦 du ressort :𝑚𝑠= 𝜌𝑑𝑦=
+𝑚
+𝑙𝑑𝑦 
+⇒L’énergie cinétique= ∑  tous les énergies de ses éléments 
+⇒𝐸𝑐= ∫
+1
+2 (
+𝑚
+𝑙𝑑𝑦) × (
+𝑦
+𝑙𝑥̇(𝑡)2)  
+𝐸𝑐= ∫1
+2 𝑚
+𝑙3
+𝑙
+0
+𝑥̇(𝑡)2𝑦2𝑑𝑦= 1
+2
+𝑚
+𝑙3 𝑥̇(𝑡)2. 𝑦3
+3 |
+0
+𝑙
+ 
+𝐸𝑐=  1
+2 (𝑚
+3 ) 𝑥̇(𝑡)2 = 1
+2 𝑚𝑒𝑞𝑥̇(𝑡)2 ,
+𝑚𝑒𝑞= 𝑚
+3 
+ 
+II.7  Moments d’inertie des solides réguliers  
+ 
+J =
+1
+2 MR2 
+ J = MR2 
+ J =
+1
+2 ML2 
+ J =
+1
+3 ML2 
+ J =
+2
+5 MR2 
+ J =
+2
+3 MR2 
+ 
+Figure. II.2 : Moments d’inertie des solides 
+ 
+- Le moment d’inertie d’une tige  de masse M de longueur  L autour de centre de gravité G  
+  est  J =
+1
+12 ML2  
+- Le moment d’inertie d’un  disque de masse M de rayon  R autour de centre de gravité G  
+  est  J =
+1
+2 MR2 
+-Théorème des axes parallèles (Huygens) : Le moment d’inertie d’un solide par rapport à 
+l’axe de rotation (Δ) parallèle à l’axe (D) passant par le centre de gravité (C.G) : 
+J(Δ) = J(D)(C. G) + Md2 = 1
+12 ML2 + Md2  
+J(D)(C. G) : le moment d’inertie de l’objet par rapport à l’axe (D) 
+ passant par (C. G). 
+d : la distance entre l’axe de rotation (Δ) parallèle à l’axe (D)  
+passant par (C. G). 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+20 
+ 
+II.8 Exercices résolus  
+Exercice N°1 
+Soit un système modélisé par une masse M et deux ressorts de raideur K.  
+(Voir le schéma ci-contre). 
+Valeurs numériques : M=0.5 kg, K=100 N/m. 
+1- Quelle est le type du système ? 
+2- Trouver l’énergie cinétique Ec et l’énergie potentielle Ep. 
+3- Etablir l’équation différentielle du mouvement en fonction de x. 
+4- Donner la solution finale si :  𝑥(0) = 1 𝑐𝑚 ; 𝑥̇(0) = 0. 
+5- Calculer l’énergie totale. 
+Solution N°1 
+1- Le type du système : Système libre à 1 ddl. 
+2- L’énergie cinétique Ec et l’énergie potentielle Ep : 
+Ec = 1
+2 Mẋ2 
+ EP = EP(K) + EP(K) = 1
+2 K x2 + 1
+2 K x2 = K x2 
+  L = Ec −EP 
+3- L’équation du mouvement: 
+d
+dt (dEc
+dẋ ) +
+dEp
+dx = 0 
+dEc
+dẋ = Mx ̇  ;  
+d
+  dt (
+dEc
+dẋ ) = Mẍ   
+dEp
+dx = 2Kx 
+L’équation du mouvement s’écrit :  
+Mẍ + 2kx = 0 ⇒ ẍ + 2k
+M x = 0 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+21 
+ 
+L’équation différentielle du mouvement est de la forme : ẍ + ω0
+2 x = 0 
+la pulsation propre :ω0
+2 =
+2K
+M ⇒ ω0 = √2K
+M =√
+200
+0.5 = 20 rad. s−1   
+La période propre T0 : T0 =
+𝟐𝝅
+ω0 = 2π√M
+2K = 2π√
+0.5
+200 = 0,314 s  
+La fréquence propre f0 : 𝑓0 =
+ω0
+𝟐𝝅=
+𝟏
+𝟐𝝅√2K
+M =
+𝟏
+𝟐𝝅√
+200
+0.5 = 3,184 Hz 
+4-la solution finale est : 
+x(𝑡) = 𝐴𝑐𝑜𝑠(𝜔0𝑡+ 𝜑) 
+ẋ(𝑡) = −𝐴𝜔0𝑠𝑖𝑛(𝜔0𝑡+ 𝜑) 
+{ẋ(0) = −𝐴ω0sin(φ) = 0 ⟹sin(φ) = 0 ⟹φ = 0                           
+x(0) = 𝐴= 1 cm = 0.01m                                                                         
+Alors : x(t) = 0,01 cos(𝜔0t) m ⇒  x(t) = 0,01 cos(20t) m 
+5- Energie Totale : 
+E(t) = Ec(t) + Ep(t)   
+E(t) = E(0) = Ec(0) + Ep(0) =
+1
+2
+M ẋ2(0) + K x2(0) = K. 𝐴2 = 100 × (0.01)2 
+E(t) = 0.01 J  
+Exercice N°2 
+Une poulie homogène  de masse  M = 2 kg et de rayon R = 0.2m.   
+On note : I/o = J/o =
+1
+2 MR2 , le moment d’inertie de  la poulie. 
+La poulie est suspendue par une corde inextensible a un bâti fixe. Aux  
+Extrémités de  la poulie  sont fixés un ressort de raideur k = 60 N/m,  
+et une  masse m = 0.5 kg  par un  fil inextensible de masse négligeable.  
+On néglige aussi la masse du  ressort et le frottement autour de l’axe de  
+la poulie. Si x est le déplacement vertical de la masse m. 
+1- Donner l’énergie cinétique Ec et l’énergie potentielle Ep du système  
+en fonction de 𝜃. 
+2- Trouver le lagrangien L et déduire l’équation du mouvement. 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+22 
+ 
+3- Trouver la pulsation propre ω0, la période propre  T0 et la fréquence propre 𝑓0.    
+4- Trouver la solution finale en prenant comme conditions initiales : θ(0) =
+π
+25 ; θ̇(0) = 0. 
+Solution N°2 
+1- l’énergie cinétique Ec et l’énergie potentielle Ep : 
+Ec = EM + Em 
+Ec =
+1
+2 Jθ̇2 +
+1
+2 mẋ2 , avec  x = Rθ ⇒ẋ = Rθ̇ 
+Ec =
+1
+2 (
+1
+2 MR2) θ̇2 +
+1
+2 mR2θ̇2  
+Ec = 1
+2 ( M
+2 + m) R2θ̇2 
+ EP = EP(K) =
+1
+2 kx2 ⇒ EP =
+1
+2 kR2θ2  
+ 2- Fonction de Lagrange : 
+L = Ec −EP 
+L = 1
+2 ( M
+2 + m) R2θ̇2 −1
+2 kR2θ2 
+L’équation différentielle du mouvement : 
+d
+dt (∂L
+∂θ̇) −∂L
+∂θ = 0 
+(∂L
+∂θ̇) = ( M
+2 + m) R2θ̇ ⇒  d
+dt (∂L
+∂θ̇) = ( M
+2 + m) R2θ̈  
+∂L
+∂θ = −kR2θ 
+Donc :  ( 
+M
+2 + m) R2θ̈ + kR2θ = 0 ⇒  θ̈ +
+2k
+M+2m θ = 0   
+3- la pulsation propre ω0, la période propre  T0 et la fréquence propre 𝑓0 :    
+La pulsation propre :ω0
+2 =
+2K
+M+2m ⇒ ω0 = √
+2K
+M+2m =√
+120
+3 = 6,324 rad. s−1   
+La période propre T0 : T0 =
+𝟐𝝅
+ω0 = 2π√M+2m
+2K = 2π√
+3
+120 = 0,992 s  
+La fréquence propre f0 : 𝑓0 =
+ω0
+𝟐𝝅=
+𝟏
+𝟐𝝅√
+2K
+M+2m =
+𝟏
+𝟐𝝅√
+120
+3 = 1,007 Hz 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+23 
+ 
+4-la solution finale  est : 
+𝜃(𝑡) = 𝐴𝑠𝑖𝑛(𝜔0𝑡+ 𝜑) ⇒ 𝜃̇(𝑡) = 𝐴𝜔0𝑐𝑜𝑠(𝜔0𝑡+ 𝜑) 
+{
+θ̇(0) = 𝐴𝜔0𝑐𝑜𝑠(φ) = 0 ⟹cos(φ) = 0 ⟹φ = π
+2                                                                                  
+θ(0) = 𝐴sin(φ) = π
+25 ⟹Asin (π
+2) = π
+25 ⟹A = π
+25                                                                              
+ 
+Donc : 
+ θ(t) =
+π
+25  sin (𝜔0t +
+π
+2) ⇒θ(t) =
+π
+25  sin (6,324t +
+π
+2)  
+ 
+Exercice N°3 
+Soit une poulie (cylindre creux) de masse M et de rayon R peut tourner 
+librement autour de son axe fixe. La poulie est suspendue en son centre par 
+une corde inextensible a un bâti fixe. De part et d’autre de la poulie on 
+fixe sur sa périphérie deux ressorts de même raideur k. les deux ressorts 
+ont leur autre extrémité reliée au sol. On donne le moment 
+d’inertie Jcylindre/O = MR2. 
+Valeurs numériques : M=1 kg, K=50 N/m, R=0.2 m 
+1- Quelle est le type du système ? 
+2- Trouver l’énergie cinétique Ec et l’énergie potentielle Ep. 
+3- Déterminer l’équation différentielle du mouvement en fonction de 𝜃. 
+4- Trouver la solution finale en prenant comme conditions initiales: 𝜃(0) = 0 ; 𝜃̇(0) = 5𝜔0. 
+5- Calculer l’énergie totale 
+ Solution N°3 
+1- Le type du système : Système libre à 1 ddl. 
+2- L’énergie cinétique Ec et l’énergie potentielle Ep : 
+ 
+     Ec =
+1
+2 Jθ̇2 =
+1
+2 MR2θ̇2 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+24 
+ 
+    EP = EP(K) + EP(K) =
+1
+2 kx2 +
+1
+2 k x2 = k x2  , x = Rθ 
+    EP = kR2θ2 
+    L = Ec −EP 
+3- L’équation de Lagrange est donnée par : 
+𝑑
+𝑑𝑡(
+𝜕𝐿
+𝜕𝜃̇) −
+𝜕𝐿
+𝜕𝜃= 0 𝑜𝑢 
+𝑑
+𝑑𝑡(
+𝜕𝐸𝑐
+𝜕𝜃̇ ) +
+𝜕𝐸𝑝
+𝜕𝜃= 0    
+ 
+dEc
+dθ̇ = MR2θ̇  ;  
+d
+  dt (
+dEc
+dθ̇ ) = MR2θ̈   
+dEp
+dθ = 2KR2θ  
+L’équation du mouvement s’écrit :  
+MR2θ̈ + 2kR2θ = 0 ⇒ θ̈ + 2k
+M θ = 0 
+L’équation différentielle du mouvement est de la forme : 𝑥̈ + ω0
+2 x = 0 
+la pulsation propre :ω0
+2 =
+2K
+M ⇒ ω0 = √2K
+M =√
+100
+1 = 10 rad. s−1   
+La période propre T0 : T0 =
+𝟐𝝅
+ω0 = 2π√M
+2K = 2π√
+1
+100 = 0,628 s  
+La fréquence propre f0 : 𝑓0 =
+ω0
+𝟐𝝅=
+𝟏
+𝟐𝝅√2K
+M =
+𝟏
+𝟐𝝅√
+100
+1 = 1,592 Hz 
+4-la solution finale est : 
+{θ(𝑡) = 𝐴𝑠𝑖𝑛(𝜔0𝑡+ 𝜑)      
+θ̇(𝑡) = 𝐴𝜔0𝑐𝑜𝑠(𝜔0𝑡+ 𝜑) 
+{
+θ(0) = 0 ⇒𝐴sin(φ) = 0 ⟹sin(φ) = 0 ⟹φ = 0                                                                               
+θ̇(0) = 𝐴𝜔0𝑐𝑜𝑠(φ) = 5ω0 ⇒A =
+5
+𝑐𝑜𝑠(φ) =
+5
+𝑐𝑜𝑠(0) = 5                                                                      
+Donc : θ(t) = 5 sin(10t) m 
+  5- Energie Totale : 
+E(t) = Ec(t) + Ep(t)   
+E(t) = E(0) = Ec(0) + Ep(0) = 1
+2 MR2θ̇
+2(0) + kR2θ2(0) = 1
+2 MR2(5𝜔0)2
+=
+1
+2
+(1 × (0.2)2) × (0.01)2 = 2 × 10 −6J 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+25 
+ 
+Exercice N°4 
+On considère le système mécanique représenté à la figure  
+ci-contre. La tige de masse négligeable et de longueur 2L 
+La tige effectue des oscillations de faibles amplitudes autour d'un axe  
+fixe passant par le point O. Le milieu de la tige (point b) est relié à un  
+bâti par un ressort  de raideur K et son extrémité libre porte une masse  
+M.  
+1- Quel est le nombre de degré de liberté du système étudier. 
+2- Trouver l’énergie cinétique 𝐸𝑐 et l’énergie potentielle 𝐸𝑝 du  
+    système (pour la variable 𝜃). 
+3- En déduire l’équation différentielle du mouvement de ce système, utiliser la  
+    variable 𝜃, et préciser sa fréquence propre  𝑓0. 
+4- La solution de l’équation différentielle est de la forme : 𝜃(𝑡) = 𝐴𝑠𝑖𝑛(𝜔0𝑡+ 𝜑). 
+   Déterminer l’amplitude  𝐴 et la phase initiale 𝜑 si à l’instant 𝑡= 0,  
+            𝜃(0) =
+𝜋
+20 ; 𝜃̇(0) = 0 
+ 
+Solution N°4 
+1- Le nombre de degré de liberté du système : 
+Le système oscille à un degré de liberté car il y a une seule variable indépendante qui 
+caractérise le mouvement. 
+2- L’énergie cinétique 𝐸𝑐 et l’énergie potentielle 𝐸𝑝 (variable 𝜃): 
+EC = ECM =
+1
+2 JMθ̇2,  JM = M(2L)2 = 4ML2 
+Ec = 1
+2 (4ML2)θ̇2 ⇒ Ec = 2ML2θ̇2 
+EP = EP(M) + EP(K)  
+Ep = Mgh + 1
+2 Kx2  
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+26 
+ 
+Faibles amplitudes θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃,  cos θ = √1 −sin2(θ) ≈1 −
+θ2
+2 
+x = L sin θ ⇒x = L θ 
+h = 2L(1 −cosθ) ⇒h = 2L (1 −1 + θ2
+2 ) ⇒h = Lθ2 
+Ep = Mgh + 1
+2 KL2θ2  
+Ep = MgLθ2 + 1
+2 KL2θ2 ⇒Ep = 1
+2 (2MgL + KL2)θ2 
+3- L’équation différentielle du mouvement et la fréquence propre : 
+ 𝑑
+𝑑𝑡(𝜕𝐿
+𝜕𝜃̇) −𝜕𝐿
+𝜕𝜃= 0 𝑜𝑢 𝑑
+𝑑𝑡(𝜕𝐸𝑐
+𝜕𝜃̇ ) + 𝜕𝐸𝑝
+𝜕𝜃= 0   
+𝑑
+𝑑𝑡(𝜕𝐸𝑐
+𝜕𝜃̇ ) + 𝜕𝐸𝑝
+𝜕𝜃= 0   
+dEc
+dθ̇ = 4ML2θ̇  ;  
+d
+  dt (
+dEc
+dθ̇ ) = 4ML2θ̈   
+dEp
+dθ = (2MgL + KL2)θ  
+L’équation du mouvement s’écrit :  
+4ML2θ̈ + (2MgL + KL2)θ = 0 ⇒ θ̈ +
+(2MgL + KL2)
+4ML2
+θ = 0 
+⇒ θ̈ + ( 𝑔
+2𝐿+ 𝐾
+4𝑀) θ = 0 
+L’équation différentielle du mouvement est de la forme : θ̈ + ω0
+2 θ = 0 
+ω0
+2 = ( 𝑔
+2𝐿+ 𝐾
+4𝑀) ⇒ 𝜔0 = √( 𝑔
+2𝐿+ 𝐾
+4𝑀)  
+𝑓0 = ω0
+2𝜋= 1
+2𝜋√( 𝑔
+2𝐿+ 𝐾
+4𝑀) 
+4- L’amplitude 𝐴 et la phase 𝜑 : 
+La solution de l’équation différentielle est : 
+𝜃(𝑡) = 𝐴𝑠𝑖𝑛(𝜔0𝑡+ 𝜑) ⇒ 𝜃̇(𝑡) = 𝐴𝜔0𝑐𝑜𝑠(𝜔0𝑡+ 𝜑) 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+27 
+ 
+{
+θ̇(0) = 0 ⇒𝐴𝜔0𝑐𝑜𝑠(φ) = 0 ⟹cos(φ) = 0 ⟹φ = π
+2                                                                                            
+θ(0) = π
+20 ⇒𝐴sin(φ) = π
+20 ⟹Asin (π
+2) = π
+20 ⟹A = π
+20                                                                                      
+Les conditions donnent : A =
+π
+20  et φ =
+π
+2 
+Exercice N°5  
+Un système mécanique est constitué une barre de masse M 
+et de longueur L oscille autour de l’articulation O dans le  
+plan de la figure. A l’extrémité de cette barre, on place un ressort 
+de constante de raideur  K. A l’équilibre, la barre est verticale et le  
+ressort de  raideur  K est au repos.  
+1- Donner le moment d’inertie du système (en utilisant le 
+     Théorème de Huygens). 
+2- Donner l’expression l’énergie cinétique 𝐸𝑐 et l’énergie potentielle 𝐸𝑝 du système dans le  
+    cas des faibles oscillations (pour variable 𝜃). 
+3- Déterminer l’équation différentielle du mouvement en fonction de 𝜃. 
+4- Trouver la solution finale en prenant comme conditions initiales:  𝜃(0) =
+𝜋
+22 ; 𝜃̇(0) = 0. 
+Solution N°5 
+1- Le moment d’inertie total  𝐽𝑀 : 
+𝐽𝑀= 𝐽𝑀/𝐶𝐺+ 𝐽𝑀/𝑂 
+𝐽𝑀= 𝑀𝐿2
+12 + 𝑀𝐿2 ⇒𝐽𝑀= 13𝑀𝐿2
+12
+ 
+2- L’énergie cinétique 𝐸𝑐 et l’énergie potentielle 𝐸𝑝 (variable 𝜃): 
+EC = 1
+2 JMθ̇2 = 1
+2 (13𝑀𝐿2
+12
+) θ̇2 
+EP = EP(M) + EP(K) 
+Ep = Mgh + 1
+2 Kx2 
+Faibles oscillations θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃,  cos θ = √1 −sin2(θ) ≈1 −
+θ2
+2 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+28 
+ 
+x = L sin θ ⇒x = L θ 
+h = L(1 −cosθ) ⇒h = L (1 −1 + θ2
+2 ) ⇒h = Lθ2
+2 
+Ep = Mg Lθ2
+2 + 1
+2 KL2θ2 ⇒Ep = 1
+2 (MgL + KL2)θ2 
+Fonction de Lagrange : 
+ L = Ec −EP 
+ L = 1
+2 (13𝑀𝐿2
+12
+) θ̇2 −1
+2 (MgL + KL2)θ2 
+3- l’équation différentielle du mouvement en fonction de 𝜃 : 
+d
+dt (∂L
+∂θ̇) −∂L
+∂θ = 0 
+(∂L
+∂θ̇) = ( 13𝑀𝐿2
+12
+) θ̇ ⇒  d
+dt (∂L
+∂θ̇) = ( 13𝑀𝐿2
+12
+) θ̈  
+∂L
+∂θ = −(MgL + KL2)θ 
+L’équation du mouvement s’écrit :  
+( 13𝑀𝐿2
+12
+) θ̈ + (MgL + KL2)θ = 0 
+θ̈ + (
+12𝑔
+13𝐿+
+12𝐾
+13𝑀) θ = 0 
+L’équation différentielle du mouvement est de la forme : 𝜃̈ + ω0
+2 θ = 0 
+la pulsation propre :ω0
+2 = (
+12𝑔
+13𝐿+
+12𝐾
+13𝑀) ⇒ ω0 = √(
+12𝑔
+13𝐿+
+12𝐾
+13𝑀)  
+La fréquence propre f0 : 𝑓0 =
+ω0
+𝟐𝝅=
+𝟏
+𝟐𝝅√(
+12𝑔
+13𝐿+
+12𝐾
+13𝑀) 
+4-la solution finale  est : 
+𝜃(𝑡) = 𝐴𝑠𝑖𝑛(𝜔0𝑡+ 𝜑) ⇒ 𝜃̇(𝑡) = 𝐴𝜔0𝑐𝑜𝑠(𝜔0𝑡+ 𝜑) 
+{
+θ̇(0) = 𝐴𝜔0𝑐𝑜𝑠(φ) = 0 ⟹cos(φ) = 0 ⟹φ = π
+2                                                                                  
+θ(0) = 𝐴sin(φ) = π
+22 ⟹Asin (π
+2) = π
+22 ⟹A = π
+22                                                                              
+ 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+29 
+ 
+Donc : θ(t) =
+π
+22  sin (𝜔0t +
+π
+2) 
+Exercice N°6 
+Pour le système mécanique de la figure ci-contre,  
+on considère une barre de masse négligeable de  
+longueur 2L. Sur ses extrémités sont fixés une  
+masse m, et des ressorts de constante K. 
+La position d’équilibre correspond à θ(0) = 0.   
+1- Quelle est le type du système ? 
+2- Déterminer l’énergie cinétique 𝐸𝑐 et l’énergie  
+    potentielle 𝐸𝑝 du système (pour la variable θ). 
+3- Etablir l’équation différentielle du mouvement   
+    libre pour de oscillations de faibles amplitudes. 
+4- Trouver la pulsation propre ω0, la période propre  T0 et la fréquence propre 𝑓0.    
+6- Trouver la solution θ(𝑡). 
+Solution N°6 
+1-Le type du système : Système libre à 1 ddl 
+2- L’énergie cinétique 𝐸𝑐 et l’énergie potentielle 𝐸𝑝 : 
+EC = ECRot = 1
+2 Jmθ̇2, Jm = m(L)2 = mL2  
+EC = 1
+2 mL2θ̇2 
+EP = EP(K) + EP(K) + EP(K) 
+Ep = 1
+2 Kx2 + 1
+2 Kx2 + 1
+2 Kx2 
+Faibles amplitudes θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃 
+x = L sin θ ⇒x = L θ 
+ Ep = 1
+2 K(Lθ)2 + 1
+2 K(Lθ)2 + 1
+2 K(Lθ)2 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+30 
+ 
+Ep = 3
+2 KL2θ2  
+Le Lagrangien:  
+ 
+  
+L = Ec −EP ⇒L = 1
+2 mL2θ̇2 −3
+2 KL2θ2 
+3- L’équation différentielle du mouvement en fonction de θ : 
+Formalise de Lagrange : 
+d
+dt (∂L
+∂θ̇) −∂L
+∂θ = 0 
+(∂L
+∂θ̇) = mL2θ̇ ⇒  d
+dt (∂L
+∂θ̇) = mL2θ̈  
+∂L
+∂θ = −3
+4 KL2θ 
+L’équation du mouvement s’écrit :  
+mL2θ̈ + 3
+4 KL2θ = 0 
+θ̈ + 3K
+4m θ = 0 
+4- la pulsation propre ω0, la période propre  T0 et la fréquence propre 𝑓0 :    
+L’équation différentielle du mouvement est de la forme : 𝜃̈ + ω0
+2 θ = 0 
+la pulsation propre : ω0
+2 = 3K
+4m ⇒ ω0 = √3K
+4m  
+La période propre T0 : T0 =
+𝟐𝝅
+ω0 = 2π√4m
+3K   
+La fréquence propre f0 : 𝑓0 =
+ω0
+𝟐𝝅=
+𝟏
+𝟐𝝅√3K
+4m 
+5- Ecriture de la solution θ(𝑡) : 
+𝜃̈ + ω0
+2 θ = 0  Système libre non amorti donc la solution est de la forme : 
+𝜃(𝑡) = 𝐴𝑠𝑖𝑛(𝜔0𝑡+ 𝜑). 
+ 
+ 
+ 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+31 
+ 
+II.9  Exercices supplémentaires   
+Exercice N°1 
+Un système mécanique est constitué d’un ressort de constante de raideur k relié à une masse 
+ponctuelle M, oscille autour de sa position d’équilibre. 
+Données numériques : M = 0,2 kg , K = 6 N. m−1 
+1- Déterminer l’énergie cinétique et potentielle du système. 
+2- Déduire le lagrangien.  
+3- Donner l’équation de mouvement et sa solution. 
+4- Calculer la pulsation propre 𝛚𝟎, la période propre T0 et la fréquence propre 𝑓0. 
+5- Donner la solution finale si : 𝑥(0) = 3 mm;  𝑥̇(0) = 0. 
+6- Calculer l’énergie totale de l’oscillateur harmonique. Conclure 
+ 
+Exercice N°2  
+Dans la figure ci-dessous, un système mécanique constitue d’une masse M=0.5 kg, d’un 
+ensemble de ressorts.  
+On donne : k = 60N/m. 
+1- Simplifier le schéma en calculant le ressort équivalent  
+2- Trouver l’énergie cinétique Ec et l’énergie potentielle Ep. 
+3- Donner l’équation de mouvement et sa solution. 
+4- Calculer la pulsation propre 𝛚𝟎, la période propre T0 et la fréquence propre f0. 
+5- Donner la solution finale si :  x(0) = 2 cm ; ẋ(0) = 0. 
+6- Calculer l’énergie totale. 
+ 
+ 
+ 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+32 
+ 
+Exercice N°3  
+Un système mécanique est constitué une tige de 
+longueur 3L  de masse négligeable est  articulée  
+O et porte à son extrémité C une masse m   
+(Voir le schéma ci-contre). Deux ressorts de raideur 
+K1 et K2 sont liés à la tige aux points A et  
+B respectivement. 
+A l’équilibre, la tige est horizontale et elle est écartée 
+d’un angle θ supposé très petit (les faibles oscillations). 
+1- Calculer l’énergie cinétique et potentielle du système. 
+2- Déduire le lagrangien. 
+3- Etablir l’équation du mouvement. 
+4- Trouver la solution θ(t) si 𝜃(0) =
+π
+20 ; 𝜃̇(0) = 0. 
+Exercice N°4  
+Un masse M (assimilable à un point matériel A) est suspendue  
+à un fil passant par une poulie de masse m, de rayon R. 
+On note  𝐽/𝑜=
+1
+2 𝑀𝑅2 le moment d’inertie de la poulie par rapport 
+A l’axe 𝑂𝑦 passant par 𝑂 et perpendiculaire au plan de la poulie. 
+On admettra que le fil ne glisse pas sur la poulie. 
+La poulie est suspendue par son centre `a un ressort de constante  
+de raideur 𝑘, et de longueur à vide 𝑙0. On néglige les  
+frottements. On appelle z et Z, respectivement,  
+l’écarts de la masse M et de la poulie par rapport à leur position 
+d’équilibre. 
+1- Donner l’énergie mécanique et l’énergie du système en fonction de 𝑧 et de 𝑧̇ (on 
+     n’explicitera pas 𝑙𝑒, longueur à  l’équilibre du ressort). 
+
+Chapitre II           Oscillations libres des systèmes non amortis à un degré de liberté  
+ 
+33 
+ 
+2- Déterminer l’équation du mouvement. 
+3- Donner la période des petites oscillations de la masse autour de sa position d’équilibre. 
+ 
+Exercice N°5  
+Soit une masse m fixée à l’extrémité d’une tige de masse négligeable et de longueur 2L . 
+(Voir le schéma ci-dessous). La tige effectuée des oscillations de faibles amplitudes autour 
+d’un axe O et perpendiculaire au plan du mouvement. Le point b de la tige, tel que  Ob = L, 
+est relié à deux bâtis fixes  A1 et A2 respectivement par deux ressorts de raideur K1 et K2.  
+A l’équilibre, la tige est verticale.  
+1- Sachant qu’à l’équilibre, les deux ressorts ne sont pas déformés, établir l’équation     
+    différentielle du mouvement  du système.   
+2- Si m, K1,K2 et L sont donnés, quelle condition doit satisfaire la longueur a pour que le   
+     système puisse osciller ?  
+3- Cette condition étant satisfaite, déterminer l’expression de la pulpation propre du système.       
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Chapitre III : 
+Oscillations libres amorties des 
+systèmes à un degré de liberté 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+34 
+ 
+III.1 Introduction 
+Dans les oscillations amorties, les forces de frottement sont prisent en considération. Les 
+frottements sont visqueux et dépend de la vitesse. 
+III.2 Oscillateur amorti  
+Le mouvement oscillatoire harmonique n’existe pas dans la réalité : tout système mécanique 
+réel présentant un frottement, une partie de l’énergie mécanique est dissipée en chaleur, et les 
+oscillations du système sont amorties. 
+III.3 Frottement et coefficient d’amortissement 
+III.3.1 Frottements visqueux :  
+La force de frottement visqueux est proportionnelle à la vitesse de déplacement et de sens 
+contraire.        
+F⃗ = −α. v⃗                                                  (III. 1)                             
+ 𝛂 : Le coefficient de frottement visqueux (kg/s). 
+III.3.2 Frottements solides :  
+La force de frottement est constante et opposée au mouvement.  
+III.4 Equation de Lagrange 
+L’équation de Lagrange dans le cas d’un système libre amorti s’écrit : 
+𝑑
+𝑑𝑡(
+∂𝐿
+∂𝑞̇) −
+∂𝐿
+∂𝑞+
+∂𝐷
+∂𝑞̇ = 0                          (III. 2)                               
+On définit la fonction de dissipation par :  
+𝐷=
+1
+2 α. 𝑞̇2 ⇒
+∂𝐷
+∂𝑞̇ = α. 𝑞̇, 𝑞̇ = 𝑥̇𝛼                     (III. 3)              
+𝑥𝛼: le déplacement de l′amortisseur            
+La forme de l’équation différentielle est : 
+𝑞̈ + 2𝛿𝑞̇ + ω0
+2𝑞= 0                              (III. 4)                               
+Avec :    
+𝛿 est le coefficient d’amortissement. 
+ω0 : la pulsation propre. 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+35 
+ 
+III.5  Régimes de l’oscillateur amorti 
+L’équation différentielle d’un oscillateur amorti est : 
+𝑞̈ + 2𝛿𝑞̇ + ω0
+2𝑞= 0. 
+Il existe trois régimes possibles: 
+III.5.1 Régime apériodique ( 𝛿> ω0 ), les frottements sont importants, la valeur du 
+coefficient d’amortissement est grande, le système revient lentement à sa position d’équilibre 
+sans effectuer des oscillations  et la solution  de l’équation différentielle est de la forme : 
+                             𝑞(𝑡) = 𝐴1𝑒𝑠1𝑡+ 𝐴2𝑒𝑠2𝑡                                
+𝑞(𝑡) = 𝐴1𝑒[−𝛿−√𝛿2−ω02]𝑡+ 𝐴2𝑒[−𝛿+√𝛿2−ω02]𝑡                (III. 5)                
+𝐴1 𝑒𝑡 𝐴2 sont des constantes d’intégration définies par les conditions initiales. 
+III.5.2 Régime critique (𝛿= ω0 ), le retour à la position d’équilibre se fait sans oscillation et 
+rapidement. Il permet de fixer la limite entre les régimes pseudopériodique et apériodique,   la 
+solution est de la forme :  
+𝑞(𝑡) = (𝐴1 + 𝐴2)𝑒−𝛿𝑡                                                                  (III. 6)         
+ 
+𝐴1 𝑒𝑡 𝐴2 ∶ Constantes d’intégration définies par les conditions initiales. 
+III.5.3 Régime pseudopériodique ( 𝛿< ω0), (régime des faibles amortissements) on observe 
+que l’amplitude des oscillations est toutefois décroissante, elle est pondérée au fil du temps 
+par un facteur exponentiel décroissant dépendant du frottement, et la solution  de l’équation 
+différentielle est de la forme : 
+𝑞(𝑡) = 𝐴𝑒−𝛿𝑡𝑐𝑜𝑠(𝜔𝑡+ 𝜑)                                             (III. 7)                                         
+ 
+𝐴 𝑒𝑡 𝜑 sont des constantes d’intégration déterminées à partir des conditions initiales. 
+𝜔 est la pseudo pulsation définie par : 
+ω = √ω0
+2 −δ 2                                                                (III. 8) 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+36 
+ 
+. 
+ Figure III.1 : La variation de q(t) en fonction du temps t pour les trois régimes (Régime 
+apériodique,  Régime critique  et Régime pseudopériodique). 
+La figure III.1  illustre la variation de q(t) en fonction du temps t pour les trois régimes (Régime 
+apériodique,  Régime critique  et Régime pseudopériodique). 
+III.6 Décrément logarithmique 
+Le décrément logarithmique est la mesure logarithmique de la décroissance périodique d’une 
+grandeur oscillatoire (amplitude du mouvement).   
+𝐷= 𝑙𝑛
+𝐴(𝑡1)
+𝐴(𝑡2) = 𝑙𝑛
+𝐴(𝑡1)
+𝐴(𝑡1+𝑇) = −𝑙𝑛
+𝐴(𝑡1+𝑇)
+𝐴(𝑡1)            (III. 9)                
+Ou : 
+D =
+1
+n ln
+A(t)
+A(t+nT)                                                     (III. 10)   
+ n : le nombre de périodes  
+En remplaçant les formules des amplitudes, on obtient à : 
+𝐷= δ. T                                                                            (III. 11)              
+ 
+est le coefficient d’amortissement. 
+T  est le pseudo période. Elle est donnée par :  
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+37 
+ 
+𝑇= 2𝜋
+ω                                                               (III. 12) 
+𝜔 est la pseudo pulsation, elle est égale à :  
+ω = √ω0
+2 −δ 2                                              (III. 13)                                                     
+ 
+III.7 Coefficient de Qualité : 
+Est une mesure sans unité du taux d’amortissement d’un oscillateur. Le coefficient de qualité 
+permet de quantifier la qualité d’un système oscillatoire. Plus l'amortissement est faible, plus 
+la qualité du système est grande. Or Q est d'autant plus grand. 
+Q = 2𝜋∙𝐸𝑠𝑦𝑠
+𝐸𝑑𝑖𝑠𝑠
+= ω0
+2 δ                                       (III. 14) 
+III.8 Energie Mécanique 
+Pour le cas d’un système faiblement amorti (𝛿≪ω0), l’énergie mécanique s’écrit : 
+ 
+E(t) = E0. e−2δt                                           (III. 15)                                            
+ 
+E0 = E(0)  Energie totale initiale (à t =0), E0 = E(0) = Ec(0) + Ep(0) 
+ 
+ 
+ 
+ 
+ 
+ 
+Figure III.2 : La variation de   l’énergie totale (mécanique) en fonction de temps t avec 
+frottement 
+Le système amorti perd de l'énergie par des phénomènes de dissipation (frottement). L'énergie 
+totale du système décroît au cours du temps. 
+ 
+ 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+38 
+ 
+III.9 Exercices résolus  
+Exercice N°1 
+Soit un système mécanique constitue d’une masse M = 0.5 kg , 
+d’un ensemble de ressorts et d’un amortisseur de 𝛼= 1 kg/s. 
+(voir le schéma ci-contre).  
+On donne : K = 60 N/m  ,  x(0) = 0.1 m , ẋ(0) = 2 m. s−1 
+1- Quel est le nombre de degré de liberté du système ? 
+2- Simplifier le schéma en calculant le ressort équivalent  
+3- Trouver l’énergie cinétique, potentielle et de dissipation. 
+4- Etablir l’équation différentielle du mouvement dans le régime des  
+    faibles amortissements.  
+5- Calculer l’énergie totale à t = 0 et donner son expression finale  en fonction du temps. 
+6- Calculer la valeur de α pour que l’amplitude atteint une valeur de 1mm après une  
+    oscillation pseudo-périodique.  
+Solution N°1 
+1- le nombre de degré de liberté : 1 
+2-le schéma équivalent et le ressort équivalent  keq:  
+1
+keq
+= 1
+2k + 1
+2k + 1
+2k ⇒keq = 2k
+3 
+keq = 2 × 60
+3
+= 40 N/m 
+3- l’énergie cinétique, potentielle et de dissipation : 
+ l’énergie cinétique: Ec =
+1
+2 MV2 ⇒Ec =
+1
+2 Mẋ2 
+ l’énergie potentielle:   EP = EP(Keq) =
+1
+2 Keq x2 =
+1
+2 (
+2K
+3 ) x2 =
+1
+3 Kx2  
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+39 
+ 
+ l’énergie de dissipation :  ED =
+1
+2 α(ẋα)2 =
+1
+2 αẋ2 
+4- l’équation différentielle du mouvement dans le régime des faibles amortissements : 
+Formalise de Lagrange : 
+d
+dt (∂Ec
+∂ẋ ) + ∂ED
+∂ẋ + ∂EP
+∂x = 0    
+(∂Ec
+∂ẋ ) = Mẋ ⇒
+𝑑
+𝑑𝑡(
+∂Ec
+∂𝑥̇ ) = Mẍ 
+∂ED
+∂ẋ = αẋ  
+∂EP
+∂x = Keqx 
+L’équation différentielle s’écrit :  
+Mẍ + αẋ + Keqx = 0 ⇒ẍ + α
+M ẋ +
+Keq
+M x = 0 
+L’équation différentielle de système est de la forme : ẍ + 2𝛿ẋ + ω0
+2x = 0 
+Par identification on trouve :  
+Le coefficient d’amortissement 𝛿 : 
+2𝛿=
+α
+M ⇒ 𝛿=
+α
+2𝑀=
+1
+2 × 0.5 = 1 𝑠−1 
+La pulsation propre ω0 : 
+ω0
+2 =
+Keq
+M ⇒ ω0 = √Keq
+M = √2k
+3M = √2 × 60
+3 × 0,5 = 8,944 𝑟𝑎𝑑. 𝑠−1   
+La pseudo-pulsation ω : 
+ω = √ω0
+2 −𝛿2 ⇒√80 −1 = √79 = 8,888 𝑟𝑎𝑑. 𝑠−1 
+Le pseudo période T: 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+40 
+ 
+T =
+2π
+ω =
+6,28
+8,888 = 0,706  s 
+La solution de l’équation différentielle du mouvement : 
+x(𝑡) = 𝐴0𝑒−𝛿𝑡𝑠𝑖𝑛(ω𝑡+ 𝜑) 
+5- l’énergie totale à t = 0 s : 
+E0 = E(0) = Ec(0) + Ep(0) = E(0) = 1
+2 Mẋ2(0) + 1
+2Keq x2(0) 
+E(0) = (1
+2 × 0,5 × 2) + (1
+2 × 40 × (0,1)2) = 0,7 J 
+L’expression de l’énergie totale du système : 
+E(t) = E0. e−2δt = 0,7e−2t J  
+6- La valeur de α pour que l’amplitude atteint une valeur de 1mm après une  oscillation  
+     pseudo-périodique :  
+Le décrément logarithmique D :  
+D = ln
+A(t)
+A(t + T) 
+ D = ln 100
+1
+= 4.6  
+D = δ. T = δ 
+2π
+ω = δ
+2π
+ω02−𝛿2  
+D2 = 4π2δ2
+ω0
+2 −δ2 ⇒ D2(ω0
+2 −δ2) = 4π2δ2 ⇒δ2(4π2 + D2) = D2ω0
+2  
+⇒δ =
+Dω0
+√4π2 + D2 = 6.3854 s−1 
+α = 2δM = 2 × 6.3854 × 0.5 = 6.3854 kg/s 
+α = 6.3854 kg/s 
+ 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+41 
+ 
+Exercice N°2 
+Soit une poulie (cylindre creux) de masse M et de rayon R peut tourner 
+librement autour de son axe fixe. La poulie est suspendue par une corde 
+inextensible a un bâti fixe. Aux Extrémités de  la poulie  sont fixés un 
+ressort de raideur K, et une masse M par un  fil inextensible de masse 
+négligeable. On néglige aussi la masse du  ressort et le frottement autour de 
+l’axe de la poulie.  On donne le moment d’inertie J/O =
+1
+2 MR2. 
+Valeurs numériques :  
+ M = 1kg, K = 50 N/m,  R = 0.2 m, α = 1 kg/s. 
+1- Trouver l’énergie cinétique Ec, l’énergie potentielle Ep et l’énergie de dissipation ED. 
+2- Etablir l’équation différentielle du mouvement en fonction de variable 𝜃.   
+3- Donner la solution dans le régime des faibles amortissements ( 𝛿< ω0). 
+4- Calculer le coefficient de qualité du système mécanique Q. 
+5- après 15 périodes, l’amplitude du mouvement diminue de 30% de sa valeur initiale.  
+    Calculer le décrément logarithmique D.   
+Solution N°2 
+1- L’énergie cinétique Ec, potentielle Ep et de dissipation ED: 
+L’énergie cinétique Ec: 
+Ec = 1
+2 J/0θ̇2 = 1
+2 (1
+2 MR2) θ̇2 
+L’énergie potentielle Ep: 
+ EP = EP(K) = 1
+2 Kx2 , avec  x = Rθ ⇒ẋ = Rθ̇ 
+ EP = 1
+2 kR2θ2 
+ 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+42 
+ 
+L’énergie de dissipation ED: 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋ2 
+ED = 1
+2 αR2θ̇2 
+2- L’équation différentielle du mouvement en fonction de variable 𝜃.   
+Formalisme de Lagrange :  
+𝑑
+𝑑𝑡(
+∂𝐿
+∂𝜃̇) −
+∂𝐿
+∂𝜃+
+∂ED
+∂𝜃̇ = 0  𝑜𝑢 
+𝑑
+𝑑𝑡(
+∂Ec
+∂𝜃̇ ) +
+∂ED
+∂𝜃̇ +
+∂EP
+∂𝜃= 0    
+(∂Ec
+∂𝜃̇ ) = (1
+2 MR2) θ̇ ⇒𝑑
+𝑑𝑡(∂Ec
+∂𝜃̇ ) = 1
+2 MR2θ̈ 
+∂ED
+∂𝜃̇ = αR2θ̇ 
+∂EP
+∂θ = kR2θ 
+1
+2 MR2θ̈ + αR2θ̇ + kR2θ = 0 
+L’équation différentielle s’écrit :  
+θ̈ + 2α
+M θ̇ + 2K
+M θ = 0 
+L’équation différentielle de système est de la forme : θ̈ + 2𝛿θ̇ + ω0
+2θ = 0 
+Par identification on trouve :  
+Le coefficient d’amortissement 𝛿 : 
+2δ = 2α
+M ⇒ δ = α
+M = 1
+1 = 1 s−1 
+La pulsation propre ω0 : 
+ω0
+2 = 2K
+M ⇒ ω0 = √2K
+M = √2 × 50
+1
+= 10 𝑟𝑎𝑑. 𝑠−1   
+3- la solution dans le régime des faibles amortissements.  
+θ(t) = A0e−δtsin(ωt + φ) 
+ω = √ω0
+2 −𝛿2 ⇒√100 −1 = √99 = 9.949 𝑟𝑎𝑑. 𝑠−1 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+43 
+ 
+4- le coefficient de qualité du système mécanique Q : 
+Q = ω0
+2δ =
+10
+2 × 1 = 5 ⇒  Q = 5 
+5- Le décrément logarithmique D :  
+D = 1
+n ln
+A(t)
+A(t + nT) ⇒ D = 1
+15 ln
+100
+100 −30 = 0.0237 
+D = 0.0237 
+ 
+Exercice N°3 
+Dans le système ci-contre, un disque homogène de masse M  
+et de rayon R peut tourner librement avec un angle θ autour de  
+son axe fixe. La masse m sur le plan horizontal est reliée à un 
+amortisseur  de coefficient α et au disque par un fil inextensible et 
+non glissant.  
+Valeurs numériques : M = 2kg, m = 1kg, R = 0.2 m, α = 1 kg/s K = 72N/m.   
+1- Trouver la relation entre x et θ. 
+2- Donner l’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de  dissipation ED en   
+   fonction de la variable x, ainsi la solution dans le régime des faibles  amortissements  
+   ( 𝛿< ω0). Le moment d’inertie du disque autour de son axe est :  J/0 =
+1
+2 MR2. 
+3- Trouver le Lagrangien et déduire l’équation du mouvement en  fonction de variable  x . 
+4- Calculer le coefficient de Qualité é du système mécanique Q. 
+5- Définir et calculer le décrément logarithmique D. 
+6- Donner le nombre de périodes n pour lequel l’amplitude du mouvement devient 60% de sa  
+     valeur initiale. 
+ 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+44 
+ 
+Solution 3 
+1- la relation entre x et θ :  x = Rθ 
+2- l’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de dissipation ED en  fonction  
+     de la variable x : 
+ L’énergie cinétiqueEc : 
+Ec = EcM + Ecm 
+Ec = 1
+2 J/0θ̇2 + 1
+2 mẋ2 
+x = Rθ ⇒ẋ = Rθ̇ 
+Ec = 1
+2 (1
+2 MR2) θ̇2 + 1
+2 mẋ2 = 1
+2 (1
+2 MR2θ̇2) + 1
+2 mẋ2 
+Ec = 1
+2 (1
+2 M + m) ẋ2 
+ L’énergie potentielle Ep: 
+ EP = EP(K) = 1
+2 Kx2  
+ L’énergie de dissipation ED: 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋ2 
+3- Le Lagrangien est : 
+L = Ec −EP = 1
+2 (1
+2 M + m) ẋ2 −1
+2 Kx2 
+Le Formalisme Lagrangien : 
+d
+dt (∂Ec
+∂ẋ ) + ∂ED
+∂ẋ + ∂EP
+∂x = 0    
+(∂Ec
+∂ẋ ) = (1
+2 M + m) ẋ ⇒𝑑
+𝑑𝑡(∂Ec
+∂𝑥̇ ) = (1
+2 M + m) ẍ 
+∂ED
+∂ẋ = αẋ  
+∂EP
+∂x = Kx 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+45 
+ 
+L’équation différentielle s’écrit :  
+(m + M
+2) ẍ + αẋ + Kx = 0 ⇒ẍ +
+α
+m + M
+2
+ẋ +
+K
+m + M
+2
+x = 0 
+L’équation différentielle de système est de la forme : ẍ + 2𝛿ẋ + ω0
+2x = 0 
+Par identification on trouve :  
+Le coefficient d’amortissement 𝛿 : 
+2𝛿=
+α
+m + M
+2
+⇒ 𝛿=
+α
+M + 2m =
+2
+2 + (2 × 1) = 0,5 𝑠−1 
+La pulsation propre ω0 : 
+ω0
+2 =
+K
+m + M
+2
+⇒ ω0 = √
+K
+m + M
+2
+= √
+72
+1 + 2
+2
+= 6 𝑟𝑎𝑑. 𝑠−1   
+La solution est : 
+x(𝑡) = 𝐴0𝑒−𝛿𝑡𝑠𝑖𝑛(ω𝑡+ 𝜑) 
+4- le coefficient de qualité du système mécanique Q : 
+Q = ω0
+2δ =
+6
+2 × 0.5 = 4 ⇒  Q = 6 , Q = 6 ≫1 
+  Le régime des faibles amortissements. 
+5- Le décrément logarithmique D :  
+D = δ. T = 2πδ
+ω =
+2πδ
+√ω0
+2 −𝛿2 = 2 × 3,14 × 0,5
+√36 −1
+ = 0,810 ⇒  D = 0,530    
+6-  Le nombre de périodes n : 
+D = 1
+n ln
+A(t)
+A(t + nT) ⇒n = 1
+D ln
+A(t)
+A(t + nT) ⇒ n =
+1
+0.53 ln (100
+60 ) = 3.14 
+n ≈3 oscillations 
+ 
+ 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+46 
+ 
+Exercice N°4 
+Un disque homogène de masse M et de rayon 2R  
+est relié à sa périphérie à un ressort de raideur K  
+et à un amortisseur de coefficient de frottement 𝛂. Une masse 
+2m est suspendue à un fil enroulé autour de la périphérie du  
+disque et une autre masse 𝐦 suspendue à un fil enroulé  
+autour d’un sillon de rayon 𝐑 gravé sur la surface du disque. 
+Les fils sont supposés inextensibles  et non glissants. 
+Le disque peut tourner librement autour de son axe fixe.  
+Le moment d’inertie du disque autour de son axe est :  J/0 =
+1
+2 MR2. 
+On donne : α = 8 N. s/m, K = 2 N/m ,M = 2m = 1kg, m = 0.5kg  
+1- Trouver l’énergie cinétique Ec, l’énergie potentielle Ep, ainsi  la fonction de  
+    dissipation ED pour 𝜃≪1. (à l’équilibre le ressort n’était pas déformé). 
+2-  Etablir l’équation différentielle du mouvement. 
+3-  déduire la pulsation propre  ω0  et le coefficient d’amortissement 𝛿. 
+4-  Trouver la nature de mouvement. 
+5-  Quelle est la valeur  de  𝛂 qui ne pas dépasser pour avoir des oscillation. 
+Solution 4 
+1- L’énergie cinétique Ec, l’énergie potentielle Ep, ainsi  la fonction de  dissipation ED :  
+ l’énergie cinétique Ec : 
+Ec = Ec disque + Ec 2m + Ec m 
+Ec = 1
+2 (1
+2 M(2R)2) θ̇2 + 1
+2 (2m)Ẋ2 + 1
+2 (m)ẋ2 
+Puisque le fil est non glissant et inextensible on a : 
+ { x = Rθ 
+ X = 2Rθ  ⇒{ ẋ = Rθ̇   
+Ẋ = 2Rθ̇  
+Ec = 1
+2 (1
+2 M(2R)2) θ̇2 + 1
+2 (m)4R2θ̇2 + 1
+2 (2m)R2θ̇2 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+47 
+ 
+Ec = MR2θ̇2 + 2mR2θ̇2 + mR2θ̇2 
+Ec = (M + 2m + m)R2θ̇2 
+Ec = (M + 3m)R2θ̇2  
+ l’énergie potentielle Ep: 
+EP = EP(K) + EP(2m) + EP(m) 
+EP = 1
+2 KX2 + 2mgx −mgX 
+EP = 1
+2 K4R2θ2 + 2mgRθ −mg2Rθ ⇒ EP = 2KR2θ2  
+ la fonction de  dissipation ED : 
+ED = 1
+2 α(Ẋα)
+2 = 1
+2 αẊ2 
+ED = 1
+2 α4R2θ̇2 ⇒ ED = 2αR2θ̇2 
+Le Lagrangien est : 
+L = Ec −EP = (M + 3m)R2θ̇2 −2KR2θ2 
+2- L’équation différentielle du mouvement : 
+Formalisme de Lagrange :  
+𝑑
+𝑑𝑡(
+∂𝐿
+∂𝜃̇) −
+∂𝐿
+∂𝜃+
+∂ED
+∂𝜃̇ = 0  𝑜𝑢 
+𝑑
+𝑑𝑡(
+∂Ec
+∂𝜃̇ ) +
+∂ED
+∂𝜃̇ +
+∂EP
+∂𝜃= 0    
+(∂Ec
+∂𝜃̇ ) = 2(M + 3m)R2θ̇ ⇒𝑑
+𝑑𝑡(∂Ec
+∂𝜃̇ ) = 2(M + 3m)R2θ̈ 
+∂ED
+∂𝜃̇ = 4αR2θ̇ 
+∂EP
+∂θ = 4kR2θ 
+L’équation différentielle s’écrit :  
+ (M + 3m)R2θ̈ + 4αR2θ̇ + 4kR2θ = 0 
+ θ̈ +
+4αR2
+2(M + 3m)R2 θ̇ +
+4kR2
+2(M + 3m)R2 θ = 0 
+ θ̈ +
+2α
+(M + 3m) θ̇ +
+2k
+(M + 3m) θ = 0 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+48 
+ 
+3- La pulsation propre  ω0  et le coefficient d’amortissement 𝛿: 
+L’équation différentielle de système est de la forme : θ̈ + 2𝛿θ̇ + ω0
+2θ = 0 
+Par identification on trouve :  
+Le coefficient d’amortissement 𝛿 : 
+2𝛿=
+2α
+M + 3m ⇒ 𝛿=
+α
+M + 2m =
+8
+1 + 1 = 4 𝑠−1 
+La pulsation propre ω0 : 
+ω0
+2 =
+2k
+(M + 3m) ⇒ ω0 = √
+2k
+(M + 3m) = √
+2 × 2
+1 + (3 × 0.5) = 1.264 𝑟𝑎𝑑. 𝑠−1   
+4- La nature de mouvement : 
+𝛿2 −ω0
+2 = (4)2 −(1.264)2 = 6.4 > 0 ⇒ Le mouvement apériodique. 
+5-  Pour avoir des oscillations il faut que 𝛿2 −ω0
+2 < 0 ⇒𝛿< ω0 ⇒α < √2K(M + 3m) 
+ ⇒𝛼< 4 Ns/m  
+ 
+Exercice N°5 
+On considère le système mécanique ci-contre,  
+constitué d’une tige de longueur L et de masse  
+négligeable pouvant tourner dans un plan vertical  
+autour de son axe fixe O. Le point A est relié à un bâti   
+fixe par un amortisseur  de  coefficient de frottement 
+ visqueux α. A l’autre extrémité de la tige est fixée une  
+masse ponctuelle m qui est reliée à un second  bâti  
+fixe par un ressort de raideur K.  
+On se place dans le cas des oscillations libres de faible amplitude. 
+1- Quel est le nombre de degré de liberté du système étudie. Justifier ? 
+2- calculer l’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de dissipation ED en  
+    fonction de la variable θ. 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+49 
+ 
+3- Etablir l’équation différentielle du mouvement dans le régime des  faibles amortissements  
+    ainsi que sa solution. 
+4- Après 15 périodes, l’amplitude du mouvement diminue de 25% de sa valeur initiale.  
+  Calculer le décrément logarithmique D.    
+5- En déduire le nombre de périodes pour lequel l’énergie total diminue avec le même  
+  pourcentage .conclure  
+Solution N°5 
+1-Le système oscille à un degré de liberté car il y a une seule variable indépendante qui  
+   caractérise le mouvement. 
+2- Les énergies cinétiqueEc, potentielle Ep et la fonction de dissipation ED (variable 𝛳) : 
+ L’énergie cinétique Ec: 
+EC = ECm =
+1
+2 Jm/oθ̇2,  Jm = m (
+L
+2)
+2
+= 
+mL2
+4 
+Ec = 1
+2 (mL2
+4 ) θ̇2  
+ L’énergie potentielle Ep: 
+EP = EP(m) + EP(K)  
+Ep = mgh + 1
+2 Kx2  
+Faibles amplitudes θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃,  cos θ = √1 −sin2(θ) ≈1 −
+θ2
+2 
+x = L
+2 sin θ ⇒x = L
+2 θ 
+h = L
+2 (1 −cosθ) ⇒h = L
+2 (1 −1 + θ2
+2 ) ⇒h = L
+4 θ2 
+Ep = mg L
+4 θ2 + 1
+2 K L2
+4 θ2 ⇒Ep = 1
+2 ( mgL
+2
++ KL2
+4 ) θ2 
+ L’énergie de dissipation ED: 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋ2 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+50 
+ 
+ED = 1
+2 (αL2
+4 ) θ̇2 
+3- L'équation différentielle du mouvement satisfaite par θ : 
+  𝑑
+𝑑𝑡(∂Ec
+∂𝜃̇ ) + ∂ED
+∂𝜃̇ + ∂EP
+∂𝜃= 0    
+(∂Ec
+∂𝜃̇ ) = (mL2
+4 ) θ̇ ⇒𝑑
+𝑑𝑡(∂Ec
+∂𝜃̇ ) = (mL2
+4 ) θ̈ 
+∂ED
+∂𝜃̇ = (αL2
+4 ) θ̇ 
+∂EP
+∂θ = ( mgL
+2
++ KL2
+4 ) θ 
+L’équation différentielle s’écrit :  
+(mL2
+4 ) θ̈ + (αL2
+4 ) θ̇ + ( mgL
+2
++ KL2
+4 ) θ = 0  
+ θ̈ +
+(αL2
+4 )
+(mL2
+4 )
+θ̇ +
+( mgL
+2
++ KL2
+4 )
+(mL2
+4 )
+θ = 0 
+ θ̈ + α
+m θ̇ + (2g
+L + K
+m) θ = 0 
+L’équation différentielle de système est de la forme : θ̈ + 2𝛿θ̇ + ω0
+2θ = 0 
+Par identification on trouve :   
+Le coefficient d’amortissement 𝛿 : 
+2𝛿= α
+m ⇒ 𝛿= α
+2m 
+La pulsation propre ω0 : 
+ω0
+2 = (2g
+L + K
+m) ⇒ ω0 = √(2g
+L + K
+m) 
+La solution est : 
+x(𝑡) = 𝐴0𝑒−𝛿𝑡𝑠𝑖𝑛(ω𝑡+ 𝜑) avec 𝜔= √ω0
+2 −𝛿2 
+4- le décrément logarithmique 𝐷.    
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+51 
+ 
+D = 1
+n ln
+A(t)
+A(t + nT) ⇒D = 1
+15 ln (
+100
+100 −25) = 0.0191 
+D = 0.0191 
+5- le nombre de périodes pour lequel l’énergie total diminue avec le même  
+  Pourcentage : 
+D = 1
+2n ln
+E(t)
+E(t + nT) ⇒n = 1
+2D ln
+E(t)
+E(t + nT) 
+n = 1
+2D ln
+E(t)
+E(t + nT) = n =
+1
+2 × 0.0191 ln
+100
+100 −25 = 34.90 
+n ≅35 oscillations 
+L’énergie totale du système décroit deux fois plus rapide que l’amplitude d’oscillation. 
+ 
+Exercice N°6 
+Une tige de longueur 3L porte en ses extrémités des  
+masses M et m. La tige peut tourner autour d’un  
+point o. L’ensemble des frottements est symbolisé  
+par l’amortisseur de coefficient α. A l’équilibre le  
+ressort était non déformé et la tige était verticale. 
+1- Quel est le nombre de degré de liberté du système  
+    étudie. Justifier ? 
+2- Trouver l’énergie cinétique Ec, l’énergie potentielle Ep,  
+    et la fonction de dissipation ED en fonction de la variable θ. 
+3- Trouver le Lagrangien et l’équation du mouvement. Déduire 𝜹 et 𝝎𝟎. 
+4- Déterminer la solution dans le régime des faibles amortissements. 
+5- déduire  le coefficient de qualité du système mécanique Q. 
+6- Donner l’expression de l’énergie mécanique. 
+7- Après 30 périodes, l’amplitude du mouvement diminue de 45% de sa valeur initiale.  
+    Calculer le décrément logarithmique D.    
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+52 
+ 
+Solution 6 
+1-Le système oscille à un degré de liberté car il y a une seule variable indépendante qui  
+   caractérise le mouvement. 
+2- l’énergie cinétique Ec, l’énergie potentielle Ep, et la fonction de dissipation ED. 
+ L’énergie cinétique Ec: 
+EC = ECm + ECM = 1
+2 Jm/oθ̇
+2 + 1
+2 JM/oθ̇
+2 
+ Jm/o = mL2 
+JM/o = M(2L)2 = 4ML2  
+EC = 1
+2 mL2θ̇
+2 + 1
+2 (4ML2)θ̇
+2 
+EC = 1
+2 (m + 4M)L2θ̇
+2 
+ L’énergie potentielle Ep: 
+EP = EP(K) + EP(m) + EP(M)  
+Ep = 1
+2 Kx2 + mgh −MgH 
+Faibles amplitudes θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃,  cos θ = √1 −sin2(θ) ≈1 −
+θ2
+2 
+x = L sin θ ⇒x = L θ 
+h = L(1 −cosθ) ⇒h = L (1 −1 + θ2
+2 ) ⇒h = Lθ2
+2 
+H = 2L(1 −cosθ) ⇒h = 2L (1 −1 + θ2
+2 ) ⇒H = Lθ2 
+Ep = 1
+2 KL2θ2 + mg Lθ2
+2 −Mg Lθ2 
+Ep = 1
+2 KL2θ2 + 1
+2 g(m −2M)Lθ2 
+ L’énergie de dissipation ED: 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋ2 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+53 
+ 
+ED = 1
+2 αL2θ̇2 
+3-  L'équation différentielle du mouvement satisfaite par θ : 
+Fonction de Lagrange :   L = Ec −EP ⇒L =
+1
+2 (m + 4M)L2θ̇2 −
+1
+2 KL2θ2 −
+1
+2 g(m −2M)Lθ2 
+Formalisme de Lagrange :  
+𝑑
+𝑑𝑡(
+∂𝐿
+∂𝜃̇) −
+∂𝐿
+∂𝜃+
+∂ED
+∂𝜃̇ = 0  𝑜𝑢 
+𝑑
+𝑑𝑡(
+∂Ec
+∂𝜃̇ ) +
+∂ED
+∂𝜃̇ +
+∂EP
+∂𝜃= 0 
+  𝑑
+𝑑𝑡(∂Ec
+∂𝜃̇ ) + ∂ED
+∂𝜃̇ + ∂EP
+∂𝜃= 0    
+(∂Ec
+∂𝜃̇ ) = (m + 4M)L2θ̇ ⇒𝑑
+𝑑𝑡(∂Ec
+∂𝜃̇ ) = (m + 4M)L2θ̈ 
+∂ED
+∂𝜃̇ = αL2θ̇ 
+∂EP
+∂θ = KL2θ + g(m −2M)Lθ = (KL2 + g(m −2M)L)θ 
+L’équation différentielle s’écrit :  
+(m + 4M)L2θ̈ + αL2θ̇ + (KL2 + g(m −2M)L)θ = 0  
+ θ̈ +
+αL2
+(m + 4M)L2 θ̇ + (KL2 + g(m −2M)L)
+(m + 4M)
+θ = 0 
+θ̈ +
+α
+(m + 4M) θ̇ + (KL2 + g(m −2M)L)
+(m + 4M)L2
+θ = 0 
+L’équation différentielle de système est de la forme : θ̈ + 2𝛿θ̇ + ω0
+2θ = 0 
+Par identification on trouve :  
+Le coefficient d’amortissement 𝛿 : 
+2𝛿=
+α
+(m + 4M) ⇒ 𝛿=
+α
+2(m + 4M) 
+La pulsation propre ω0 : 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+54 
+ 
+ω0
+2 = (KL2 + g(m −2M)L)
+(m + 4M)L2
+⇒ ω0 = √(KL2 + g(m −2M)L)
+(m + 4M)L2
+ 
+4- la solution dans le régime des faibles amortissements : 
+θ(𝑡) = 𝐴0𝑒−𝛿𝑡𝑐𝑜𝑠(ω𝑡−𝜑) avec 𝜔= √ω0
+2 −𝛿2 
+5- le coefficient de qualité du système mécanique Q : 
+Q = ω0
+2δ =
+√(KL2 + g(m −2M)L)
+(m + 4M)L2
+α
+2(m + 4M)
+ 
+6- l’expression de l’énergie mécanique : 
+     E(t) = E0. e−2δt 
+7- Calculer le décrément logarithmique D :    
+D = 1
+n ln
+A(t)
+A(t + nT) ⇒D = 1
+30 ln (
+100
+100 −45) = 0.0199 
+D = 0.0199 
+ 
+III.10  Exercices supplémentaires   
+Exercice N°1 
+ 
+Un système mécanique constitue d’une masse 
+M = 1 kg , d’un ressort de constante de raideur  
+K = 50 N/m et d’un amortisseur de coefficient  
+𝛼= 2 kg/s (voir le schéma ci-contre). 
+1- Déterminer l’équation du mouvement. 
+2- Déterminer : le coefficient d’amortissement 𝛿, la pulsation propre ω0, la pseudo- 
+     pulsation ω et le pseudo période T. 
+3- Trouver la solution de l’équation différentielle du mouvement si :  
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+55 
+ 
+    𝑥(0) = 0;  𝑥̇(0) = 5 𝑚. 𝑠−1. 
+4- Donner l’expression de l’énergie mécanique (l’énergie totale du système). 
+5- Calculer le coefficient de qualité du système mécanique Q et le décrément logarithmique D.  
+Exercice N°2 
+Le système de la figure ci-contre est constitué  
+d’un disque de masse M = 2kg et de rayon  
+ R en rotation autour de son axe fixe. 
+Un fil inextensible de masse négligeable entraine 
+ le disque sans glissement sur sa périphérie. 
+Il porte à son extrémité une masse m = 1kg ,  
+un ressort de constante de raideur K = 25 N/m et un amortisseur  
+de coefficient de frottement α = 2 kg/s.     
+A l’autre extrémité est attaché un autre ressort de raideur K.  
+1- Trouver la relation entre 𝑥 et 𝜃. 
+2- Trouver l’énergie cinétique Ec, l’énergie potentielle Ep et la fonction de dissipation ED en  
+    fonction de la variable θ. Le moment d’inertie du disque autour de son axe est : 
+   J/0 =
+1
+2 MR2. 
+3- Donner l’équation différentielle du mouvement en  fonction de variable. 
+4- Donner la solution dans le régime des faibles amortissements ( 𝛿< ω0). 
+5- Après 30 oscillations pseudopériodiques, l’énergie totale du système vibratoire diminue de  
+    70% de sa valeur initiale.  
+   a- Calculer le décrément logarithmique D. 
+   b- Après combien d’oscillations pseudopériodiques, l’amplitude du mouvement devient  
+   égale à 60% de sa valeur initiale 
+6- Quelle est la valeur de α pour laquelle le mouvement devient critique. 
+7- L’énergie totale du système est-elle conservative ? Expliquer.  
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+56 
+ 
+Exercice N°3 
+Un système mécanique comprenant une barre horizontale de 
+masse négligeable et de longueur 2L qui peut pivoter sans 
+frottement autour d’un axe passant par son milieu.  
+Dans le cas des oscillations de faibles amplitudes : 
+1- Trouvez le système équivalent. 
+2- Trouver l’équation différentielle du mouvement en  
+     fonction de la variable θ. 
+3-  Donner la solution dans le cas 𝒃< 𝛚𝟎. 
+4- Après 15 périodes, l’amplitude du mouvement diminue de 25% de sa valeur initiale.  
+    Calculer le décrément logarithmique D 
+Exercice N°4 
+Le système de la figure ci-contre est constitué  
+d’une poulie de masse M = 1 kg , et de rayon  
+R = 0.2 m , le moment d’inertie de  la poulie 
+ J/o =
+1
+2 MR2. Cette poulie tourne sans frottement  
+autour d’un axe fixe passant par le point O.   
+la masse m = 0.5 kg sur un plan horizontal est reliée à  
+un ressort de raideur K = 90 N/m et au poulie par un fil inextensible et non glissant. 
+A l’autre extrémité de la poulie, est fixé Un amortisseur de coefficient α = 0.5 kg/s.     
+1- Déterminer l’équation différentielle du mouvement en fonction x et déduire la pulsation  
+     propre  ω0  et le coefficient d’amortissement 𝛿. 
+2- Donner la solution finale, si à t = 0 ∶x(0) = 0 ; ẋ(0) = 2 ω  (ω ∶pseudo −pulsation). 
+3- Calculer le coefficient de qualité du système mécanique Q. 
+4- Calculer le décrément logarithmique. 
+5- Après combien d’oscillations, l’amplitude du mouvement diminue de 40% de sa valeur  
+    initiale. 
+
+Chapitre III                         Oscillations libres amorties des systèmes à un degré de liberté  
+ 
+57 
+ 
+Exercice N°7 
+La figure ci-contre représente un système mécanique  
+faiblement amorti formé d’une masse  m  à l’extrémité  
+d’une tige de masse négligeable est attaché a  
+un amortisseur de coefficient de  frottement visqueux α.  
+Le point A de la tige est relié à un  bâti par un ressort de  
+raideur K, et aussi  le point B est  relié a un bâti par un  
+ressort de raideur K.  Avec (OA=AB=BC=L/3) 
+1- Quel est le nombre de degré de liberté du système étudie. Justifier ? 
+2- Trouver l’énergie cinétiqueEc, l’énergie potentielle Ep, et la fonction de dissipation ED en  
+    fonction de la variable θ. 
+3- Donner l’équation du mouvement, déduire 𝜹 et 𝝎𝟎. 
+4- Déterminer la solution dans le régime des faibles amortissements. 
+5- Après 62 oscillations pseudopériodiques, l’énergie totale du système vibratoire diminue de  
+    58% de sa valeur initiale. Calculer le décrément logarithmique D. 
+6- Après combien d’oscillations pseudopériodiques, l’amplitude du mouvement devient égale  
+    à 35%  de sa valeur initiale. 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Chapitre IV : 
+Oscillations forcées des systèmes à 
+un degré de liberté 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+58 
+ 
+IV.1 Introduction 
+D’après  le chapitre précèdent, on a constaté que l’amortissement fait réduire l’amplitude de 
+vibration, et l’amortissement des oscillations était dû à une diminution de l’énergie 
+mécanique, pour vaincre les frottements responsables des pertes d’énergie et des 
+ralentissements des systèmes en mouvements, il faut appliquer une force extérieure qu’on 
+appelle excitation. 
+IV.2 Équation différentielle du mouvement 
+L’équation différentielle des oscillations forcées des systèmes à un degré de liberté est donnée 
+par :  
+𝑑
+𝑑𝑡(
+∂𝐿
+∂𝑞̇) −
+∂𝐿
+∂𝑞+
+∂𝐷
+∂𝑞̇ = 𝐹𝑒𝑥𝑡                                      (IV. 1)    
+a) Pour un mouvement de translation  l’équation s’écrit : 
+𝑑
+𝑑𝑡(
+∂𝐿
+∂𝑥̇) −
+∂𝐿
+∂𝑥+
+∂𝐷
+∂𝑥̇ = 𝐹𝑒𝑥𝑡                                       (IV. 2)  
+b) Pour un mouvement de rotation, l’équation s’écrit : 
+ 
+𝑑
+𝑑𝑡(
+∂𝐿
+∂𝜃̇) −
+∂𝐿
+∂𝜃+
+∂𝐷
+∂𝜃̇ = ℳ(𝐹𝑒𝑥𝑡)                 (IV. 3)  
+ 
+ 𝐹𝑒𝑥𝑡: la force généralisée à une force extérieure. 
+ℳ(𝐹𝑒𝑥𝑡) : Moment de la force appliqué. 
+ℳ(𝐹𝑒𝑥𝑡) = 𝐹𝑒𝑥𝑡× 𝐿                                                 (IV. 4) 
+ Le Moment : caractérise la capacité d’une force à tourner un objet autour d’un point. 
+ 
+ L : est la distance droite d’action de la force. 
+ 
+L’équation différentielle du mouvement vibratoire forcé est : 
+𝑞̈ + 2𝛿𝑞̇ + ω0
+2𝑞= 𝐴(𝑡)                                       (IV. 5) 
+IV.2.1 Exemple d’un système forcé amorti (système masse-ressort-amortisseur) 
+Dans la figure ci-contre, la masse m est fixée à un ressort K et un  amortisseur α.  
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+59 
+ 
+On applique à la masse M une force 𝐹𝑒𝑥𝑡= 𝐹0sinΩt 
+L’énergie cinétique du système : Ec =
+1
+2 Mẋ2 
+L’énergie potentielle du système :   EP = EP(K) =
+1
+2 K x2 
+La fonction de dissipation :  ED =
+1
+2 α. ẋ2 
+∂L
+∂ẋ = Mẋ ⇒ 𝑑
+𝑑𝑡(𝜕𝐿
+𝜕𝑥̇) = Mẍ 
+𝜕𝐿
+𝜕𝑥= −Kx  
+∂𝐷
+∂𝑥̇ = α. ẋ                                                                               Figure IV.1 système masse-ressort 
+En remplaçant dans l’équation de Lagrange on aura : 
+          
+Mẍ + α. ẋ + Kx = 𝐹𝑒𝑥𝑡 =>  ẍ + α
+M ẋ + K
+M x = 𝐹0
+𝑀sinΩt 
+C’est l’équation différentielle du mouvement   d’un système amorti forcé à 1ddL.  
+De la forme :  𝑞̈ + 2𝛿𝑞̇ + ω0
+2𝑞= 𝐴0sinΩt 
+ 
+{
+  
+ 
+  
+ 𝛿= 𝛼
+2𝑀
+ω0 = √K
+M
+𝐴0 = 𝐹0
+𝑀
+ 
+IV.3  Solution de l’équation différentielle du mouvement 
+L’équation différentielle du mouvement des oscillations forcées est une équation différentielle 
+du second ordre avec un second membre. La solution de cette équation différentielle du 
+second ordre est égale à la somme de la solution de l’équation sans second membre (ou 
+solution homogène (transitoire))  𝑞𝐻(𝑡)  et d’une solution particulière (permanente)  de 
+l’équation avec second membre    𝑞𝑃(𝑡) .   
+𝑞(𝑡) = 𝑞𝐻(𝑡) + 𝑞𝑃(𝑡)                                              (IV. 6) 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+60 
+ 
+L’équation sans second membre 𝑞𝐻(𝑡) est déjà traitée, cette solution contient dans tous les cas 
+le terme exponentiel 𝑒−𝛿𝑡. Il faut signaler qu’au début du mouvement x(t) représente le 
+régime transitoire. Au fil du temps la solution homogène 𝑞𝐻(𝑡) devient négligeable la 
+solution particulière 𝑞𝑃(𝑡) qui définit le régime permanant. Ainsi la solution totale dans 
+ce cas, est de forme : 𝑞(𝑡) ≅ 𝑞𝑃(𝑡). 
+Quand la solution homogène est non négligeable et non nulle, le régime est dit transitoire. 
+IV.3.1 Excitation sinusoïdale : 
+Dans le cas où l’excitation est une fonction sinusoïdale de la forme : 𝐴(𝑡) = 𝐴0𝑐𝑜𝑠(𝛺𝑡). 
+La solution totale s’écrit alors comme suit : 
+𝑞(𝑡) = 𝑞𝑃(𝑡) = 𝐴𝑐𝑜𝑠(Ω𝑡+ 𝜑)                            (IV. 7) 
+Où  la constante  A représente l’amplitude de la solution totale et φ le déphasage. 
+IV.3.1.1 Calcul de l’amplitude 𝐀 
+L’équation du mouvement  devienne : 
+𝑞̈ + 2𝛿𝑞̇ + ω0
+2𝑞= 𝐴0𝑐𝑜𝑠(𝛺𝑡)                                    (IV. 8) 
+L’excitation A(t) sous forme complexe est égale :  
+𝐴(𝑡) = 𝐴0𝑒𝑗Ω𝑡                                                           (IV. 9) 
+On cherche la solution de l’équation différentielle sous forme complexe : 
+𝑞(𝑡) = 𝑞𝑃(𝑡) = 𝐴𝑒𝑗(Ω𝑡+𝜑) 
+𝑞̇𝑃(𝑡) = 𝐴𝑗Ω𝑒𝑗(Ω𝑡+𝜑) = 𝑗Ω𝑞𝑃(𝑡) 
+ 
+ 𝑞̈𝑃(𝑡) = 𝐴𝑗2Ω2𝑒𝑗(Ω𝑡+𝜑) = − Ω2𝑞𝑃(𝑡) 
+𝐴𝑗2Ω2𝑒𝑗(Ω𝑡+𝜑) + 2𝛿𝐴𝑗Ω𝑒𝑗(Ω𝑡+𝜑) + ω0
+2𝐴𝑒𝑗(Ω𝑡+𝜑) = 𝐴0𝑒𝑗Ω𝑡 
+[(ω0
+2 −Ω2) + 2𝛿Ω𝑗]𝐴𝑒𝑗(Ω𝑡+𝜑) = 𝐴0𝑒𝑗Ω𝑡 
+[(ω0
+2 −Ω2) + 2𝛿Ω𝑗]𝐴𝑒𝑗𝜑= 𝐴0 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+61 
+ 
+On divise sur 𝑒𝑗𝜑 et on trouve :  
+ 
+[(ω0
+2 −Ω2) + 2𝛿Ω𝑗]𝐴 = 𝐴0𝑒−𝑗𝜑                  (1) 
+Le conjugué de cette équation est la suivante : 
+  [(ω0
+2 −Ω2) + 2𝛿Ω𝑗]𝐴 = 𝐴0𝑒𝑗𝜑                  (2) 
+ (1) × (2) ⇒[(ω0
+2 −Ω2) 2 + (2𝛿Ω)2]𝐴2 = 𝐴0
+2    
+⇒𝐴=
+𝐴0
+√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2
+                                   (IV. 10) 
+ IV.3.1.2 Calcul de 𝝋 
+[(ω0
+2 −Ω2) + 2𝛿Ω𝑗]𝐴 = {
+𝐴0𝑒−𝑗𝜑
+𝐴0(cos 𝜑−𝑗sin 𝜑)   
+ 
+𝐴(ω0
+2 −Ω2) + 2𝐴𝛿Ω𝑗  = 𝐴0 cos 𝜑−𝑗𝐴0 sin 𝜑   ⇒{𝐴(ω0
+2 −Ω2) = 𝐴0 cos 𝜑
+2𝐴𝛿Ω= −𝐴0 sin 𝜑   
+⇒ 
+tan 𝜑=
+−2𝛿Ω
+(ω0
+2 −Ω2) ⇒ 
+𝜑= −𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2 −Ω2)                                                  (IV. 11) 
+Donc : 
+𝑞𝑃(𝑡) =
+𝐴0
+√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2
+ 𝑐𝑜𝑠(Ω𝑡+ 𝐴𝑟𝑐𝑡𝑔
+−2𝛿Ω
+(ω0
+2 −Ω2))                   (IV. 12) 
+IV.3.2 la pulsation de Résonnance 
+La pulsation de Résonnance Ω𝑅
+ : La pulsation de l’excitation (la fréquence) pour laquelle  
+l’amplitude  est maximale. 
+L’amplitude 𝐴(Ω) est maximale lorsque 
+𝑑𝐴
+𝑑Ω= 0. 
+ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+62 
+ 
+𝑑𝐴
+𝑑Ω= 0 ⇒
+𝑑 
+𝑑Ω[
+𝐴0
+√(ω02−Ω2) 2+(2𝛿Ω)2] = 0 ⇒
+𝑑 
+𝑑Ω[(ω0
+2 −Ω2) 2 + (2𝛿Ω)2] = 0 ⇒   
+Ω[((ω0
+2 −Ω2) −2𝛿2] = 0 ⇒ {
+Ω1 = 0                   
+Ω2 = √ω0
+2 −2𝛿2 
+La pulsation de résonnance est donnée par : 
+ Ω𝑅= √ω0
+2 −2𝛿2                                       (IV. 13) 
+Dans le cas des faibles amortissements (δ << ω0), la fréquence de résonance est très peu 
+différente de la pulsation propre   Ω𝑅≅𝜔0 , on obtient : 
+𝐴(Ω) =
+𝐴0
+2𝛿𝜔0
+ 
+Pour qu’il y résonance : 𝛿<
+𝜔0
+√2 , on dit que le système entre en résonance  (Ω= Ω𝑅) et 
+l’amplitude 𝐴 est maximale :   
+𝐴(Ω𝑅) =
+𝐴0
+2𝛿√ω0
+2 −𝛿2 
+lim
+Ω→∞𝐴(Ω) = 0 
+ 
+Remarque : 
+ Pour qu’il y ait résonance il faut que ω0
+2 −2𝛿2 > 0 ⇒1 −
+1
+2𝑄2 > 0 ⇒𝑄> 1
+√2 ⇒ 
+l’amortissement doive être faible. 
+ 
+ L’amplitude de vibration atteint un maximum quand Ω𝑅≅𝜔0. 
+ 
+ Si  𝛿= 0 (système non amorti) : l’amplitude tend vers l’infini or en réalité, les 
+systèmes sont tous amortis donc l’amplitude n’est jamais infini.   
+ 
+ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+63 
+ 
+IV.3.3 Bande passante 
+On définit par bande passante, la bande des pulsations autour de  Ω𝑅≅𝜔0 pour lesquelles 
+𝐴(Ω ) >
+𝐴𝑚𝑎𝑥(ΩR)
+√2
+ , 
+La bande passante B s’écrit :  
+𝐵= Ω2 −Ω1                                                     (IV. 14) 
+Les deux pulsations Ω2 𝑒𝑡 Ω1 , situées de part et d’autre de la pulsation 𝜔0 et pour lesquelles 
+𝐴(Ω ) =
+𝐴𝑚𝑎𝑥(ΩR)
+√2
+ , sont appelées pulsations de coupure. 
+Le calcul de B consiste à rechercher les deux pulsations pour lesquelles 𝐴(Ω ) =
+𝐴𝑚𝑎𝑥(ΩR)
+√2
+. 
+On obtient l’expression de la bande passante B : 
+𝐵= Ω2 −Ω1 = 2𝛿                                          (IV. 15) 
+ 
+ 
+Figure IV.2  Amplitude A en fonction de Ω (bande passante) 
+IV.3.4 Coefficient de qualité 
+Le coefficient de qualité est défini par le rapport de la pulsation propre  ω0 à la largeur de 
+bande passante  B. 
+𝑄= ω0
+𝐵= ω0
+2𝛿                                                                 (IV. 16) 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+64 
+ 
+IV.3.5 Excitation périodique 
+Soit une excitation périodique appliquée à un système amorti à un degré de liberté. L’équation 
+différentielle qui régit ce système s’écrit : 
+𝑞̈ + 2𝛿𝑞̇ + ω0
+2𝑞= 𝐴(𝑡)                                                                       (IV. 17) 
+La fonction 𝐴(𝑡) étant périodique, de période T, son développement de Fourier s’écrit : 
+𝐴(𝑡) = 𝑎0
+2 + ∑𝑎𝑛cos(𝑛𝜔𝑡
+∞
+𝑛=1
+) + 𝑏𝑛sin(𝑛𝜔𝑡)                                  (IV. 18)   
+L’équation différentielle s’écrit alors : 
+𝑞̈ + 2𝛿𝑞̇ + ω0
+2𝑞= 𝑎0
+2 + ∑𝑎𝑛cos(𝑛𝜔𝑡
+∞
+𝑛=1
+) + 𝑏𝑛sin(𝑛𝜔𝑡)             (IV. 19) 
+La réponse permanente peut être calculée par : 
+𝑞(𝑡) = 𝑎0
+2𝜔0
+2 + ∑𝑎𝑛cos(𝑛𝜔𝑡+ 𝜑) + 𝑏𝑛sin(𝑛𝜔𝑡+ 𝜑)
+√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2
+                 (IV. 20)
+∞
+𝑛=1
+ 
+IV.4 Impédance mécanique  
+Un système mécanique soumis à une force sinusoïdale 𝐹(𝑡) = 𝐹0cos (Ω𝑡), le point 
+d’application de cette force se déplace avec une vitesse 𝑣(𝑡) = 𝑉0cos (Ω𝑡+ 𝜑)  . 
+L’impédance mécanique d’entrée du système mécanique, le rapport des amplitudes complexes 
+de la force 𝐹 et de la vitesse 𝒗.  
+𝑍𝐸= 𝐹
+𝑣                                                                                                          (IV. 21) 
+IV.4.1  Impédances mécaniques 
+ Masse 
+La relation fondamentale de la dynamique s’écrit : 
+𝐹= 𝑚𝑑𝑣
+𝑑𝑡                                                                                                      (IV. 22) 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+65 
+ 
+L’impédance complexe d’une masse est : 
+ 
+𝑍𝑚= 𝑗𝑚Ω= 𝑚Ω𝑒𝑗𝜋
+2                                                   (IV. 23) 
+ 
+La force appliquée f appliquée au ressort s’exprime en fonction de l’allongement par 
+ 
+𝐹= 𝑘𝑥                                                                                (IV. 24)   
+            𝑘 : La constante de ressort  
+  L’impédance complexe d’un ressort est donné par : 
+ 𝑍𝑘= 𝑘
+𝑗Ω= −𝑗𝑘
+Ω= 𝑘
+Ω𝑒−𝑗𝜋
+2                                           (IV. 25) 
+ Amortisseur : 
+ 
+La force appliquée est reliée à la vitesse par : 
+ 
+𝐹= 𝛼𝑣                                                                                (IV. 26) 
+ 
+On en déduit l’impédance complexe d’un amortisseur : 𝑍𝛼= 𝛼   
+ 
+IV.5 Exercices résolus  
+Exercice N°1 : 
+Un système mécanique est constitué de masse m=0.5 kg et  
+d’amortisseur de coefficient de frottement 𝛼= 2 kg/s relié à des  
+ressorts  de même constante de raideur K=20N/m. 
+Le système est soumis à une excitation extérieure de mouvement 
+ 
+F(t) = F0cos(Ωt). 
+ 
+1- Calculer la constante de raideur équivalente Keq. 
+ 
+2- Trouver l’énergie cinétique Ec, l’énergie potentielle Ep, et la  
+    fonction de dissipation ED. 
+3- Trouvez le Lagrangien puis l’équation du mouvement. 
+4- Trouvez sa solution en régime permanant (Préciser son amplitude A et sa phase φ). 
+5- Donnez la condition de résonance et la pulsation de résonance Ω𝑅. 
+6- Donner la bande passante B pour un amortissement faible :  𝛿≪𝜔0 
+ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+66 
+ 
+Solution N°1 :  
+1- la constante de raideur équivalente Keq : 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ Keq1 = K + K = 2k 
+1
+ Keq2
+= 1
+K + 1
+K ⇒ Keq1 = K × K
+K + K = K
+2 
+ Keq = Keq1 + Keq2 = 2k + K
+2 = 5K
+2 
+2- L’énergie cinétique Ec, l’énergie potentielle Ep, et la  fonction de dissipation ED : 
+ l’énergie cinétique: Ec =
+1
+2 mV2 ⇒Ec =
+1
+2 mẏ2 
+ l’énergie potentielle:   EP = EP(Keq) =
+1
+2 Keq y2 =
+1
+2 (
+5K
+2 ) y2 =
+5
+4 Ky2  
+ l’énergie de dissipation : ED =
+1
+2 α(ẏα)2 =
+1
+2 αẏ2 
+3- Le Lagrangien puis l’équation du mouvement : 
+Fonction de Lagrange :   L = Ec −EP ⇒L =
+1
+2 mẏ2 −
+5
+4 Ky2 
+Formalisme Lagrangien : 
+d
+dt (
+∂L
+∂ẏ) −
+∂L
+∂y = −
+∂ED
+∂ẏ + F 
+∂L
+∂ẏ = Mẏ ⇒ d
+dt (∂L
+∂ẏ) = mÿ 
+∂L
+∂y = −5
+2 Ky 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+67 
+ 
+∂ED
+∂ẏ = αẏ  
+mÿ + 5
+2 Ky = −αẏ + F ⇒Mÿ + αẏ + 5
+2 Ky = F 
+Donc l’équation différentielle de mouvement s’écrit sous la forme : 
+ ÿ +
+α
+m ẏ +
+5K
+2m y =
+F0
+m cos (Ωt). 
+L’équation est de la forme : ÿ + 2δẏ + ω0
+2y = A0cos (Ωt) 
+Par identification on trouve :  
+2𝛿= α
+m ⇒ 𝛿= 𝛼
+2𝑚=
+2
+2 × 0.5 = 2 𝑠−1 
+ω0
+2 = 5K
+2m ⇒ ω0 = √5K
+2m = √100
+1
+= 10 𝑟𝑎𝑑. 𝑠−1   
+A0 = F0
+m 
+4- La solution de l’équation de mouvement en régime permanant : 
+𝑦(𝑡) = 𝑦𝑃(𝑡) = 𝐴𝑐𝑜𝑠(Ω𝑡−𝜑) 
+ 
+L’amplitude est : 𝐴=
+𝐴0
+√(ω02−Ω2) 2+(2𝛿Ω)2 ⇒ 𝐴=
+F0
+m
+√(ω02−Ω2) 2+(2𝛿Ω)2 =
+F0
+m√(ω02−Ω2) 2+(2𝛿Ω)2 
+La phase est donnée par : 𝜑= 𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω02−Ω2) 
+𝑦𝑃(𝑡) =
+F0
+m√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2 𝑐𝑜𝑠(Ω𝑡−𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2 −Ω2)) 
+5- La condition de résonance et la pulsation de résonance Ω𝑅 : 
+La pulsation de résonance est Ω𝑅 telle que : 
+𝑑𝐴
+𝑑Ω|
+ Ω𝑅
+= 0 ⇒Ω𝑅= √ω0
+2 −2𝛿2 
+6- La bande passante B pour un amortissement faible :  𝛿≪𝜔0 
+Pour un amortissement faible 𝛿≪𝜔0: 
+ Ω𝐶1 ≈𝜔0 −𝛿 et  Ω𝐶2 ≈𝜔0 + 𝛿 , et 𝐵= Ω𝐶2 −Ω𝐶1 = 2 𝛿. 
+ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+68 
+ 
+ Exercice N°2 : 
+Soit une masse ponctuel de masse m est soudée à 
+l’extrémité de la tige de masse négligeable et  
+de longueur 3L. Le point A de la tige tel que  
+OA = L, est relié à un bâti fixe par un amortisseur 
+de coefficient de frottement visqueux 𝜶. 
+Le point B de la tige tel que OB = 2L , est relié  
+à un bâti fixe par ressort de raideur K. Le système  
+ 
+est soumis à une  excitation extérieure de mouvement F(t) = F0cos(Ωt). 
+  
+1- Trouver l’énergie cinétique Ec, potentielle Ep et la fonction de dissipation ED (θ<<1). 
+2- Etablir l’équation différentielle du mouvement en θ, déterminer les constantes 𝛿, 𝜔0 et A0. 
+3- Donner sa solution en régime permanent en précisant l’amplitude 𝐴 et la phase 𝜑. 
+4- Ecrire la condition de résonnance d’amplitude et donner la pulsation de résonnance Ω𝑅. 
+5- Représenté graphiquement la variation de l’amplitude 𝐴 en fonction de Ω. 
+6- Donner les pulsations de coupure Ω𝐶1, Ω𝐶2 et la bande passante B pour un amortissement  
+    faible : 𝛿≪𝜔0. 
+7- Calculer Ω𝑅, B et le facteur de qualité Q si m=1 Kg, K=15 N/m, L=0.5 m, α=0.5 N. s/m, 
+      g=10 m. s−2. 
+Solution N°2: 
+1- L’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de  dissipation ED : 
+ Energie cinétique : 
+EC = ECm =
+1
+2 Jm/oθ̇2,  Jm = m(3L)2 = 9mL2 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+69 
+ 
+Ec = 1
+2 (9mL2)θ̇2 = 9
+2 mL2θ̇2 
+ L’énergie potentielle Ep: 
+EP = EP(m) + EP(K)  
+Ep = mgh + 1
+2 KxK
+2  
+Faibles amplitudes θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃,  cos θ = √1 −sin2(θ) ≈1 −
+θ2
+2 
+xK = x2 = 2L sin θ ⇒x = 2L θ 
+h = 3L(1 −cosθ) ⇒h = 3L (1 −1 + θ2
+2 ) ⇒h = 3
+2 Lθ2 
+Ep = 3
+2 mgLθ2 + 1
+2 K4L2θ2 ⇒Ep = 3
+2 mgLθ2 + 2KL2θ2 
+Ep = 1
+2 ( 3mgL + 4KL2) θ2 
+ Fonction de dissipation ED: 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋ1
+2 
+xα = x1 = L sin θ ⇒x = L θ 
+ED = 1
+2 αL2θ̇2 
+2- L’équation différentielle de mouvement : 
+Fonction de Lagrange :   L = Ec −EP ⇒L =
+9
+2 mL2θ̇2 −
+1
+2 ( 3mgL + 4KL2) θ2 
+Formalisme Lagrangien : 
+d
+dt (∂L
+∂θ̇) −∂L
+∂θ = −∂ED
+∂θ̇ + ℳ(𝐹𝑒𝑥𝑡) 
+𝑑
+𝑑𝑡(∂𝐿
+∂𝜃̇) −∂𝐿
+∂𝜃+ ∂𝐷
+∂𝜃̇ = ℳ(𝐹𝑒𝑥𝑡) 
+(∂𝐿
+∂𝜃̇) = 9 mL2θ̇ ⇒d
+dt (∂L
+∂θ̇) = 9 mL2θ̈ 
+∂𝐿
+∂𝜃= −(3mgL + 4KL2)θ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+70 
+ 
+∂ED
+∂𝜃̇ = αL2θ̇ 
+ℳ(𝐹𝑒𝑥𝑡) = F. 3L 
+9 mL2θ̈ + αL2θ̇ + (3mgL + 4KL2)θ = F0cos(Ωt)3L 
+ θ̈ + αL2
+9mL2 θ̇ + (3mgL + 4KL2)
+9mL2
+θ = 3F0L
+9mL2 cos(Ωt) 
+Donc l’équation différentielle de mouvement s’écrit sous la forme : 
+θ̈ + α
+9m θ̇ + ( g
+3mL + 4K
+9m) θ = F0
+3mL cos(Ωt) 
+L’équation est de la forme : θ̈ + 2δθ̇ + ω0
+2θ = A0cos (Ωt) 
+Par identification on trouve :  
+2𝛿= α
+9m ⇒ 𝛿=
+α
+18m 
+ω0
+2 =
+g
+3mL + 4K
+9m ⇒ ω0 = √g
+3mL + 4K
+9m   
+A0 = F0
+3mL 
+3- La solution de l’équation de mouvement en régime permanant : 
+𝜃(𝑡) = 𝜃𝑃(𝑡) = 𝐴(Ω)𝑐𝑜𝑠(Ω𝑡−𝜑) 
+ 
+L’amplitude est : 𝐴=
+𝐴0
+√(ω0
+2−Ω2) 2+(2𝛿Ω)2 ⇒ 𝐴=
+F0
+3mL
+√(ω0
+2−Ω2) 2+(2𝛿Ω)2 =
+F0
+3mL√(ω0
+2−Ω2) 2+(2𝛿Ω)2 
+La phase est donnée par : 𝜑= +𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2−Ω2) 
+𝜃(𝑡) =
+F0
+3mL√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2
+ 𝑐𝑜𝑠(Ω𝑡−𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2 −Ω2)) 
+4- La condition de résonnance : 
+ 𝑑𝐴(Ω)
+𝑑Ω|
+ Ω=Ω𝑅
+= 0 
+ -La pulsation de résonance Ω𝑅 : 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+71 
+ 
+𝑑 
+𝑑Ω
+[
+ 
+ 
+ 
+𝐴0
+√(ω0
+2 −Ω2) 
+2 + (2𝛿Ω)2]
+ 
+ 
+ 
+= 0 ⇒𝑑 
+𝑑Ω[(ω0
+2 −Ω2) 
+2 + (2𝛿Ω)2] = 0 ⇒ 
+−4Ω[(ω0
+2 −Ω2 −2𝛿2] = 0 ⇒ Ω𝑅= √ω0
+2 −2𝛿2 
+5- la variation de l’amplitude 𝐴 en fonction de Ω 
+ 
+ 𝐴(Ω= 0) =
+𝐴0
+ω0
+2 =
+F0
+3mLω0
+2 
+ 𝐴max(Ω𝑅) =
+𝐴0
+2𝛿√ω0
+2−𝛿2 =
+F0
+6mL𝛿𝜔  
+Avec 𝜔= √ω0
+2 −𝛿2 c’est la pseudo-pulsation 
+ 
+lim
+Ω→∞𝐴(Ω) = 0 
+ 
+6- Les pulsations de coupure Ω𝐶1, Ω𝐶2 et la bande passante B pour un amortissement faible :  
+𝛿≪𝜔0 : 
+Pour un amortissement faible 𝛿≪𝜔0: 
+ Ω𝐶1 ≈𝜔0 −𝛿 et  Ω𝐶2 ≈𝜔0 + 𝛿 , et 𝐵= Ω𝐶2 −Ω𝐶1 = 2 𝛿. 
+7- A.N :   
+La pulsation de résonance Ω𝑅 : 
+ 𝛿=
+α
+18m =
+2
+18×1 = 0,111 𝑠−1   
+ ω0 = √g
+3mL +
+4K
+9m = √
+10
+3×1×0.5 +
+4×20
+9×1 = 3,94  𝑟𝑎𝑑. 𝑠−1   
+Ω𝑅= √ω0
+2 −2𝛿2 = √3,942 −2 × (0,111)2 = 3,937 𝑟𝑎𝑑. 𝑠−1   
+La bande passante B : 
+ Ω𝐶1 ≈𝜔0 −𝛿≈3,94 −0,111 ≈3,829 
+ Ω𝐶2 ≈𝜔0 + 𝛿≈3,94 + 0,111 ≈4,051 
+𝐵= Ω𝐶2 −Ω𝐶1 = 4,051 −3,829 = 0,222 
+Le facteur de qualité est : 
+Q = ω0
+2δ =
+3,94  
+2 × 0,111 = 17,74 ⇒  Q = 17,74 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+72 
+ 
+Exercice N°3 : 
+On considère le système mécanique représenté à la figure  
+ci-contre. La tige de masse négligeable et de longueur 2L 
+peut tourner autour de l’articulation O dans le plan de la  
+figure. Le milieu de la tige (point b) est relié à un bâti par  
+un amortisseur de coefficient de frottement α et son  
+extrémité libre porte une masse m à laquelle est attaché un  
+ressort de raideur K. On applique une force extérieure  
+F⃗ ext = F0cos(Ωt) sur la masse ponctuelle m. 
+1- montrer que l’équation différentielle du mouvement peut se mettre sous la forme :  
+θ̈ + 2δθ̇ + ω0
+2θ = A0cos (Ωt) 
+2- Donner sa solution en régime permanent en précisant l’amplitude A et la phase φ. 
+3- Ecrire la condition de résonnance d’amplitude et donner la pulsation de résonnance Ω𝑅. 
+4- Représenté graphiquement la variation de l’amplitude A en fonction de Ω. 
+5- Si on enlève l’amortisseur , que ce passe-t-il ? 
+Solution N°3 : 
+1- L’équation différentielle du mouvement : 
+ L’énergie cinétique Ec: 
+EC = ECm =
+1
+2 Jm/oθ̇2,  Jm = m(2L)2 = 4mL2 
+Ec = 1
+2 (4mL2)θ̇2  
+ L’énergie potentielle Ep: 
+EP = EP(m) + EP(K)  
+Ep = mgh + 1
+2 KxK
+2  
+Faibles amplitudes θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃,  cos θ = √1 −sin2(θ) ≈1 −
+θ2
+2 
+xK = 2L sin θ ⇒xK = 2L θ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+73 
+ 
+h = 2L(1 −cosθ) ⇒h = 2L (1 −1 + θ2
+2 ) ⇒h = Lθ2 
+Ep = mgLθ2 + 1
+2 K4L2θ2 ⇒Ep = 1
+2 (2mgL + 4KL2) θ2 
+ La fonction de dissipation ED: 
+x𝛼= L sin θ ⇒x𝛼= L θ 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋα
+2 
+ED = 1
+2 αL2θ̇2 
+La Fonction de Lagrange : L =
+1
+2 (4mL2)θ̇2 −
+1
+2 ( 2mgL + 4KL2) θ2 
+Le Formalisme Lagrangien : 
+ 
+d
+dt (∂L
+∂θ̇) −∂L
+∂θ = −∂ED
+∂θ̇ + ℳ(𝐹𝑒𝑥𝑡) 
+Ou :  
+d
+dt (∂Ec
+∂θ̇ ) + ∂ED
+∂θ̇ + ∂EP
+∂θ = ℳ(𝐹𝑒𝑥𝑡) 
+(∂Ec
+∂θ̇ ) = 4mL2θ̇ ⇒d
+dt (∂L
+∂θ̇) = 4mL2θ̈ 
+∂EP
+∂θ = ( 2mgL + 4KL2)θ 
+∂ED
+∂θ̇ = αL2θ̇ 
+ℳ(Fext) = 2LF0cos(Ωt) 
+4mL2θ̈ + αL2θ̇ + ( 2mgL + 4KL2)θ = 2LF0cos(Ωt) 
+Donc l’équation différentielle de mouvement est sous la forme suivante : 
+θ̈ + α
+4m θ̇ + ( g
+2L + K
+m) θ = F0
+2mL cos(Ωt) 
+L’équation est de la forme : θ̈ + 2δθ̇ + ω0
+2θ = A0cos(Ωt) 
+Par identification on trouve :  
+2𝛿= α
+4m ⇒ 𝛿= α
+8m 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+74 
+ 
+ω0
+2 = g
+2L + K
+m ⇒ ω0 = √g
+2L + K
+m   
+A0 = F0
+2mL 
+2- la solution permanente de l’équation du mouvement : 
+θ(t) = θP(t) = A(Ω)cos(Ωt −φ) 
+L’amplitude est : 𝐴(Ω) =
+𝐴0
+√(ω02−Ω2) 2+(2𝛿Ω)2 ⇒ 𝐴(Ω) =
+F0
+2mL
+√(ω02−Ω2) 2+(2𝛿Ω)2 =
+F0
+2mL√(ω02−Ω2) 2+(2𝛿Ω)2 
+La phase est donnée par : 𝜑= 𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω02−Ω2) 
+𝜃(𝑡) =
+F0
+2mL√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2 𝑠𝑖𝑛(Ω𝑡−𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2 −Ω2)) 
+3- La condition de résonnance : 
+ 𝑑𝐴(Ω)
+𝑑Ω|
+ Ω=Ω𝑅
+= 0 
+ -La pulsation de résonance Ω𝑅 : 
+𝑑 
+𝑑Ω[
+𝐴0
+√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2] = 0 ⇒𝑑 
+𝑑Ω[(ω0
+2 −Ω2) 2 + (2𝛿Ω)2] = 0 ⇒ 
+−4Ω[(ω0
+2 −Ω2 −2𝛿2] = 0 ⇒ Ω𝑅= √ω0
+2 −2𝛿2 
+4- la variation de l’amplitude 𝐴 en fonction de Ω 
+ 𝐴(Ω= 0) =
+𝐴0
+ω02 =
+F0
+2mLω02 
+ 𝐴max(Ω𝑅) =
+𝐴0
+2𝛿√ω02−𝛿2 =
+F0
+4mL𝛿𝜔  
+Avec 𝜔= √ω0
+2 −𝛿2 c’est la pseudo-pulsation 
+ 
+lim
+Ω→∞𝐴(Ω) = 0 
+5- Si on enlève l’amortisseur : 
+𝛿= 0 ⇒Ω𝑅= 𝜔0 et 𝐴(Ω𝑅) = 𝐴(𝜔0) ⇒ lim
+Ω→𝜔0 [
+𝐴0
+ω02−Ω2] = ∞ 
+L’amplitude t’envers l’infini , signifier le système se casse. 
+ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+75 
+ 
+Exercice N°4 : 
+Un système mécanique est constitué d’une tige  
+de longueur 2L et de masse négligeable peut tourner autour  
+d’un axe passant par O dans le plan de la figure.une masse  
+ponctuelle  m est soudée à l’extrémité de la tige.  
+Aux deux extrémités de cette tige. Sont également attachés  
+un ressort de raideur K et un amortisseur de coefficient de 
+frottement visqueux α. 
+Le système est soumis à une force extérieure Fext = F0sin(Ωt). 
+Lorsque la tige est écartée de sa position d’équilibre, le système effectue des oscillations de  
+faibles amplitudes. 
+1- Déterminer l’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de  dissipation ED. 
+2- Calculer le moment de la force ℳ𝐹. 
+3- Etablir l’équation différentielle du mouvement en θ, déterminer les constantes 𝛿, 𝜔0 et  A0.  
+4- Trouver la solution permanente de l’équation du mouvement (Préciser son amplitude A et  
+    sa phase φ). 
+5- Ecrire la condition de résonnance d’amplitude et donner la pulsation de résonnance Ω𝑅. 
+6- Pour 𝛿= 0, que ce passe-t-il ? 
+Solution N°4 : 
+1- L’énergie cinétique, potentiel et la fonction de dissipation :  
+ L’énergie cinétique Ec: 
+EC = ECm =
+1
+2 Jm/oθ̇2,  Jm/o = mL2 
+Ec = 1
+2 mL2θ̇2  
+ L’énergie potentielle Ep: 
+EP = EP(m) + EP(K)  
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+76 
+ 
+Ep = mgh + 1
+2 Kx2  
+Faibles amplitudes θ ≪ ⇒ 𝑠𝑖𝑛𝜃≈𝜃,  cos θ = √1 −sin2(θ) ≈1 −
+θ2
+2 
+x = L sin θ ⇒x = L θ 
+h = L(1 −cosθ) ⇒h = L (1 −1 + θ2
+2 ) ⇒h = Lθ2
+2 
+Ep = 1
+2 mgLθ2 + 1
+2 KL2θ2 ⇒Ep = 1
+2 ( mgL + KL2) θ2 
+ La fonction de dissipation ED: 
+x𝛼= L sin θ ⇒x𝛼= x = L θ 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋ2 
+ED = 1
+2 αL2θ̇2 
+2- Le moment de la force : 
+ℳ𝐹= ‖Om ⃗⃗⃗⃗⃗⃗⃗ ˄ F⃗ ‖ = F. d. sin(Om ⃗⃗⃗⃗⃗⃗⃗ , F⃗ ) = F. L. sin (π
+2 −θ) = F. L. cosθ = F. L 
+3- L’équation du mouvement : 
+La Fonction de Lagrange : L =
+1
+2 mL2θ̇2 −
+1
+2 ( mgL + KL2)θ2 
+Le Formalisme Lagrangien : 
+ 
+d
+dt (∂L
+∂θ̇) −∂L
+∂θ = −∂ED
+∂θ̇ + ℳ(𝐹𝑒𝑥𝑡) 
+d
+dt (∂L
+∂θ̇) + ∂D
+∂θ̇ −∂L
+∂θ = ℳ(𝐹𝑒𝑥𝑡) 
+(∂L
+∂θ̇) = mL2θ̇ ⇒d
+dt (∂L
+∂θ̇) = mL2θ̈ 
+∂L
+∂θ = −( mgL + KL2)θ 
+∂D
+∂θ̇ = αL2θ̇ 
+ℳ(Fext) = F0Lsin(Ωt) 
+mL2θ̈ + αL2θ̇ + (mgL + KL2)θ = F0Lsin(Ωt) 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+77 
+ 
+Donc l’équation différentielle de mouvement est sous la forme suivante : 
+θ̈ +
+α
+m θ̇ + (K
+m + g
+L) θ = F0
+mL sin(Ωt) 
+L’équation est de la forme : θ̈ + 2δθ̇ + ω0
+2θ = A0sin(Ωt) 
+Par identification on trouve :  
+2𝛿=
+α
+m ⇒ 𝛿=
+α
+2m 
+ω0
+2 = K
+m + g
+L ⇒ ω0 = √K
+m + g
+L   
+A0 = F0
+mL 
+4- la solution permanente de l’équation du mouvement : 
+𝜃(𝑡) = 𝜃𝑃(𝑡) = 𝐴(Ω)𝑠𝑖𝑛(Ω𝑡+ 𝜑) 
+L’amplitude est : 𝐴(Ω) =
+𝐴0
+√(ω0
+2−Ω2) 2+(2𝛿Ω)2 ⇒ 𝐴(Ω) =
+F0
+mL
+√(ω0
+2−Ω2) 2+(2𝛿Ω)2 =
+F0
+mL√(ω0
+2−Ω2) 2+(2𝛿Ω)2 
+La phase est donnée par : 𝜑= −𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2−Ω2) 
+𝑦𝑃(𝑡) =
+F0
+mL√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2
+ 𝑠𝑖𝑛(Ω𝑡−𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2 −Ω2)) 
+5- la condition de résonnance d’amplitude et donner la pulsation de résonnance Ω𝑅: 
+ La condition de résonnance : 
+ 𝑑𝐴(Ω)
+𝑑Ω|
+ Ω=Ω𝑅
+= 0 
+ La pulsation de résonance Ω𝑅 : 
+𝑑 
+𝑑Ω
+[
+ 
+ 
+ 
+𝐴0
+√(ω0
+2 −Ω2) 
+2 + (2𝛿Ω)2]
+ 
+ 
+ 
+= 0 ⇒𝑑 
+𝑑Ω[(ω0
+2 −Ω2) 
+2 + (2𝛿Ω)2] = 0 ⇒ 
+−4Ω[(ω0
+2 −Ω2 −2𝛿2] = 0 ⇒ Ω𝑅= √ω0
+2 −2𝛿2 
+6- Pour 𝛿= 0 ⇒Ω𝑅= 𝜔0 ⇒𝐴𝑚𝑎𝑥(Ω𝑅) →∞⇒ le système se casse. 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+78 
+ 
+Exercice N°5 : 
+ 
+Dans le système ci-contre, un disque homogène de masse  
+ 
+M et de rayon R peut tourner librement avec un angle θ  
+autour de son axe fixe. La masse m sur le plan horizontal  
+est reliée à un amortisseur de coefficient α et au disque  
+par un fil inextensible et non glissant. A l’équilibre le ressort  
+était non déformé. Une excitation sinusoïdale F(t) = F0cosΩt 
+est appliquée sur la masse m. Le moment d’inertie du disque autour de son 
+    axe est :  J/0 =
+1
+2 MR2. 
+1- Trouver l’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de  dissipation ED  
+     en fonction de la variable x. 
+ 
+2- Trouver le Lagrangien et déduire l’équation du mouvement. 
+ 
+3- Donner sa solution en régime permanent en précisant l’amplitude 𝐴 et la phase 𝜑. 
+4- Déduire la pulsation de résonance Ω𝑅 et donner le facteur de qualité Q du système  
+ 
+    faiblement amorti. 
+ 
+5- Représenté graphiquement la variation de l’amplitude 𝐴 en fonction de Ω. 
+Solution N°5 : 
+1- L’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de dissipation ED en  fonction  
+     de la variable x : 
+ L’énergie cinétiqueEc : 
+Ec = EcM + Ecm 
+Ec = 1
+2 J/0θ̇
+2 + 1
+2 mẋ2 
+x = Rθ ⇒ẋ = Rθ̇ 
+Ec = 1
+2 (1
+2 MR2) θ̇2 + 1
+2 mẋ2 = 1
+2 (1
+2 MR2θ̇2) + 1
+2 mẋ2 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+79 
+ 
+Ec = 1
+2 (1
+2 M + m) ẋ2 
+ L’énergie potentielle Ep: 
+ EP = EP(K) = 1
+2 KxK
+2 = 1
+2 Kx2   
+ L’énergie de dissipation ED: 
+ED = 1
+2 α(ẋα)2 = 1
+2 αẋ2 
+2- Le Lagrangien est : 
+L = Ec −EP = 1
+2 (1
+2 M + m) ẋ2 −1
+2 Kx2 
+Le Formalisme Lagrangien : 
+d
+dt (∂L
+∂ẋ) −∂L
+∂x = −∂ED
+∂ẋ + F 
+Où 
+d
+dt (∂Ec
+∂ẋ ) + ∂ED
+∂ẋ + ∂EP
+∂x = F    
+(∂Ec
+∂ẋ ) = (1
+2 M + m) ẋ ⇒d
+dt (∂Ec
+∂ẋ ) = (1
+2 M + m) ẍ 
+∂ED
+∂ẋ = αẋ  
+∂EP
+∂x = Kx 
+(m + M
+2) ẍ + αẋ + Kx = F  
+donc l’équation différentielle de mouvement est sous la forme suivante : 
+ẍ +
+α
+m + M
+2
+ẋ +
+K
+m + M
+2
+x =
+F0
+m + M
+2
+cosΩt 
+L’équation différentielle de système est de la forme : θ̈ + 2δθ̇ + ω0
+2θ = A0cos(Ωt) 
+Par identification on trouve :  
+Le coefficient d’amortissement 𝛿 : 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+80 
+ 
+2𝛿=
+α
+m + M
+2
+⇒ 𝛿=
+α
+M + 2m 
+La pulsation propre ω0 : 
+ω0
+2 =
+K
+m + M
+2
+⇒ ω0 = √
+K
+m + M
+2
+  
+A0 =
+F0
+m + M
+2
+ 
+3- La solution permanente de l’équation du mouvement : 
+x(t) = xP(t) = A(Ω)cos(Ωt + φ) 
+L’amplitude est : 𝐴(Ω) =
+𝐴0
+√(ω02−Ω2) 2+(2𝛿Ω)2 ⇒ 𝐴(Ω) =
+F0
+m+M
+2
+√(ω02−Ω2) 2+(2𝛿Ω)2 =
+F0
+(m+M
+2 )√(ω02−Ω2) 2+(2𝛿Ω)2 
+La phase est donnée par : 𝜑= −𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω02−Ω2) 
+x(t) =
+F0
+(m + M
+2) √(ω0
+2 −Ω2) 2 + (2𝛿Ω)2
+ 𝑐𝑜𝑠(Ω𝑡−𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2 −Ω2)) 
+ 
+4- La pulsation de résonance est Ω𝑅 telle que : 
+𝑑𝐴
+𝑑Ω|
+ Ω=Ω𝑅
+= 0 ⇒Ω𝑅= √ω0
+2 −2𝛿2 
+     Le facteur de qualité Q: Q =
+ω0
+2δ 
+ 
+5- La variation de l’amplitude 𝐴 en fonction de Ω : 
+ 
+ 𝐴(Ω= 0) =
+𝐴0
+ω02 =
+F0
+(m+M
+2 )ω02 
+ 𝐴max(Ω𝑅) =
+𝐴0
+2𝛿√ω02−𝛿2 =
+F0
+2(m+M
+2 )𝛿𝜔  
+      Avec 𝜔= √ω0
+2 −𝛿2 c’est la pseudo-pulsation 
+ 
+lim
+Ω→∞𝐴(Ω) = 0 
+ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+81 
+ 
+Exercice N°6 : 
+Soit un disque de masse négligeable enroulé par un fil  
+inextensible et non glissant, comme le montre la figure ci- 
+contre , On admet que les frottements existent, la masse  
+m1 effectue des oscillations forcées sous l’effet d’une force  
+sinusoïdale : F(t) = F0cosΩt. 
+On donne le moment d’inertie J/O =
+1
+2 MR2. 
+1- Etablir l’équation différentielle du mouvement en fonction  
+    de variable 𝜃.   
+2- Donner sa solution en régime permanent. 
+3- Quelle est la fréquence de résonance pour que le module de l’amplitude soit maximum. 
+4- Donner les pulsations de coupure Ω𝐶1, Ω𝐶2 et la bande passante B pour un amortissement  
+    faible : 𝛿≪𝜔0. 
+5- Calculer la pulsation de résonance  Ω𝑅 , la bande passante B et le facteur de qualité Q  
+     si : m1 = 2kg, m2 = 1kg, K = 10 N/m et α = 0.1 N. s/m  
+6- Pour 𝛿= 0, que ce passe-t-il ? 
+Solution N°6  
+1-  l’équation différentielle du mouvement en fonction de variable 𝜃:  
+ L’énergie cinétique Ec : 
+Ec = Ecm1 + Ecm2 
+Ec = 1
+2 m1ẋ2 + 1
+2 m2ẋ2 
+x = Rθ ⇒ẋ = Rθ̇ 
+Ec = 1
+2 m1R2θ̇2 + 1
+2 m2R2θ̇2 
+Ec = 1
+2 (m1 + m2)R2θ̇2 
+ L’énergie potentielle Ep: 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+82 
+ 
+EP = EP(K) + EP(m1) + EP(m2) 
+EP = 1
+2 KX2 + m1gx −m2gx 
+EP = 1
+2 KR2θ2 + m1gRθ −m2gRθ  
+La condition d’équilibre élimine tous les termes linéaires 
+EP = 1
+2 KR2θ2 
+ la fonction de  dissipation ED : 
+ED = 1
+2 α(Ẋα)
+2 = 1
+2 αẊ2 
+ED = 1
+2 αR2θ̇2 
+Le Lagrangien est : 
+L = Ec −EP = 1
+2 (m1 + m2)R2θ̇2 −1
+2 KR2θ2 
+Formalisme Lagrangien : 
+d
+dt (∂L
+∂θ̇) −∂L
+∂θ = −∂ED
+∂θ̇ + 𝐹𝑒𝑥𝑡 
+d
+dt (∂L
+∂θ̇) + ∂D
+∂θ̇ −∂L
+∂θ = 𝐹𝑒𝑥𝑡 
+(∂L
+∂θ̇) = (m1 + m2)R2θ̇ ⇒d
+dt (∂L
+∂θ̇) = (m1 + m2)R2θ̈ 
+∂L
+∂θ = −KR2θ 
+∂D
+∂θ̇ = αR2θ̇ 
+Fext = F0cosΩt 
+(m1 + m2)R2θ̈ + αR2θ̇ + KR2θ = F0cosΩt 
+donc l’équation différentielle de mouvement est sous la forme suivante : 
+θ̈ +
+α
+(m1 + m2) θ̇ +
+K
+(m1 + m2) θ =
+F0
+(m1 + m2)R2 cos(Ωt) 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+83 
+ 
+L’équation est de la forme : θ̈ + 2δθ̇ + ω0
+2θ = A0sin(Ωt) 
+Par identification on trouve :  
+2𝛿=
+α
+(m1 + m2) ⇒ 𝛿=
+α
+2(m1 + m2) 
+ω0
+2 =
+K
+(m1 + m2) ⇒ ω0 = √
+K
+(m1 + m2)   
+A0 =
+F0
+(m1 + m2)R2 
+3- La solution permanente de l’équation du mouvement : 
+𝜃(𝑡) = 𝜃𝑃(𝑡) = 𝐴(Ω)𝑐𝑜𝑠(Ω𝑡+ 𝜑) 
+L’amplitude est : 𝐴(Ω) =
+𝐴0
+√(ω02−Ω2) 2+(2𝛿Ω)2 ⇒ 𝐴(Ω) =
+F0
+(m1+m2)R2
+√(ω02−Ω2) 2+(2𝛿Ω)2 =
+F0
+(m1+m2)R2√(ω02−Ω2) 2+(2𝛿Ω)2 
+La phase est donnée par : 𝜑= −𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω02−Ω2) 
+𝜃(𝑡) =
+F0
+(m1 + m2)R2√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2 𝑠𝑖𝑛(Ω𝑡−𝐴𝑟𝑐𝑡𝑔
+2𝛿Ω
+(ω0
+2 −Ω2)) 
+3- La fréquence de résonance pour que le module de l’amplitude soit maximum : 
+L’amplitude A(Ω) est maximale si : 
+ 𝑑𝐴(Ω)
+𝑑Ω|
+ Ω=Ω𝑅
+= 0 
+ La pulsation ou la fréquence de résonance Ω𝑅 : 
+𝑑 
+𝑑Ω[
+𝐴0
+√(ω0
+2 −Ω2) 2 + (2𝛿Ω)2] = 0 ⇒𝑑 
+𝑑Ω[(ω0
+2 −Ω2) 2 + (2𝛿Ω)2] = 0 ⇒ 
+−4Ω[(ω0
+2 −Ω2 −2𝛿2] = 0 ⇒ Ω𝑅= √ω0
+2 −2𝛿2 
+4- Les pulsations de coupure Ω𝐶1, Ω𝐶2 et la bande passante B pour un amortissement  
+    faible : 𝛿≪𝜔0. 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+84 
+ 
+Pour un amortissement faible 𝛿≪𝜔0: 
+ Ω𝐶1 ≈𝜔0 −𝛿 et  Ω𝐶2 ≈𝜔0 + 𝛿 , et 𝐵= Ω𝐶2 −Ω𝐶1 = 2 𝛿. 
+7- La pulsation de résonance  Ω𝑅 , la bande passante B et le facteur de qualité Q :  
+La pulsation de résonance Ω𝑅 : 
+ 𝛿=
+α
+2(m1+m2) =
+0.3
+2×(1+0,5) = 0,1 𝑠−1   
+ ω0 = √
+K
+(m1+m2)   = √
+15
+1+0.5 = 6  𝑟𝑎𝑑. 𝑠−1   
+Ω𝑅= √ω0
+2 −2𝛿2 = √62 −2 × (0,1)2 = 5.99 𝑟𝑎𝑑. 𝑠−1   
+La bande passante B : 
+ Ω𝐶1 ≈𝜔0 −𝛿≈5,99 −0,1 ≈5,89 
+ Ω𝐶2 ≈𝜔0 + 𝛿≈5,99 + 0,1 ≈6,09 
+𝐵= Ω𝐶2 −Ω𝐶1 = 6,09 −5.89 = 0,2 
+Le facteur de qualité est : 
+Q = ω0
+2δ =
+6 
+2 × 0,1 = 30 ⇒  Q = 30 
+7- Pour 𝛿= 0 ⇒Ω𝑅= 𝜔0 ⇒𝐴𝑚𝑎𝑥(Ω𝑅) →∞⇒ le système se casse. 
+IV.6  Exercices supplémentaires   
+ 
+Exercice N°1 : 
+Le système de la figure  ci-contre  est constitué d’une  
+masse M attachée à un amortisseur de coefficient  
+d’amortissement  visqueux 𝜶 et à deux ressorts :  
+ 
+le premier de masse négligeable et de constante de raideur 2K, le deuxième de masse m et de  
+ 
+constante de raideur K. On applique à la masse m une force F(t) = F0sinΩt. 
+ 
+1- Donner l’énergie cinétiqueEc, l’énergie potentielle Ep et la fonction de dissipation ED. 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+85 
+ 
+2- Ecrire l’équation différentielle du mouvement, ainsi les constantes 𝛿, 𝜔0 et A0.  
+3- Donner sa solution en régime permanent en précisant l’amplitude 𝐴 et la phase 𝜑. 
+4- Ecrire la condition de résonnance d’amplitude et donner la pulsation de résonnance Ω𝑅. 
+5- Donner la bande passante B pour un amortissement faible :  𝛿≪𝜔0 
+Exercice N°2 : 
+On considère  Le système mécanique représenté à la figure  
+ci-contre. La tige de longueur 2L et de masse négligeable  
+(peut tourner autour de l’articulation O).  
+Le milieu de la tige (point b) est relié à un bâti par un 
+ressort de raideur K et sont extrémité libre porte une masse  
+m à laquelle est attaché un amortisseur de coefficient de  
+frottement visqueux α. Le système est soumis à une  
+excitation extérieure de mouvement F(t) = F0sin(Ωt). 
+ 
+1- Trouver l’énergie cinétique Ec, l’énergie potentielleEc et la fonction de dissipation ED. 
+2- Trouver le Lagrangien puis l’équation du mouvement et les constantes 𝛿, 𝜔0 et A0. 
+3- Trouver la solution permanente de l’équation du mouvement (Préciser son amplitude A et  
+    sa phase φ). 
+4- Déduire la pulsation de résonance Ω𝑅. 
+5- Représenté graphiquement la variation de l’amplitude 𝐴 en fonction de Ω. 
+6- Donner les pulsations de coupure Ω𝐶1, Ω𝐶2 et la bande passante B pour un amortissement  
+    faible : 𝛿≪𝜔0. 
+7- Calculer Ω𝑅, B et le facteur de qualité Q si m=0.5 Kg, K=50 𝑁/m, L=0.5 m, α=0.2 N. s/m, 
+     g=10 m. s −2. 
+ 
+
+Chapitre IV                                        Oscillation forcées des systèmes à un degré de liberté 
+ 
+86 
+ 
+Exercice N°3 
+La figure ci-contre représente un système mécanique  
+faiblement amorti formé d’une masse  m  à l’extrémité  
+d’une tige de masse négligeable est attaché a  
+un amortisseur de coefficient de  frottement visqueux α.  
+Le point A de la tige est relié à un  bâti par un ressort de  
+raideur K, et aussi  le point B est  relié a un bâti par un  
+ressort de raideur K.  Avec (OA=AB=BC=L/3) 
+On applique à la masse m une force F(t) = F0sinΩt 
+1- Etablir l’équation différentielle du mouvement en θ. 
+2- déterminer les constantes 𝛿, 𝜔0 et A0. 
+3- Donner sa solution en régime permanent en précisant l’amplitude 𝐴 et la phase 𝜑. 
+4- Ecrire la condition de résonnance d’amplitude et donner la pulsation de résonnance Ω𝑅. 
+ 
+
+ 
+ 
+ 
+  
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Chapitre V : 
+Oscillations des systèmes à plusieurs 
+degrés de liberté 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+87 
+ 
+V.1 Introduction  
+On définit les systèmes à plusieurs degrés de libertés par les systèmes qui nécessitent 
+plusieurs coordonnées indépendantes pour spécifier leurs. Le nombre de degré de liberté 
+détermine les modes propres. 
+V.2 Systèmes libres à deux degrés de liberté 
+Les systèmes qui nécessitent deux coordonnées indépendantes pour spécifier leurs positions 
+sont appelés systèmes à deux degrés de liberté, les systèmes à deux degrés de liberté sont 
+constitués de deux systèmes à un degré de liberté couplé. 
+V.2.1 Types de couplage                                                                                                      
+Il existe trois types de couplage : par élasticité, inertiel et visqueux. 
+V.2.1.1 Couplage Elastique :  
+Le couplage dans les systèmes mécaniques est assuré par élasticité (un ressort). Dans les 
+systèmes électriques, on trouve les circuits couplés par capacité, ce qui est équivalent au  
+couplage par élasticité. 
+ 
+ 
+ 
+Figure V.1  Exemples des systèmes à 2 DDL couplés par élasticité 
+ 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+88 
+ 
+Les équations différentielles correspondantes sont : 
+{q̈1 + 2δq̇1 + ω2q1 = a1q2
+q̈2 + 2δq̇2 + ω2q2 = a2q1
+                                                  (V. 1) 
+Tel que : a1x2 et a2x1sont les termes de couplage.  a1 et  a2sont des constantes. 
+V.2.1.2  Couplage Inertiel : 
+  
+Le couplage dans les systèmes mécaniques est assuré par inertie (une masse). 
+ 
+ 
+Figure V.2  Exemple d’un système à 2 DDL couplés par inertie 
+Les équations différentielles correspondantes sont : 
+{q̈1 + 2δq̇1 + ω2q1 = b1q2
+q̈2 + 2δq̇2 + ω2q2 = b2q1
+                                                  (V. 2) 
+Tel que : b1x2 et b2x1sont les termes de couplage.  b1et b2sont des constantes. 
+V.2.1.3 Couplage Visqueux : 
+ 
+Le couplage dans les systèmes mécaniques est assuré par amortisseur. Dans les systèmes 
+électriques, on trouve les circuits couplés par inductance, équivalents au couplage par inertie.  
+ 
+  
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+89 
+ 
+ 
+ 
+Figure V.3  Couplage visqueux des différents systèmes mécanique 
+Les équations différentielles correspondantes sont : 
+{q̈1 + 2δq̇1 + ω2q1 = c1q2
+q̈2 + 2δq̇2 + ω2q2 = c2q1
+                                           (V. 3) 
+Tel que :  c1x2 et c2x1sont les termes de couplage.  c1et c2sont des constantes. 
+V.2.2 Equations différentielles du mouvement 
+Pour l’étude des systèmes à deux degrés de liberté, il est nécessaire d’écrire deux équations 
+différentielles du mouvement que l’on peut obtenir à partir des équations de Lagrange : 
+{
+ 
+ 𝑑
+𝑑𝑡( ∂𝐿
+∂𝑞̇1
+) −( ∂𝐿
+∂𝑞1
+) = 0
+𝑑
+𝑑𝑡( ∂𝐿
+∂𝑞̇2
+) −( ∂𝐿
+∂𝑞2
+) = 0
+                                                  (V. 4) 
+𝑞1 et 𝑞2 : les deux coordonnées généralisées qui caractérisent le système à deux degrés de 
+liberté. 
+Le Lagrangien est : 
+ L = Ec −EP                                                                         (V. 5) 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+90 
+ 
+V.2.3 Méthode générale de résolution des équations de mouvement 
+Pour un système mécanique, la mise en équation du système couplé passe par la méthode à 
+suivre suivante : 
+1- On écrit les deux équations différentielles en fonction des coordonnées généralisées. 
+2- On fait l’hypothèse que le système admet des solutions harmoniques. Ce qui signifie que le  
+     système peut osciller avec la même pulsation pour tous les oscillateurs. 
+3- La résolution des systèmes d’équations permet d’obtenir deux pulsations particulières 𝜔1et    
+    𝜔2 : ce sont les pulsations propres. 
+4- On substitue ensuite 𝜔1 dans l'une des deux équations et l’on obtient le 1er mode propre.  
+5- On substitue ensuite 𝜔2 dans l'une des deux équations et l’on obtient le 2ème mode propre. 
+6- On écrit les deux solutions générales des équations différentielles du mouvement. 
+V.2.4 Etude d’un système mécanique libre à deux degrés de liberté:  
+V.2.4.1 Système complexe (masses-ressorts) : 
+ 
+Soit le système mécanique représenté sur la figure V.4  et composé de deux oscillateurs  
+Harmoniques (m1 , K1 ) et (m2 , K2 ) couplés par un ressort de constante de raideur K. Les 
+deux  masses sont supposées se déplacer sans frottement sur un plan horizontal et leurs 
+élongations par rapport à leurs positions d’équilibre sont repérées par x1 et x2 . 
+ 
+Figure V.4 : Mouvement oscillatoire d’un système couplé à deux degré de liberté 
+ 
+Lorsque ce système est écarté de sa position d’équilibre puis abandonné à lui même, il  
+effectue un mouvement vibratoire libre. 
+L’énergie cinétique du système Ec:   Ec =
+1
+2 m1 ẋ1
+2 +
+1
+2 m2 ẋ2
+2 
+L’énergie potentielle du système Ep: EP =
+1
+2 K1x1
+2 +
+1
+2 K(x2 −x1)2 +
+1
+2 K2(−x2)2 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+91 
+ 
+Le Lagrangien du système s’écrit comme suit: L = Ec −EP 
+ 
+L = 1
+2 m1 ẋ1
+2 + 1
+2 m2 ẋ2
+2 −1
+2 K1x1
+2 −1
+2 K(x2 −x1)2 −1
+2 K2x2
+2 
+Les équations de Lagrange dans ce cas s’écrivent : 
+{
+ 
+ d
+dt ( ∂L
+∂ẋ1
+) −( ∂L
+∂x1
+) = 0
+d
+dt ( ∂L
+∂ẋ2
+) −( ∂L
+∂x2
+) = 0
+ 
+( ∂L
+∂ẋ1
+) = m1ẋ1 ⇒ d
+dt ( ∂L
+∂ẋ1
+) = m1ẍ1 
+( ∂L
+∂x1
+) = −(K1 + K)x1 + Kx2 
+d
+dt ( ∂L
+∂ẋ2
+) = m2ẋ2 ⇒ d
+dt ( ∂L
+∂ẋ2
+) = m2ẍ2 
+( ∂L
+∂x2
+) = −(K2 + K)x2 + Kx1 
+Les équations décrivant la variation des élongations x1 et x2  en fonction du temps, s’écrivent  
+comme suit: 
+{m1ẍ1 + (K1 + K)x1 −Kx2 = 0
+m2ẍ2+(K2 + K)x2 −Kx1 = 0 
+Les termes : −Kx1 et −Kx2 sont appelés : Termes de Couplage 
+ On fait l’hypothèse que le système admet des solutions harmoniques : 
+Donc :{x1(t) = A1 cos(ωt + φ1) ⇒ẍ1 = −ω2x1
+x2(t) = A2 cos(ωt + φ2) ⇒ẍ2 = −ω2x2
+ 
+En remplaçant les solutions dans le système différentiel. On obtient un système linéaire  
+ 
+suivant : 
+ 
+{−ω2m1ẍ1 + (K1 + K)x1 −Kx2 = 0
+−ω2m2ẍ2+(K2 + K)x2 −Kx1 = 0  ⇒ { (−m1ω2 + K1 + K)x1 −Kx2 = 0
+−Kx1 + (−m2ω2 + K2 + K)x2 = 0 … . . (𝟏) 
+(−m1ω2 + K1 + K
+−K
+−K
+−m2ω2 + K2 + K) (x1
+x2
+) = (0
+0) 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+92 
+ 
+Le système admet des solutions non nulles si seulement si le déterminant =0  
+∆(ω) = |−m1ω2 + K1 + K
+−K
+−K
+−m2ω2 + K2 + K| = 0 
+Le déterminant ∆(ω) est appelé déterminant caractéristique. L’équation ∆(ω) = 0 est 
+appelée l’équation caractéristique ou équation aux pulsations propres. Elle s’écrit 
+∆(ω) = (K1 + K −m1ω2 ) × (K2 + K −m2ω2 ) −K2 = 0 
+ω𝟒−(Ω1
+2 + Ω2
+2)ω2 + Ω1
+2Ω2
+2(1 −K′2) = 0 
+On définit les constantes suivantes comme suit:  
+Ω1
+2 =
+K1
+m1 , Ω2
+2 =
+K2
+m2, K′2 =
+K2
+(K1+K)(K2+K) 
+  
+K′ est appelée le coefficient du couplage 
+Les deux pulsations propres sont : 
+{  
+  ω1
+2 = Ω1
+2 + Ω2
+2
+2
+−1
+2 √(Ω1
+2 −Ω2
+2)2 + 4KΩ1
+2Ω2
+2
+ω2
+2 = Ω1
+2 + Ω2
+2
+2
++ 1
+2 √(Ω1
+2 −Ω2
+2)2 + 4KΩ1
+2Ω2
+2
+ 
+La solution générale su système s’écrit sous la forme d’une superposition des deux modes  
+ 
+propres, comme suit : 
+ 
+{x1(t) = A1 cos(ω1t + φ1) + A2 cos(ω2t + φ2)
+x2(t) = B1 cos(ω1t + φ1) + B2 cos(ω2t + φ2) 
+A1 , A 2, B1, B2, φ1 et φ2 sont des constantes d’intégration déterminées à partir des 
+conditions initiales. 
+Afin de simplifier le nombre d’inconnu; On détermine les rapports d’amplitudes aux modes  
+ 
+propres: {
+𝜔= 𝜔1; 
+𝐴1
+𝐴2
+𝜔= 𝜔2; 
+𝐵1
+𝐵2
+ 
+Dans le cas d’un système symétrique  m1 = m2 = m et K1 = K2 = k , les relations (1) 
+deviennent :     
+{(−mω2 + k + K)x1 −Kx2 = 0 … … … … … … … … … … . . . (1)
+−Kx1 + (−mω2 + K + k)x2 = 0 … … … … … … … … … … . (2)  
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+93 
+ 
+(−mω2 + k + K
+−K
+−K
+−mω2 + K + k) (x1
+x2
+) = (0
+0)  
+Le système admet des solutions non nulles si seulement si le déterminant =0  
+∆(ω) = |−m1ω2 + K1 + K
+−K
+−K
+−m2ω2 + K2 + K| = 0 
+∆(ω) = (−mω2 + k + K)𝟐− K2 = 0 
+{ −mω2 + k + K = K
+−mω2 + k + K = −K⇒ ω1
+2 =
+k
+m ,  ω2
+2 =
+k+2K
+m 
+Les deux pulsations propres sont : ω1 = √k
+m   et ω2 = √k+2K
+m 
+ Les solutions du système : 
+La solution générale s’écrit alors comme une combinaison linéaire des deux solutions. 
+{x1(t) = A1 sin(ω1t + φ1) + B1 sin(ω2t + φ2)
+x2(t) = A2 sin(ω1t + φ1) + B2 sin(ω2t + φ2) 
+V.2.4.2 Étude des modes propres 
+ Premier mode : on remplace dans (1) ou (2) par ω1
+2 =
+k
+m      
+On obtient après calcul : x2 = x1 
+Dans ce mode   : ω = ω1 ⇒x2 = x1 ⇒A1 = A2 ⇒V⃗⃗ 1(1
+1), V⃗⃗ 1 est le 1er vecteur propre. 
+ 
+Figure V.5 : Etat du système pour le premier mode. « En phase » 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+94 
+ 
+Dans ce mode les deux masses oscillent à la même pulsation ω1 = √k
+m    avec la même 
+amplitude A, en phase. 
+ Deuxième mode : on remplace dans (1) ou (2) par ω2
+2 = 
+k+2K
+m 
+On obtient après calcul : x2 = −x1 
+Dans ce mode  : ω = ω2 ⇒x2 = −x1 ⇒B1 = −B2 ⇒V⃗⃗ 2( 1
+−1), V⃗⃗ 2 est le 2ème vecteur propre. 
+ 
+Figure V.6 : Etat du système pour le deuxième mode. 
+« En opposition de phase » 
+Dans ce mode les deux masses oscillent à la même pulsation ω2 = √k+2K
+m  avec la même 
+amplitude B, en opposition de phase. 
+Donc les solutions générales deviennent alors : 
+{x1(t) = A cos(ω1t + φ1) + B cos(ω2t + φ2)   
+x2(t) = A cos(ω1t + φ1) −B cos(ω2t + φ2)    
+Où les constantes A, B, φ1et φ2 seront définies par les conditions initiales. 
+V.2.4.3 Phénomène de battement : 
+Les solutions générales sont alors données par: 
+ 
+{x1(t) = A cos(ω1t + φ1) + B cos(ω2t + φ2)   
+x2(t) = A cos(ω1t + φ1) −B cos(ω2t + φ2)    
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+95 
+ 
+Pour des conditions initiales bien choisies, on peut écrire : 
+{
+x1(t) = A (cos ω1t + cosω2t) = 2A cos (𝜔2 −𝜔1 
+2
+𝑡) 𝑐𝑜𝑠 (𝜔2 + 𝜔1 
+2
+𝑡)  
+x2(t) = A (cos ω1t −cosω2t) = 2A cos (𝜔2 −𝜔1 
+2
+𝑡) 𝑠𝑖𝑛(𝜔2 + 𝜔1 
+2
+𝑡)    
+ 
+Lorsque le couplage est faible (K faible), les pulsations propres des deux oscillateurs (𝜔1 𝑒t 
+𝜔2) sont voisines (𝜔1 ≈𝜔2 ⇒𝛥𝜔= 𝜔2 −𝜔1 𝑒𝑠𝑡 𝑓𝑎𝑖𝑏𝑙𝑒), il se produit un phénomène de 
+battement. Les deux oscillateurs se transmettent de l’énergie entre eux et vibres avec une 
+pulsation 𝜔 égal à la moyenne des deux pulsations propres 𝜔=
+(𝜔2+𝜔1)
+2
+  avec une période 
+égale à T =
+2π
+ω =
+4π
+ω2+ω1 . Tandis que la pulsation du battement est égale à 𝜔𝐵=
+(𝜔2−𝜔1) 
+2
+  
+avec une période égale à TB =
+4π
+ω2−ω1 
+ 
+Figure V.7 : Phénomène de battements où Modulation d’amplitude 
+Une période de battement est donc le temps que fait l’énergie de vibration dans son 
+aller-retour complet entre les deux oscillateurs. 
+ 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+96 
+ 
+V.3 Oscillations forcées des systèmes à deux degrés de liberté 
+V.3.1 Equations de Lagrange : 
+Les équations différentielles du mouvement oscillatoire forcé des systèmes à deux degrés de 
+liberté sont : 
+{
+ 
+ 𝑑
+𝑑𝑡( ∂𝐿
+∂𝑞̇1
+) −∂𝐿
+∂𝑞1
++ ∂𝐷
+∂𝑞̇1
+= 𝐹𝑞1
+𝑑
+𝑑𝑡( ∂𝐿
+∂𝑞̇2
+) −∂𝐿
+∂𝑞2
++ ∂𝐷
+∂𝑞̇2
+= 𝐹𝑞2
+                                        (V. 6) 
+𝐹𝑞1 et 𝐹𝑞2 sont les forces généralisées conjuguées des coordonnées généralisées respectives 𝑞1 
+et 𝑞2.  
+Dans le cas où la coordonné est une rotation (𝑞= 𝜃) la force  𝐹𝑞(𝑡) est remplacée par le 
+moment de cette force ℳ(𝐹𝑞(𝑡)) 
+V.3.2 Equation différentielle d’un système forcé à deux degrés de liberté : 
+Soit le système à deux degrés de liberté (x1, x2) de la figure V.1, composé de : masses, 
+ressorts et amortisseurs, dont leurs caractéristiques sont montrées sur la figure. Ce système est 
+soumis à une force extérieure Fq1 = F = F0cosΩt . K : ressort de couplage. 
+    
+ 
+ 
+ 
+Figure V.8 Système à deux DDL couplé par un ressort de couplage 
+Les équations de Lagrange s’écrivent dans ce cas : 
+{
+ 
+ d
+dt ( ∂L
+∂ẋ1
+) −∂L
+∂x1
++ ∂D
+∂ẋ1
+= F(t)
+d
+dt ( ∂L
+∂ẋ2
+) −∂L
+∂x2
++ ∂D
+∂ẋ2
+= 0
+ 
+L’énergie cinétique du système Ec:   Ec =
+1
+2 m1 ẋ1
+2 +
+1
+2 m2 ẋ2
+2 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+97 
+ 
+L’énergie potentielle du système Ep: EP =
+1
+2 kx1
+2 +
+1
+2 K(x2 −x1)2 +
+1
+2 k(−x2)2 
+EP = 1
+2 kx1
+2 + 1
+2 K(x1 −x2)2 + 1
+2 kx2
+2 
+L’énergie de dissipation ED: ED =
+1
+2 αẋ1
+2 +
+1
+2 αẋ2
+2 
+D’où le Lagrangien : L = Ec −EP 
+L = 1
+2 m1 ẋ1
+2 + 1
+2 m2 ẋ2
+2 −1
+2 kx1
+2 −1
+2 K(x1 −x2)2 −1
+2 kx2
+2 
+Les équations de Lagrange dans ce cas s’écrivent : 
+{
+ 
+ d
+dt ( ∂L
+∂ẋ1
+) −∂L
+∂x1
++ ∂D
+∂ẋ1
+= Fx1
+d
+dt ( ∂L
+∂ẋ2
+) −∂L
+∂x2
++ ∂D
+∂ẋ2
+= 0
+ 
+Les équations décrivant la variation des élongations x1 et x2  en fonction du temps, s’écrivent  
+comme suit: 
+{m1ẍ1 + (k + K)x1 + αẋ1 −Kx2 = F
+m2ẍ2 + (k + K)x2 + αẋ2 −Kx1 = 0 
+V.3.3 Etude du régime permanent sinusoïdal (Résolution des d’équations différentielles): 
+La solution générale de système d’équations différentielles est égale à la solution de la 
+solution du système homogène et d’une solution particulière. La solution de l’équation 
+homogène, en raison de l’amortissement, tend vers zéro lorsque le temps augmente. Lorsque 
+le régime permanent s’établit, la solution devient égale à la solution permanente et s’écrit 
+alors : {
+x1(t) ≅x1p(t) = X1 cos(Ωt + 𝜙1)
+x2(t) ≅x2p(t) = X2 cos(Ωt + 𝜙2) 
+Pour calculer les amplitudes X1 et X2 , ainsi que les phases 𝜙1et 𝜙2 utilisons les méthodes 
+des nombres complexes. 
+On peut ainsi écrire : 
+x1(t) = X1ej(Ωt+𝜙1) = X1ejΩt ⇒ ẍ1(t) = −Ω2X1ejΩt 
+x2(t) = X2ej(Ωt+𝜙1) = X2ejΩt ⇒ ẍ2(t) = −Ω2X2ejΩt 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+98 
+ 
+V.3.4 Calcul de 𝐗𝟏 et 𝐗𝟐 dans le cas de faible amortissement : 
+V.3.4.1 Amortissement négligeable : 
+Considérons d’abord le cas d’un amortissement suffisamment faible pour que l’on puisse 
+considérer que 𝛼≈0. Le système d’équations différentielles s’écrit alors : 
+{m1ẍ1 + (k + K)x1 −Kx2 = F(t)
+m2ẍ2 + (k + K)x2 −Kx1 = 0 
+Les pulsations ω1 = √k
+m  et  ω2 = √k+2K
+2m  sont les pulsations propres calculées au chapitre 
+précédent.  
+F(t) = F0cosΩt = F0ejΩt  
+{ −m1Ω2X1 + (k + K)X1 −KX2 = F0ejΩt
+−m2Ω2X2 + (k + K)X2 −KX1 = 0
+ 
+{ [(k + K) −m1Ω2 ]X1 −KX2 = F0
+−KX1 + [  (k + K) −m2Ω2]X2 = 0
+ 
+Les solutions de ce système sont : 
+ X1 = F0
+m
+(ΩA
+2 −Ω2)
+(ω1
+2 −Ω2)(ω2
+2 −Ω2) 
+ X2 = KF0
+m2
+1
+(ω1
+2 −Ω2)(ω2
+2 −Ω2) 
+La valeur de la pulsation ΩA  est : ΩA = √k+K
+m 
+ x1 = x1ejΩt et x2 = x2ejΩt ⇒ 𝜙1et 𝜙2 peuvent avoir que des valeurs 0 et/ou 𝜋, vu que la 
+partie imaginaire de x1 et x2 est nulle. 
+Sachant que :  X1 = |X1| et 𝜙1 = −arctg
+Im(X1)
+Re(X1) 
+On aura au final : les amplitudes des déplacements X1 et X2 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+99 
+ 
+X1 = F0
+m
+|ΩA
+2 −Ω2|
+ |ω1
+2 −Ω2| |ω2
+2 −Ω2| 
+X2 = KF0
+m
+1
+ |ω1
+2 −Ω2| |ω2
+2 −Ω2| 
+V.3.5 Les variations des amplitudes 𝐗𝟏 et 𝐗𝟐 : 
+La variation des amplitudes X1 et X2 sont en fonction de la pulsation de la force excitatrice Ω 
+illustrée sur les figures V.9 et V.10. 
+ 
+Figure V.9 : Variation de X1 en fonction de Ω 
+ 
+Figure V.10 : Variation de X2 en fonction de Ω 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+100 
+ 
+ Ω= 0 ⇒X1 =
+F0
+m
+|ΩA
+2 |
+ |ω12| |ω22| et  X2 =
+KF0
+ m|ω12 | |ω22 | 
+ On note que le phénomène de résonance se produit pour X1 comme pour  X2 lorsque la 
+pulsation d’excitation Ω est égale à l’une des pulsations propres ω1 et ω2 du système 
+(lorsque Ω= 𝜔1 et Ω= 𝜔2 ⇒ Résonance). 
+Ω= 𝜔1 = 𝜔R1 (Appelée la première pulsation de résonance) 
+Ω= 𝜔1 = 𝜔R2 (Appelée la deuxième pulsation de résonance) 
+ Lorsque l’amortissement étant très faible, les amplitudes à la résonance sont très 
+importantes. 
+ Lorsque la pulsation Ω devient très grande, ces amplitudes tendent vers zéro. 
+ Lorsque Ω= ΩA⇒ Les amplitudes X1 est égale à zéro  (A1 = 0) ⇒ ΩA: est appelée 
+Pulsation d’antirésonance. 
+V.3.6 Application : 
+Soit le système mécanique ci-dessous, composé de : masses, ressorts et amortisseurs, 
+dont leurs caractéristiques sont montrées sur la figure. Ce système est soumis à une force 
+extérieure F(t) = KAcosΩt 
+ 
+Figure V.11: Mouvement oscillatoire couplés de deux masses 
+1- Trouver l’énergie cinétique Ec, l’énergie potentielleEc et la fonction de dissipation ED. 
+2- Etablir  l’équation différentielle du mouvement. 
+3- Trouver la réponse en régime permanant. 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+101 
+ 
+4- Si α = 0, pour quelle valeur de Ω le système entre en résonance. Donner dans ce cas la 
+    condition pour que la masse excitée reste immobile ? 
+Solution : 
+1- L’énergie cinétique Ec, l’énergie potentielleEc et la fonction de dissipation ED : 
+L’énergie cinétique du système Ec:   Ec =
+1
+2 mẋ1
+2 +
+1
+2 mẋ2
+2 
+L’énergie potentielle du système Ep: EP =
+1
+2 kx1
+2 +
+1
+2 k(x1 −x2)2  
+L’énergie de dissipation ED: ED =
+1
+2 αẋ2
+2 
+Le Lagrangien : L = Ec −EP 
+L = 1
+2 mẋ1
+2 + 1
+2 mẋ2
+2 −1
+2 kx1
+2 −1
+2 k(x1 −x2)2  
+2- L’équation différentielle du mouvement : 
+Les équations de Lagrange s’écrivent dans ce cas : 
+{
+ 
+ d
+dt ( ∂L
+∂ẋ1
+) −∂L
+∂x1
+= F(t)       
+d
+dt ( ∂L
+∂ẋ2
+) −∂L
+∂x2
++ ∂D
+∂ẋ2
+= 0
+ 
+Les équations décrivant la variation des élongations x1 et x2  en fonction du temps, s’écrivent  
+comme suit: 
+{mẍ1 + kx1 + k(x1 −x2) = F(t)
+mẍ2 −k(x1 −x2) + αẋ2 = 0
+⇒{
+ẍ1 + k
+m x1 + k
+m (x1 −x2) = F(t)
+ẍ2 + k
+m x2 −k
+m x1 + α
+m ẋ2 = 0
+ 
+3- La résolution en régime permanant, en écriture complexe : 
+x1(t) = X1ej(Ωt+𝜙1) = X1ejΩt ⇒ ẍ1(t) = −Ω2X1ejΩt 
+x2(t) = X2ej(Ωt+𝜙1) = X2ejΩt ⇒ ẍ2(t) = −Ω2X2ejΩt 
+(
+−Ω2 + 2k
+m
+−k
+m
+−k
+m
+−Ω2 + k
+m + jΩα
+m
+) (X1
+X2
+) = (
+ka
+m
+0 ) 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+102 
+ 
+On calcul le déterminant  det(Ω): 
+det(Ω) = 𝟎⇒(−Ω2 + 2k
+m) (−Ω2 + k
+m + jΩα
+m) −k2
+m2 = 0 
+X1 = 1
+det (−Ω2 + k
+m + jΩα
+m) 
+X2 = 1
+det (k2
+m2 α) 
+4- Résolution des L’équation différentielle du mouvement pour 𝛼= 0 : 
+    Calcul des pulsations pour α = 0 
+det(Ω) = 𝟎⇒(−Ω2 + 2k
+m) (−Ω2 + k
+m) −k2
+m2 = 0 
+Ω4 −3k
+m Ω2 + k2
+m2 = 0 
+L’équation admet deux solutions : {
+𝜔1 = 
+k
+2m (3 −√5)          
+𝜔2 = 
+ k
+2m (3 + √5)        
+ 
+Pour que la masse soit immobile :  
+X1 =
+1
+det (−Ω2 +
+k
+m + jΩ
+α
+m) = 0 et 𝛼= 0 ⇒ −Ω2 +
+k
+m = 0 ⇒ ωA = √k
+m 
+V.4 Oscillations de système mécaniques à N degrés de liberté 
+V.4.1 définition 
+Un système oscillateur présente N degrés de liberté s'il nécessite N paramètres pour définir sa  
+position à un instant t. Nous considérerons ici des systèmes linéaires dont la mise en équation  
+aboutit à un système de N équations différentielles linéaires. Le nombre de degrés de liberté  
+dépend de la structure du système. Le nombre de degrés de liberté dépend de la structure 
+du système. S'il s'agit d'un : 
+ système à N particules, les mouvements sont des translations et le nombre maximum  
+ 
+de degrés de liberté sera égal à 3N. 
+ 
+ Si le système est constitué de N corps étendus, il faut ajouter les rotations et le nombre  
+ 
+maximum de degrés de liberté sera égal à 6N. 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+103 
+ 
+V.4.2 Méthode de Lagrange de mise en équation de système à N degrés de liberté 
+Considérons les cas de systèmes conservatifs non excités (étape de toute façon utile pour  
+rechercher  les modes et les fréquences propres). Soient 𝑞1, … . , 𝑞𝑁 les N coordonnées 
+indépendantes qui définissent la position du système à un instant  donné, Ec l'énergie 
+cinétique, Ep l'énergie potentielle exprimée à l'aide des  𝑞𝑖 et 𝑞𝑁. L'équation  
+de Lagrange : 
+𝑑
+𝑑𝑡(∂𝐿
+∂𝑞̇𝑖
+) −∂𝐿
+∂𝑞𝑖
+= 0        (i = 1,2, … … . N)                           (V. 7) 
+Dans le cas général d’un système forcé à NDDL, il y’aura autant d’équation de Lagrange,  
+donc N équations de Lagrange. 
+Système à NDDL ⇒ Coordonnées qi(i = 1,2, … … . N). 
+Dans ce cas les équations de Lagrange s’écrivent : 
+𝑑
+𝑑𝑡(∂𝐿
+∂𝑞̇𝑖
+) −∂𝐿
+∂𝑞𝑖
+= 𝐹𝑞𝑖(𝑡)        (i = 1,2, … … . N)                   (V. 8) 
+ 
+Dans le cas où la coordonné est une rotation (𝑞= 𝜃) la force  𝐹𝑞(𝑡) est remplacée par le 
+moment de cette force ℳ(𝐹𝑞(𝑡)). 
+V.4.3 Mise en équation de système à N degrés de liberté  
+V.4.3.1 Cas général de N degrés de liberté 
+Les systèmes d'équations à résoudre sont de la forme : 
+[m][ẍ] + [R][ẋ] + [K][x] = [F]cosωt                                 (V. 9) 
+Où [K] représentent une matrice carrée N × N et [x] un vecteur colonne. 
+Pour les systèmes libres non amortis à N degrés de liberté 
+[m][ẍ] + [K][x] = 0 
+Il apparaît donc que le nombre de fréquences propres est égal au nombre de degrés de liberté. 
+V.4.3.2 Modes propres de vibration d’un système mécanique à trois degrés de liberté 
+Considérons le système mécanique de trois masses m1, m2 et m3 attachées entre elles 
+horizontalement par des ressorts K1, K2, K3 et K4 (voire la figure V.12). 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+104 
+ 
+Les positions des masses par rapport à leurs positions d’équilibre sont données par les 
+variables x1, x2 et x3. Le mouvement est dans ce cas exclusivement sur une droite. 
+ 
+Figure V.12: Mouvement oscillatoire couplés de trois masses 
+Le système d’équations de mouvement du système s’écrit sous la forme suivante : 
+{
+m1ẍ1 + (K1 + K2)x1 −K2x2 = 0
+m2ẍ2 + (K2 + K3)x2 −K2x1 −K3x3 = 0
+m3ẍ3 + (K3 + K4)x3 −K3x2 = 0
+ 
+Ce qui peut être écrit sous la forme matricielle suivante : 
+(
+m1
+0
+0
+0
+m2
+0
+0
+0
+m3
+) (
+ẍ1
+ẍ2
+ẍ3
+)+(
+K1 + K2
+−K2
+0
+−K2
+K2 + K3
+−K3
+0
+−K3
+K3 + K4
+) (
+x1
+x2
+x3
+) = (
+0
+0
+0
+) 
+Ou encore sous une forme plus condensée : 
+Mẍ + Kx = 0                                      (V. 10) 
+Où 
+M = (
+m1
+0
+0
+0
+m2
+0
+0
+0
+m3
+), ẍ = (
+ẍ1
+ẍ2
+ẍ3
+) , K = (
+K1 + K2
+−K2
+0
+−K2
+K2 + K3
+−K3
+0
+−K3
+K3 + K4
+) et x = (
+x1
+x2
+x3
+) 
+Il est possible de récrire l’équation ci-dessus sous forme 
+ẍ + M−1Kx = 0                                      (V. 11)                         
+Où M−1 est la matrice inverse de M 
+En posant A = M−1K , l’équation (2) devient : 
+ẍ + Ax = 0                                               (V. 12)                               
+Si la matrice A est diagonalisable (ce qui est vrai dans notre cas), celle-ci pourrait se mettre  
+sous la forme : A = PDP−1 
+Où P est une matrice dite de passage construite à partir des vecteurs propres de A  
+ 
+comme étant ses colonnes. 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+105 
+ 
+D une matrice diagonale dont les éléments sont les valeurs propres de la matrice A. 
+L’équation (3) devient alors : 
+ẍ + PDP−1x = 0                                         (V. 13) 
+Multiplions l’équation ci-dessus par P−1: 
+P−1ẍ + P−1PDP−1x = 0                            (V. 14)                     
+Où encore en faisant le changement de variable suivant : 
+ 
+U = P−1x                                                       (V. 15)                                           
+Avec U = (
+u1
+u2
+u3
+), nous obtenons l’équation suivante : 
+Ü + DU = 0                                                   (V. 16) 
+Cette équation est très intéressante car elle représente un système d’équations différentielles  
+découplé puisqu’elle fait intervenir une matrice diagonale. En effet, l’équation ci-dessus peut  
+se mettre sous une forme plus explicite : 
+{
+𝑢̈1 + v1u1 = 0
+𝑢̈2 + v2u2 = 0
+𝑢̈3 + v3u3 = 0
+ 
+Où v1, v2 et v3 sont appelées coordonnées normales puisqu’elles permettent de découpler un  
+système linéaire d’équations différentielles. 
+ Elles représentent des mouvements  harmoniques simples du système avec trois pulsations  
+d’oscillations : ω1 = √v1, ω2 = √v2 et ω3 = √v3 ; c’est à dire les modes propres du 
+système. 
+Cependant, il est intéressant d’avoir l’évolution des coordonnées x1, x2 et x3. 
+Pour cela, on utilise l’équation : 
+              x = PU                                                (V. 17)                                             
+(
+x1
+x2
+x3
+) = (
+P11
+P12
+P13
+P21
+P22
+P23
+P31
+P32
+P33
+) (
+u1
+u2
+u3
+) 
+Ce qui donne 
+{
+x1(t) = P11u1 + P12u2 + P13u3
+x2(t) = P21u1 + P22u2 + P23u3
+x3(t) = P31u1 + P32u2 + P33u3
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+106 
+ 
+Les mouvements des masses du système sont finalement des combinaisons linéaires de  
+mouvements harmoniques simples (modes propres du système) avec les pulsations  
+correspondantes. Ces résultats nous ramène impérativement à diagonaliser la matrice 
+A afin que l’étude du mouvement des masses soit complètement établie. 
+En guise d’exemple d’application, prenons le cas du système mécanique ci-dessus 
+avec des masses et des ressorts égaux. La matrice correspondante s’écrit sous la forme 
+A = K
+m (
+2
+−1
+0
+−1
+2
+−1
+0
+−1
+2
+) 
+Il est facile de vérifier que les valeurs propres de cette matrice et partant les pulsations propres  
+du système sont données par : 
+{
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ v1 = (2 −√2) K
+m ⇒ω1 = √(2 −√2) K
+m
+v2 = 2 K
+m ⇒ω2 = √2 K
+m                             
+v3 = (2 + √2) K
+m ⇒ω3 = √(2 + √2) K
+m
+  
+Avec les vecteurs propres correspondants : 
+v1 = (
+1
+√2
+1
+) , v2 = (
+1
+0
+−1
+) et v3 = (
+1
+−√2
+1
+) 
+La matrice de passage s’écrit donc sous la forme : 
+P = (
+1
+√2
+1
+1
+0
+−1
+1
+−√2
+1
+) 
+Il serait utile de donner une interprétation des valeurs des vecteurs propres ci- dessus. 
+En effet, chaque vecteur propre correspond à un mode de vibration, et plus précisément,  
+chaque composante du vecteur donne le rapport d’amplitude de mouvement des différentes 
+masses dans un mode donné. C’est ainsi que le vecteur v1 = (
+1
+√2
+1
+), correspondant à la 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+107 
+ 
+pulsation propre ω1 = √(2 −√2)
+K
+m , indique que les trois masses oscillent toutes les trois en 
+phase (les signes des composantes sont positives) avec la deuxième masse qui a une  
+amplitude √2 fois plus grande que les amplitudes des autres  masses. 
+Les solutions générales de mouvement des masses s’écrivent : 
+(
+x1
+x2
+x3
+) = (
+1
+1
+1
+√2
+0
+−√2
+1
+−1
+1
+) (
+u1
+u2
+u3
+) 
+{
+x1(t) = C1 cos( ω1t + φ1) + C2 cos( ω1t + φ2) + C3 cos( ω3t + φ3)
+x2(t) = √2C1 cos( ω1t + φ1) −√2C3 cos( ω3t + φ1)                             
+x3(t) = C1 cos( ω1t + φ1) −C2 cos( ω1t + φ2) + C3 cos( ω3t + φ3)
+ 
+C1 , C2 , C3 , φ1, φ2 et φ3 sont des constantes à définir avec les conditions initiales. 
+-Les formes des solutions indiquent que les masses, dans le premier mode, oscillent en phase  
+avec les mêmes amplitudes pour la première et la troisième masse, alors que celle au milieu a  
+une amplitude √2  fois plus grande. 
+-Dans le deuxième mode, la masse au milieu est immobile, alors que les deux autres masses 
+oscillent en opposition de phase mais avec les  mêmes amplitudes. 
+-Dans le troisième mode, la première et la troisième masse oscillent en phase avec la même  
+amplitude mais en opposition de phase avec la masse au milieu qui elle oscille avec une  
+amplitude √2   fois plus grande. 
+De cette façon, tous les aspects du mouvement des masses du système sont établis ; il ne reste  
+qu’appliquer les conditions initiales (préparation du système) et voir comment le système  
+évoluera. En effet, cette procédure peut être facilement appliquée à un système de plusieurs  
+degrés de liberté. Il suffit juste de pouvoir diagonaliser des matrices de plus en plus grandes,  
+ce qui nécessite le recours à des méthodes numériques bien établies. 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+108 
+ 
+V.5 Exercices résolus  
+Exercice N°1 : 
+Soit le système mécanique représenté sur la figure ci-
+contre. Les deux masses font des oscillations sur l’axe 
+horizontal. 
+1- Quel est le nombre de degré de liberté ? et donner le type du  couplage ? 
+2- Calculer  l’énergie cinétique, potentielle du système. 
+3- Pour K1 = K2 = K  et m1 = m, m2 = 2m, et en utilisant la formule de Lagrange établir les 
+      équations différentielles du mouvement, et écrire les deux équations sous forme  d’une                    
+     matrice M (𝐱𝟏
+𝐱𝟐) = (𝟎
+𝟎) 
+4- Déduire les pulsations propres du système. 
+Solution N°1 : 
+1-  Le nombre de degré de liberté du système est de 2, couplage élastique. 
+2- Energie cinétique et potentielle : 
+ Energie cinétique Ec : 
+      Ec =
+1
+2 m1 ẋ1
+2 +
+1
+2 m2 ẋ2
+2 
+ L’énergie potentielle du système Ep: 
+EP = 1
+2 K1x1
+2 + 1
+2 K2(x1 −x2)2 
+Donc  le lagrangien est : L = Ec −EP 
+L = 1
+2 m1 ẋ1
+2 + 1
+2 m2 ẋ2
+2 −1
+2 K1x1
+2 −1
+2 K2(x1 −x2)2 
+3- Les équations différentielles : 
+{
+ 
+ d
+dt ( ∂L
+∂ẋ1
+) −( ∂L
+∂x1
+) = 0
+d
+dt ( ∂L
+∂ẋ2
+) −( ∂L
+∂x2
+) = 0
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+109 
+ 
+( ∂L
+∂ẋ1
+) = m1ẋ1 ⇒ d
+dt ( ∂L
+∂ẋ1
+) = m1ẍ1 
+( ∂L
+∂x1
+) = −(K1 + K2)x1 + 1
+2 K2x2 
+d
+dt ( ∂L
+∂ẋ2
+) = m2ẋ2 ⇒ d
+dt ( ∂L
+∂ẋ2
+) = m2ẍ2 
+( ∂L
+∂x2
+) = −K2x2 + 1
+2 K2x1 
+⇒{m1ẍ1 + (K1 + K2)x1 −K2x2 = 0
+m2ẍ2 + K2x2 −K2x1 = 0            
+En remplaçant les constantes, on trouve :  {mẍ1 + 2Kx1 −Kx2 = 0           
+2mẍ2 + Kx2 −Kx1 = 0            
+On fait l’hypothèse que le système admet des solutions harmoniques : 
+Donc :{x1(t) = A1 sin(ωt + φ1) ⇒ẍ1 = −ω2x1
+x2(t) = A2 sin(ωt + φ2) ⇒ẍ2 = −ω2x2
+ 
+{−ω2mx1 + 2Kx1 −Kx2 = 0           
+−Kx1 −2ω2mx2 + Kx2 = 0           ⟺{ (−ω2m + 2K)x1 −Kx2 = 0           
+−Kx1 + ( −2ω2m + K)x2 = 0            
+(−ω2m + 2K
+−K
+−K
+−2ω2m + K) (x1
+x2
+) = (0
+0) 
+On calcul le déterminant  ∆(ω): 
+∆(ω) = |−ω2m + 2K
+−K
+−K
+−2ω2m + K| = 0 
+∆(ω) = (−ω2m + 2K) × (−2ω2m + K) −K2 = 0 
+∆(ω) = 2m2ω4 −3mKω2 + K2 = 0 
+Le terme de plus basse fréquence correspondant à la pulsation 𝜔1 est appelé le fondamental. 
+L’autre terme de pulsation 𝜔2, est appelé harmonique. 
+Les deux pulsations propres sont : ω1 = √K
+m  et  ω2 = √K
+2m 
+Et les solutions s’écrit comme : 
+{x1(t) = A1 cos(ω1t + φ1) + A2 cos(ω2t + φ2)
+x2(t) = B1 cos(ω1t + φ1) + B2 cos(ω2t + φ2) 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+110 
+ 
+A1 , A 2, B1, B2, φ1 et φ2 sont des constantes d’intégration déterminées à partir des 
+conditions initiales. 
+Le système oscille dans le premier mode (fondamental), les solutions s’écrivent : 
+x1(t) = A1 cos(ω1t + φ1) 
+x2(t) = B1 cos(ω1t + φ1) 
+ Si le système oscille dans le second mode (harmonique), les solutions s’écrivent : 
+x1(t) = A2 cos(ω2t + φ2) 
+x2(t) = B2 cos(ω2t + φ2) 
+Exercice N°2 : 
+On considère le système de la figure ci-contre 
+constitué de deux pendules simples identiques de 
+masse m et de longueur L, fixés à un bâti fixe 
+horizontal. Un ressort de raideur K assure le couplage 
+entre les deux pendules. A l’équilibre les deux 
+pendules sont verticaux. 
+1- Décrire le système et donner le type du couplage ?  
+2- Calculer  l’énergies cinétique 𝐸𝑐 et potentielle 𝐸𝑃 du système. 
+3- Trouver l’équation différentielle du mouvement. 
+4- Déterminer les pulsations propres du système et Calculer les modes d’oscillations. 
+5- Calculer les rapports des amplitudes dans les modes. 
+6- Calculer θ1 et θ2 , pour les conditions initiales suivantes : 
+ θ1 (t = 0) = θ0 , θ2 (t = 0) = 0 et θ̇1 (t = 0) = θ̇2 (t = 0) = 0 
+Solution N°2 : 
+1-  Système oscillatoire à 2 ddl (x1, x2), le type du couplage : couplage élastique. 
+2- Calcul des énergies : 
+L’énergie cinétiqueEc :  
+EC = 1
+2 mL2θ̇1
+2 + 1
+2 mL2θ̇2
+2 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+111 
+ 
+L’énergie cinétique EP:  
+EP = 1
+2 (KL2 + mgL)θ1
+2 + 1
+2 (KL2 + mgL)θ2
+2 −KL2θ1θ2 
+Le lagrangien L dans le cas des oscillations de faible amplitude : 
+L = 1
+2 mL2θ̇1
+2 + 1
+2 mL2θ̇2
+2 −1
+2 (KL2 + mgL)θ1
+2 −1
+2 (KL2 + mgL)θ2
+2 + KL2θ1θ2 
+3- l’équation différentielle du mouvement : 
+On remarque bien deux coordonnées généralisées qui décrit le mouvement donc on aura deux 
+équations de Lagrange : 
+{  
+  d
+dt ( ∂L
+∂θ̇1
+) −( ∂L
+∂θ1
+) = 0
+d
+dt ( ∂L
+∂θ̇2
+) −( ∂L
+∂θ2
+) = 0
+ 
+( ∂L
+∂θ̇1
+) = mL2θ̇1 ⇒ d
+dt ( ∂L
+∂θ̇1
+) = mL2θ̈1 
+( ∂L
+∂θ1
+) = −(KL2 + mgL)θ1 + KL2θ2 
+( ∂L
+∂θ̇2
+) = mL2θ̇2 ⇒ d
+dt ( ∂L
+∂θ̇2
+) = mL2θ̈2 
+( ∂L
+∂θ2
+) = −(KL2 + mgL)θ2 + KL2θ1 
+⇒{mL2θ̈1 + (KL2 + mgL)θ1 −KL2θ2 = 0
+mL2θ̈2 + (KL2 + mgL)θ2 −KL2θ1 = 0 
+⇒{
+ θ̈1 + (K
+m + g
+L) θ1 −K
+m θ2 = 0 … … … … … … … … … … … … (1)
+ θ̈2 + (K
+m + g
+L) θ2 −K
+m θ1 = 0 … … … … … … … … … … … … (2)
+ 
+4-Les pulsations propres du système : 
+On fait l’hypothèse que le système admet des solutions harmoniques : 
+Donc :{θ1(t) = A1 sin(ωt + φ1) ⇒θ̈1 = −ω2θ1
+θ2(t) = A2 sin(ωt + φ2) ⇒θ̈2 = −ω2θ2
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+112 
+ 
+  ω est l’une des pulsations propres du système. 
+On remplace θ̈1 = −ω2θ1et θ̈2 = −ω2θ2 dans les équations (1) et (2) on trouve : 
+{
+ −ω2θ1 + (K
+m + g
+L) θ1 −K
+m θ2 = 0 … … … … . . … … … … … … … … (3)
+−K
+m θ1 −ω2θ2 + (K
+m + g
+L) θ2 = 0 … … … … … … … … … … … … (4)
+ 
+{
+ −ω2θ1 + (K
+m + g
+L) θ1 −K
+m θ2 = 0 
+−K
+m θ1 −ω2θ2 + (K
+m + g
+L) θ2 = 0 
+ 
+{ (KL2 + mgL−ω2mL2)θ1 −KL2θ2 = 0        
+−KL2θ1 + (KL2 + mgL−ω2mL2)θ2 = 0           
+(KL2 + mgL−ω2mL2
+−KL2
+−KL2
+KL2 + mgL−ω2mL2) (θ1
+θ2
+) = (0
+0) 
+On calcul le déterminant  ∆(ω): 
+∆(ω) = |KL2 + mgL−mL2ω2 
+−KL2
+−KL2
+KL2 + mgL−mL2ω2  | = 0 
+∆(ω) = (KL2 + mgL−mL2ω2)2 − (KL2)2 = 0 
+KL2 + mgL−mL2ω2 = {+KL2
+−KL2  
+{KL2 + mgL−mL2ω2 = −KL2
+KL2 + mgL−mL2ω2 = +KL2 ⇒ {
+ω1
+2 = 2K
+m + g
+L 
+ω2
+2 = g
+L
+⇒
+{
+ 
+ 
+ 
+ 𝜔1 = √2K
+m + g
+L
+𝜔2 = √g
+L         
+ 
+𝜔1: la première pulsation propre, 𝜔2: la deuxième pulsation propre.  
+-Calcul des modes propres : 
+Dans chaque mode les deux masses effectuent des mouvements harmoniques simples avec la 
+même pulsation (𝜔1ou 𝜔2 ) et les deux pendules passent par la position d’équilibre au 
+même instant. 
+-Premier mode : on remplace dans (3) ou (4) par ω1
+2 =
+2K
+m +
+g
+L 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+113 
+ 
+On obtient après calcul : θ2 = −θ1 
+-Deuxième mode : on remplace dans (3) ou (4) par ω2
+2 = 
+g
+L 
+On obtient après calcul : θ2 = θ1 
+5- Les rapports des amplitudes dans les modes : 
+Pour calculer les rapports des amplitudes dans les modes, on suppose que le système oscille 
+soit dans le premier mode soit dans le second mode. 
+Dans le premier mode, on obtient le système 
+{ (KL2 + mgL −mL2ω1
+2) −KL2μ1 = 0        
+−KL2 + (KL2 + mgL −mL2ω1
+2)μ1 = 0           
+Dans le second mode, on obtient 
+{ (KL2 + mgL −mL2ω1
+2) −KL2μ2 = 0        
+−KL2 + (KL2 + mgL −mL2ω1
+2)μ2 = 0           
+Tenant compte des expressions de 𝜔1 et 𝜔2 on obtient les valeurs du rapport des amplitudes 
+dans les modes μ1 = +1 et μ2 = −1 
+6- Calcul des solutions des équations différentielles θ1 et θ2 : 
+La solution générale s’écrit alors comme une combinaison linéaire des deux solutions. 
+{θ1(t) = A1 sin(ω1t + φ1) + B1 sin(ω2t + φ2)
+θ2(t) = A2 sin(ω1t + φ1) + B2 sin(ω2t + φ2) 
+Dans le premier mode : ω = ω1 ⇒θ2 = −θ1 ⇒A1 = −A2 ⇒V⃗⃗ 1( 1
+−1),  
+V⃗⃗ 1 est le 1er vecteur propre. 
+Dans le premier mode : ω = ω2 ⇒θ2 = θ1 ⇒B1 = B2 ⇒V⃗⃗ 2(1
+1),  
+V⃗⃗ 2 est le 2ème vecteur propre. 
+Donc : 
+{θ1(t) = A sin(ω1t + φ1) + B sin(ω2t + φ2)   
+θ2(t) = −A sin(ω1t + φ1) + B sin(ω2t + φ2) 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+114 
+ 
+{θ1 (0) = θ0 , θ̇1 (0) = 0
+θ2 (0) = 0 , θ̇2 (0) = 0  
+{θ̇1 (t) = Aω1 cos(ω1t + φ1) + B ω2cos(ω2t + φ2)   
+θ̇2 (t) = −Aω1 cos(ω1t + φ1) + B ω2cos(ω2t + φ2) 
+{ θ1(0) = A sin φ1 + B sin φ2 = θ0 … … … … … … … … … (5)   
+θ2(0) = −A sin φ1 + B sin φ2 = 0. . . … … … … … … … …    (6)  
+{θ̇1 (0) = Aω1 cos φ1 + B ω2cos φ2 = 0 … … … … … … . . (7)    
+θ̇2 (0) = −Aω1 cos φ1 + B ω2cos φ2 = 0 … … … … … … (8)    
+{
+(7) + (8) ⇒ 2B ω2cos φ2 = 0 ⇒cosφ2 = 0 ⇒φ2 = π
+2
+ (8) −(7) ⇒ −2Aω1 cos φ1 = 0 ⇒cosφ1 = 0 ⇒φ1 = π
+2
+ 
+{(𝟓) ⇒A + B = θ0 
+(𝟔) ⇒−A + B = 0 ⇒ {
+A =
+θ0 
+2 
+B =
+θ0 
+2
+ 
+{
+θ1(t) =
+θ0 
+2  sin (ω1t +
+π
+2) +
+θ0 
+2 sin (ω2t +
+π
+2)   
+θ2(t) = −
+θ0 
+2 sin (ω1t +
+π
+2) +
+θ0 
+2 sin (ω2t +
+π
+2)
+  
+{
+θ1(t) = θ0 
+2 [sin (ω1t + π
+2) + sin (ω2t + π
+2)]             
+θ2(t) = θ0 
+2 [−sin (ω1t + π
+2) + sin (ω2t + π
+2)]        
+ 
+Exercice N°3: 
+On considère le système représenté par la 
+figure ci-contre, et composé de deux 
+oscillateurs harmoniques  (M1, K) et (M2, K) 
+couplés par un amortisseur α.  
+1- Décrire le système et donner le type du couplage ? 
+2- Déterminer l’énergie  cinétique Ec et potentielle EP du système. 
+3- Déterminer le Lagrangien du système 
+4- Déterminer les équations différentielles du mouvement en fonction des variables 
+     x1(t)  et  x2(t). 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+115 
+ 
+5- On pose les paramètres suivants : M1 = M2 = M. Etablir les nouvelles équations  
+     différentielles du mouvement. 
+Solution N°3 : 
+1-  Système oscillatoire à 2 ddl (x1, x2). Le type du couplage :couplage élastique. 
+2-  l’énergie  cinétique 𝐸𝑐 et potentielle 𝐸𝑃 du système : 
+ L’énergie cinétique du système Ec: 
+      Ec =
+1
+2 M1ẋ1
+2 +
+1
+2 M2ẋ2
+2 
+ L’énergie potentielle du système Ep: 
+EP = 1
+2 Kx1
+2 + 1
+2 Kx2
+2 
+ La fonction de dissipation ED: 
+ED = 1
+2 α(ẋ1 −ẋ2)2 
+3-  Le lagrangien est du système : 
+      La fonction de Lagrange: L = Ec −EP 
+      L =
+1
+2 M1ẋ1
+2 +
+1
+2 M2ẋ2
+2 −
+1
+2 Kx1
+2 −
+1
+2 Kx2
+2 
+4- les équations différentielles du mouvement en fonction des variables x1(t)  et  x2(t) : 
+Le formalisme Lagrangien : 
+{
+ 
+ d
+dt ( ∂L
+∂ẋ1
+) −( ∂L
+∂x1
+) + ∂ED
+∂ẋ1
+= 0
+d
+dt ( ∂L
+∂ẋ2
+) −( ∂L
+∂x2
+) + ∂ED
+∂ẋ2
+= 0
+ 
+( ∂L
+∂ẋ1
+) = M1ẋ1 ⇒ d
+dt ( ∂L
+∂ẋ1
+) = M1ẍ1 
+( ∂L
+∂x1
+) = −Kx1  
+∂ED
+∂ẋ1
+= αẋ1 −αẋ2 = α(ẋ1 −ẋ2) 
+d
+dt ( ∂L
+∂ẋ2
+) = M2ẋ2 ⇒ d
+dt ( ∂L
+∂ẋ2
+) = M2ẍ2 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+116 
+ 
+( ∂L
+∂x2
+) = −Kx2  
+∂ED
+∂ẋ2
+= αẋ2 −αẋ1 = α(ẋ2 −ẋ1) 
+{ M1ẍ1 + Kx1 + αẋ1 −αẋ2 = 0 
+ M2ẍ2 + Kx2 + αẋ2 −αẋ1 = 0   ⇒ { M1ẍ1 + αẋ1 + Kx1 = αẋ2 
+ M2ẍ2 + αẋ2 + Kx2 = αẋ1   
+L’équations différentielles :  
+{
+ 
+  ẍ1 + α
+M1
+ẋ1 + K
+M1
+x1 = α
+M1
+ẋ2     
+ ẍ2 + α
+ M2
+ẋ2 + K
+ M2
+x2 = α
+ M2
+ẋ1  
+ 
+5- Les nouvelles équations différentielles du mouvement si : M1 = M2 = M. 
+ 
+M1 = M2 = M ⇒{Mẍ1 + αẋ1 + Kx1 = αẋ2 … … … … … … … … . (1) 
+Mẍ2 + αẋ2 + Kx2 = αẋ1 … … … … … … … … . (2)   
+(1) −(2) ⇒M(ẍ1 −ẍ2) + α(ẋ1 −ẋ2) + K(x1 −x2) = α(ẋ2 −ẋ1) 
+⇒M(ẍ1 −ẍ2) + 2α(ẋ1 −ẋ2) + K(x1 −x2) = 0 
+(1) + (2) ⇒M(ẍ1 + ẍ2) + α(ẋ1 + ẋ2) + K(x1 + x2) = α(ẋ2 + ẋ1) 
+⇒M(ẍ1 + ẍ2) + K(x1 + x2) = 0 
+On pose : X1 = x1 −x2 ⇒Ẋ1 = ẋ1 −ẋ2 ⇒Ẍ1 = ẍ1 −ẍ2 
+                X2 = x1 + x2 ⇒Ẋ2 = ẋ1 + ẋ2 ⇒Ẍ2 = ẍ1 + ẍ2 
+⇒{MẌ1 + 2αẊ1 + KX1 = 0
+MẌ2 + KX2 = 0
+⇒{
+ Ẍ1 + 2α
+M Ẋ1 + K
+M X1 = 0
+ Ẍ2 + K
+M X2 = 0
+ 
+Exercice N°4: 
+Un système mécanique est composé de deux  
+oscillateurs (M, R) et (m, 2K) couplés par un  
+ressort de constante de raideur K se trouvant  
+a une distance a du centre o du disque (voire la figure). 
+En considéron les oscillations des faibles amplitudes. 
+1- Donner la ou les équations différentilles du mouvement. 
+2- Donner la ou les solutions des équations différentilles du mouvement. 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+117 
+ 
+On donne J/O =
+1
+2 MR2 = m , a = 1 
+Solution N°4 : 
+1- Les équations différentilles du mouvement : 
+Le système est à 2 degrés de liberté : xm = x2 ⇒ẋm = ẋ2 
+Le ressort horizontal K relis les deux oscillateurs donc xK = x −a sinθ. 
+ L’énergie cinétique du système Ec: 
+Ec = Ecm + EcM 
+      Ec =
+1
+2 mẋ2 +
+1
+2 J/Oθ̇2 =
+1
+2 mẋ1
+2 +
+1
+2 mθ̇2 
+ L’énergie potentielle du système Ep: 
+EP = EPK + EP2K 
+EP = 1
+2 K(x −a sinθ)2 + 1
+2 (2K)x2
+2 
+  La fonction de Lagrange : L = Ec −EP 
+      L =
+1
+2 mẋ2 +
+1
+2 mθ̇2 −
+1
+2 K(x −a sinθ)2 −Kx2
+2 
+Les équations de Lagrange sont : 
+{
+d
+dt (∂L
+∂ẋ) −(∂L
+∂x) = 0
+d
+dt (∂L
+∂θ̇) −(∂L
+∂θ) = 0
+ 
+(∂L
+∂ẋ) = mẋ ⇒ d
+dt (∂L
+∂ẋ) = mẍ 
+(∂L
+∂x) = −K(x −aθ) −2Kx 
+(∂L
+∂θ̇) = mθ̇ ⇒ d
+dt (∂L
+∂θ̇) = mθ̈ 
+(∂L
+∂θ) = Kacosθ(x −asinθ) = Kax −Ka2θ 
+⇒{mẍ + K(x −aθ) + 2Kx = 0
+mθ̈ + Ka2θ −Kax = 0  
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+118 
+ 
+a = 1 ⇒{mẍ + 3Kx −Kθ = 0 … … . … … … … … (1)
+mθ̈ + Kθ −Kx = 0 … … … … … … …   (2)   
+⇒{
+ ẍ + 3K
+m x −K
+m θ = 0
+ θ̈ + K
+m θ −K
+m x = 0  
+ 
+2-  Les solutions des équations différentilles du mouvement : 
+On fait l’hypothèse que le système admet des solutions harmoniques : 
+{x(t) = A1 sin(ωt + φ1) ⇒ẍ = −ω2x
+θ(t) = A2 sin(ωt + φ2) ⇒θ̈ = −ω2θ 
+On remplace dans les équations (1) et (2) donc : 
+{−mω2x + 3Kx −Kθ = 0 
+−mω2θ + Kθ −Kx = 0    
+{ (3K −mω2)x −Kθ = 0 … … . . . … … … … … (3)
+ – Kx + (K −mω2)θ  = 0 … … … … … … …     (4)   
+(3K −mω2
+−K
+−K
+K −mω2) (x
+θ) = (0
+0) 
+ Les pulsations propres : 
+Le système admet des solutions non nulles si seulement si le déterminant ∆(ω) = 0   
+∆(ω) = |3K −mω2
+−K
+−K
+K −mω2| = 𝟎 
+Le déterminant ∆(ω) est appelé déterminant caractéristique. L’équation ∆(ω) = 0 est 
+appelée l’équation caractéristique ou équation aux pulsations propres. Elle s’écrit 
+∆(ω) = (3K −mω2) × (K −mω2) − K2 = 0 
+∆(ω) = m2ω4 −4Kmω2 + 2K = 0 
+On pose : ω2 = x ⇒∆(ω) = m2x2 −4Kmx + 2K = 0 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+119 
+ 
+∆(ω) = 8K2m2 ⇒
+{  
+  ω1
+2 = (2 + √2)K
+m
+     
+ω2
+2 = (2 −√2)K
+m
+     
+ 
+Les deux pulsations propres sont : 
+{
+ 
+ 
+ 
+ 
+ω1 = √(2 + √2)K
+m
+      
+ω2 = √(2 −√2)K
+m
+    
+ 
+ Calcul des modes propres : 
+1er mode pour ω2 = ω1
+2 =
+(2+√2)K
+m
+ on aura : (1 + √2)Kx −Kθ = 0 ⇒θ = (1 + √2)x ⇒
+V⃗⃗ 1(
+1
+1+√2)   
+2eme mode pour ω2 = ω2
+2 =
+(2−√2)K
+m
+ on aura : (1 −√2)Kx −Kθ = 0 ⇒θ = (1 −√2)x ⇒
+V⃗⃗ 1(
+1
+1−√2)   
+Donc la solution est : 
+(x
+θ) = A (
+1
+1+√2) sin(ω1t + φ1) + B (
+1
+1−√2) sin(ω2t + φ2)   
+{
+x(t) = A sin(ω1t + φ1) + B sin(ω2t + φ2)                                  
+θ(t) = (1 + √2)A sin(ω1t + φ1) + (1 −√2)B sin(ω2t + φ2) 
+Exercice N°5: 
+Soit les deux sous-systèmes mécanique A et B 
+Le système mécanique A comprenant une barre  
+horizontale de masse négligeable et de longueur  
+2L porte en ses extrémités des  masses m. 
+L’ensemble des frottements est symbolisé  par  
+l’amortisseur de coefficient α.  
+Le système mécanique B est constitué d’un ressort  
+de constante de raideur K relié à une masse ponctuelle m. 
+Les deux sous-systèmes A et B sont couplés par le ressort 2K. Le nouveau système est repéré  
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+120 
+ 
+à l’instant t par les coordonnées généralisées θ(t) et x(t) supposées de faibles amplitudes. 
+1- Quel est le nombre de degré de liberté ? Donner le type du couplage ? 
+2- Trouvez les équations différentielles du mouvement du système couplé. 
+3- On néglige l’effet d’amortissement (α =0), écrire les équations du mouvement sous la  
+     forme matricielle (𝑎
+𝑐
+𝑏
+𝑑) (𝜃
+𝑥) = (0
+0). 
+4- Trouvez les valeurs de a, b, c et d. 
+Solution N°5 : 
+1- Le nombre de degré de liberté est de 2, couplage élastique. 
+2- les équations différentielles du mouvement du système couplé : 
+ L’énergie cinétique du système Ec: 
+Ec = Ecm + Ecm + Ecm 
+Ec = 1
+2 mẋ2 + 1
+2 Jm/oθ̇2 + 1
+2 Jm/oθ̇2 
+      Ec =
+1
+2 mẋ2 +
+1
+2 mL2θ̇2 +
+1
+2 mL2θ̇2 
+      Ec = 1
+2 mẋ2 + 1
+2 (2mL2)θ̇2 
+ L’énergie potentielle du système Ep: 
+EP = EPK + EP2K + EPK + EPm + EPm 
+EP = 1
+2 KL2sinθ2 + 1
+2 (2K)(x −Lsinθ)2 + 1
+2 Kx2 + mgLcosθ −mgLcosθ 
+EP = 1
+2 KL2sinθ2 + 1
+2 (2K)(x −Lsinθ)2 + 1
+2 Kx2 
+ La fonction de dissipation :  
+        ED = 1
+2 α(ẋα)2 = 1
+2 (αL2)θ̇2 
+  La fonction de Lagrange : L = Ec −EP 
+      L =
+1
+2 mẋ2 +
+1
+2 (2mL2)θ̇2 −
+1
+2 K(Lsinθ)2 −
+1
+2 Kx2 −
+1
+2 (2K)(x −Lsinθ)2  
+Les deux équations de la grange: 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+121 
+ 
+{
+d
+dt (∂L
+∂θ̇) −(∂L
+∂θ) = −∂ED
+∂θ̇
+d
+dt (∂L
+∂ẋ) −(∂L
+∂x) = 0
+ 
+(∂L
+∂ẋ) = mẋ ⇒ d
+dt (∂L
+∂ẋ) = mẍ 
+(∂L
+∂x) = −Kx + 2x −2Lsinθ = −Kx −2K(x −Lsinθ) 
+(∂L
+∂θ̇) = 2mLθ̇ ⇒ d
+dt (∂L
+∂θ̇) = 2mLθ̈ 
+(∂L
+∂θ) = −KL2sinθcosθ + 2KLcosθ(x −Lsinθ) 
+∂ED
+∂θ̇ = αL2θ̇ 
+{2mLθ̈ + αL2θ̇ + KL2sinθcosθ −2KLcosθ(x −Lsinθ) = 0
+mẍ + Kx + 2K(x −Lsinθ) = 0
+ 
+{2mLθ̈ + αL2θ̇ + 3KLθ −2Kx = 0
+mẍ + 3Kx −2KLθ = 0
+ 
+α = 0 ⇒{2mLθ̈ + 3KLθ −2Kx = 0
+mẍ + 3Kx −2KLθ = 0 
+3- Ecrire le système d’équation sous la forme matricielle : 
+On fait l’hypothèse que le système admet des solutions harmoniques : 
+{θ(t) = A2 sin(ωt + φ2) ⇒θ̈ = −ω2θ
+x(t) = A1 sin(ωt + φ1) ⇒ẍ = −ω2x 
+On remplace dans les équations différentielles du mouvement donc : 
+{−2mLω2θ + 3KLθ −2Kx = 0 
+−2KLθ −mω2x + 3Kx = 0     
+{(3KL −2mLω2)θ −2Kx = 0
+−2KLθ + (3K −mω2)x  = 0  
+(3KL −2mLω2
+−2K
+−2KL
+3K −mω2) (θ
+x) = (0
+0) 
+4- Les valeurs de a, b, c et d : 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+122 
+ 
+a = 3KL −2mLω2 , b = −2KL , c = −2K , d = 3K −mω2 
+ 
+Exercice N°7 : 
+ 
+Soit le système mécanique oscillant de la figure ci-contre,  
+ x1et x2 sont respectivement les positions dynamiques  
+(amplitudes à chaque instant) des masses m1 et m2 par rapport à leurs 
+positions de repos (d’équilibre). F(t) force excitatrice appliquée en m1 . 
+1- Quel est le nombre de degré de liberté ? 
+2- Déterminer l’énergie  cinétique Ec, potentielle EP et la Fonction de   
+    dissipation ED du système. 
+3- Ecrire les équations différentielles avec : m1 = m2  = m  et K1 = K2 = K 
+4- Trouver les solutions du régime permanant sachant que F(t) = KacosΩt 
+5- Si α = 0, pour qu’elle valeur de Ω a-t-on résonnance. 
+    Donner dans ce cas la condition pour laquelle la 1ère masse reste immobile. 
+Solution N°7: 
+1-  Le nombre de degré de liberté est de 2. 
+2- l’énergie  cinétique Ec, potentielle EP et la Fonction de dissipation ED du système : 
+L’énergie cinétique du système Ec:   Ec =
+1
+2 m1ẋ1
+2 +
+1
+2 m2ẋ2
+2 
+L’énergie potentielle du système Ep: EP =
+1
+2 K1x1
+2 +
+1
+2 K2(x1 −x2)2  
+L’énergie de dissipation ED: ED =
+1
+2 αẋ2
+2 
+3- Les équations différentielles : 
+Le Lagrangien : L = Ec −EP 
+L = 1
+2 m1ẋ1
+2 + 1
+2 m2ẋ2
+2 −1
+2 K1x1
+2 −1
+2 K2(x1 −x2)2   
+avec : m1 = m2  = m  et K1 = K2 = K 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+123 
+ 
+L = 1
+2 mẋ1
+2 + 1
+2 mẋ2
+2 −1
+2 Kx1
+2 −1
+2 K(x1 −x2)2   
+Les équations de Lagrange : 
+{
+ 
+ 
+d
+dt ( ∂L
+∂ẋ1
+) −∂L
+∂x1
+= Fx1
+d
+dt ( ∂L
+∂ẋ2
+) −∂L
+∂x2
++ ∂D
+∂ẋ2
+= 0
+ 
+Les équations décrivant la variation des élongations x1 et x2  en fonction du temps, s’écrivent  
+comme suit: 
+{mẍ1 + Kx1 + K(x1 −x2) = F(t)
+mẍ2 −K(x1 −x2) + αẋ2 = 0
+⇒{ mẍ1 + 2Kx1 −Kx2 = F(t)
+mẍ2 − Kx1 + Kx2 + αẋ2 = 0  
+⇒{
+ẍ1 + 2K
+m x1 −K
+m x2 = F(t)
+ẍ2 + K
+m x2 −K
+m x1 + α
+m ẋ2 = 0
+ 
+4- Les solutions du régime permanant : 
+x1(t) = X1ej(Ωt+𝜙1) = X1ejΩt ⇒ ẍ1(t) = −Ω2X1ejΩt 
+x2(t) = X2ej(Ωt+𝜙1) = X2ejΩt ⇒ ẍ2(t) = −Ω2X2ejΩt 
+(
+−Ω2 + 2k
+m
+−k
+m
+−k
+m
+−Ω2 + k
+m + jΩα
+m
+) (X1
+X2
+) = (
+ka
+m
+0 ) 
+det(Ω) = 𝟎⇒(−Ω2 + 2k
+m) (−Ω2 + k
+m + jΩα
+m) −k2
+m2 = 0 
+X1 = 1
+det (−Ω2 + k
+m + jΩα
+m) 
+X2 = 1
+det (k2
+m2 α) 
+5- Calcul des pulsations pour α = 0 
+det(Ω) = 𝟎⇒(−Ω2 + 2k
+m) (−Ω2 + k
+m) −k2
+m2 = 0 
+Ω4 −3k
+m Ω2 + k2
+m2 = 0 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+124 
+ 
+L’équation admet deux solutions : {
+𝜔1 = 
+k
+2m (3 −√5)          
+𝜔2 = 
+ k
+2m (3 + √5)        
+ 
+Pour que la masse m1 est immobile : 
+X1 =
+1
+det (−Ω2 +
+k
+m + jΩ
+α
+m) = 0 et 𝛼= 0 ⇒ −Ω2 +
+k
+m = 0 ⇒ ωa = √k
+m 
+Exercice N°8 : 
+Considérons le système à deux degrés de liberté de la figure ci-contre.  
+Soient x1 et x2 les déplacements conséquents dynamique de m et M  
+par rapport à leurs positions d’équilibres.  
+1- Décrire le système et donner le type du couplage ? 
+2- Trouver l’énergie  cinétique Ec, potentielle EP et la Fonction de   
+    dissipation ED du système. 
+3- Trouver les solutions du régime permanant sachant que F(t) = KAcosΩt 
+4- Si α = 0, pour quelle valeur de Ω le système entre en résonance. Donner dans  
+     ce cas la condition pour que la masse m excitée reste immobile ? 
+Solution N°8: 
+1- Système oscillatoire à deux degrés de liberté (x1, x2), le type du couplage : couplage 
+élastique. 
+2- l’énergie  cinétique Ec, potentielle EP et la Fonction de dissipation ED du système : 
+L’énergie cinétique du système Ec:   Ec =
+1
+2 mẋ1
+2 +
+1
+2 Mẋ2
+2 
+L’énergie potentielle du système Ep: EP =
+1
+2 kx1
+2 +
+1
+2 K(x1 −x2)2  
+L’énergie de dissipation ED: ED =
+1
+2 αẋ1
+2 
+3- Les équations différentielles : 
+Le Lagrangien : L = Ec −EP 
+L = 1
+2 mẋ1
+2 + 1
+2 mẋ2
+2 −1
+2 kx1
+2 −1
+2 K(x1 −x2)2   
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+125 
+ 
+L = 1
+2 mẋ1
+2 + 1
+2 mẋ2
+2 −1
+2 (k + K)x1
+2 −1
+2 Kx2
+2 + Kx1x2 
+ 
+Les équations de Lagrange : 
+{
+ 
+ d
+dt ( ∂L
+∂ẋ1
+) −∂L
+∂x1
++ ∂D
+∂ẋ1
+= Fx1
+d
+dt ( ∂L
+∂ẋ2
+) −∂L
+∂x2
+= 0
+ 
+Les équations différentielles du mouvement s’écrivent: 
+{mẍ1 + αẋ1 + (k + K)x1 −Kx2 = F
+−Kx1 + mẍ2 + Kx2 = 0    
+⇒{
+ẍ1 + α
+m ẋ1 +
+(k + K)
+m
+x1 −K
+m x2 = F
+ẍ2 + K
+m x2 −K
+m x1 = 0
+ 
+4- Les solutions du régime permanant : 
+x1(t) = X1ej(Ωt+𝜙1) = X1ejΩt ⇒ ẍ1(t) = −Ω2X1ejΩt 
+x2(t) = X2ej(Ωt+𝜙1) = X2ejΩt ⇒ ẍ2(t) = −Ω2X2ejΩt 
+X1 = F0
+m [
+Ω2 −K
+M
+(Ω4 + Ω2 (k + K
+m
++ K
+M) −kK
+mM) + jΩα
+m (Ω2 −K
+m  )
+] 
+X2 = −KF0
+Mm [
+1
+(Ω4 + Ω2 (k + K
+m
++ K
+M) −kK
+mM) + jΩα
+m (Ω2 −K
+m  )
+] 
+4- Pour que la masse m1 est immobile : 
+X1 = 0 et 𝛼= 0 ⇒ −Ω2 +
+K
+m = 0 ⇒ ωA = √K
+m 
+Lorsque la pulsation de la force excitatrice est égale à ωA= √K
+m  la masse m est immobile 
+Si on choisit K et M telles que 
+k
+m =
+K
+M (c’est-à-dire telles que 𝜔0 = Ω𝐴), la masse m est 
+immobile lorsque la pulsation excitatrice Ω est égale à  ω0 = √k
+m = √K
+m  
+Dans ces conditions, l’ajout de K et M permet d’annuler la vibration de m à cette pulsation. 
+Un tel dispositif constitue un "étouffeur" dynamique de vibrations. 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+126 
+ 
+Exercice N°9 : 
+On modélise le mouvement d’une molécule  
+triatomique (A-B-A) a un système mécanique  
+constitué par trois masses couplées par deux  
+ressorts  identiques de constante de raideur k  
+représenté dans  la figure ci-contre. 
+1- Etablir le Lagrangien du système. 
+2- Déterminer les équations différentielles du mouvement. 
+3- En déduire les pulsations propres ainsi la nature du mouvement. 
+4- Donner la matrice de passage et les solutions générales. 
+Solution N°9 :  
+1-  Le Lagrangien du système :  
+ L’énergie cinétique Ec : 
+ Ec =
+1
+2 mẋ1
+2 +
+1
+2 (2m)ẋ2
+2 +
+1
+2 mẋ3
+2 
+ L’énergie potentielle du système Ep: 
+EP = 1
+2 K(x1 −x2)2 + 1
+2 K(x2 −x3)2 
+Le Lagrangien s’exprime alors : 
+L = Ec −EP 
+L = 1
+2 mẋ1
+2 + 1
+2 (2m)ẋ2
+2 + 1
+2 mẋ3
+2 −1
+2 K(x1 −x2)2 −1
+2 K(x2 −x3)2 
+2-  Les équations différentielles du mouvement : 
+{
+  
+ 
+  
+ 
+d
+dt (
+∂L
+∂ẋ1
+) −(
+∂L
+∂x1
+) = 0
+d
+dt (
+∂L
+∂ẋ2
+) −(
+∂L
+∂x2
+) = 0
+d
+dt (
+∂L
+∂ẋ3
+) −(
+∂L
+∂x3
+) = 0
+⇒{
+mẍ1 + Kx1 −Kx2 = 0                 
+2mẍ2 + 2Kx2 −Kx1 −Kx3 = 0
+mẍ3 + Kx3 −Kx2 = 0               
+ 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+127 
+ 
+3-  En déduire les pulsations propres ainsi la nature du mouvement : 
+On considère les solutions du système de type sinusoïdal : 
+Donc :{
+x1(t) = A1 cos(ωt + φ1) ⇒ẍ1 = −ω2x1
+x2(t) = A2 cos(ωt + φ2) ⇒ẍ2 = −ω2x2
+x3(t) = A3 cos(ωt + φ3) ⇒ẍ3 = −ω2x3
+ 
+En remplaçant les solutions dans le système différentiel, On obtient un système linéaire  
+suivant : 
+{
+−mω2x1 + Kx1 −Kx2 = 0                 
+−2mω2x2 + 2Kx2 −Kx1 −Kx3 = 0
+−mω2x3 + Kx3 −Kx2 = 0               
+⇒{
+(K −mω2)x1 −Kx2 = 0                 
+−Kx1 + (2K −2mω2 )x2 −Kx3 = 0
+Kx2 + (K −mω2)x3 = 0               
+ 
+(
+K −mω2
+−K
+0
+−K
+2K −2mω2
+−K
+0
+K
+K −mω2
+) (
+x1
+x2
+x3
+) = (
+0
+0
+0
+) 
+Le système admet des solutions non nulles si seulement si : det = 0 
+det = 0 ⇒(K −mω2)[(K −mω2)2 −K2] = 0 
+Les pulsations propres sont :
+{
+ 
+ 
+ 
+ ω1 = √
+K
+m
+ω2 = 0     
+ω3 = √
+2K
+m
+ 
+4-  La matrice de passage : 
+P = (
+1
+1
+1
+0
+1
+−1
+0
+0
+0
+) 
+-La solution générale est : 
+(
+x1(t)
+x2(t)
+x3(t)
+) = p (
+cos(ω1t + φ1)
+cos(ω2t + φ2)
+cos(ω3t + φ3)
+) 
+(
+x1(t)
+x2(t)
+x3(t)
+) = (
+1
+1
+1
+0
+1
+−1
+0
+0
+0
+) (
+cos(ω1t + φ1)
+cos(ω2t + φ2)
+cos(ω3t + φ3)
+) 
+Exercice N°10 : 
+Un système mécanique constitue trois pendules simples identiques, de masses m de longueur 
+L, présentés dans la figure ci-dessous. Les masses sont reliées entre elles par l’intermédiaire 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+128 
+ 
+de deux ressorts identiques, de raideur k. A l’équilibre, les pendules sont verticaux, les trois 
+masses sont équidistantes sur une même, et les ressorts ont leur longueur naturelle. Le 
+système en mouvement est défini, à l’instant t, par les élongations angulaires θ1 , θ2, θ3  des 
+pendules avec la verticale descendante. On posera les constantes suivantes : 
+ω0
+2 =
+k
+m  et Ω0
+2 =
+g
+L   
+ 
+1-  Quel est le nombre de degré de liberté ? 
+2-  Déterminer le Lagrangien du système. 
+3-  Etablir les équations différentielles du second ordre pour les petites oscillations. 
+4-  Déterminer les pulsations propres du système. 
+5- Calculer les pulsations propres. 
+Solution N°10: 
+1- Le nombre de degré de liberté:  
+    Le système a trois degrés de liberté représentés par : θ1 , θ2 , θ3 
+2- Le Lagrangien du système :  
+ L’énergie cinétique s’exprime:  
+EC = 1
+2 mL2θ̇1
+2 + 1
+2 mL2θ̇2
+2 + 1
+2 mL2θ̇3
+2 = 1
+2 mL2(θ̇1
+2 + θ̇2
+2 + θ̇3
+2) 
+ L’énergie cinétique EP:  
+EP = 1
+2 k (Lθ1 −Lθ2)2 + 1
+2 k (Lθ2 −Lθ3)2 −mgL( θ1 + θ2 + θ3) 
+Le Lagrangien s’exprime comme suit : 
+L = 1
+2 mL2(θ̇1
+2 + θ̇2
+2 + θ̇3
+2) −1
+2 k (Lθ1 −Lθ2)2 −1
+2 k (Lθ2 −Lθ3)2 + mgL( θ1 + θ2 + θ3) 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+129 
+ 
+3- L’équation différentielle : 
+On remarque bien deux coordonnées généralisées qui décrit le mouvement donc on aura trois 
+équations de Lagrange : 
+{
+  
+ 
+  
+ 
+d
+dt (
+∂L
+∂θ̇1
+) −(
+∂L
+∂θ1
+) = 0
+d
+dt (
+∂L
+∂θ̇2
+) −(
+∂L
+∂θ2
+) = 0
+d
+dt (
+∂L
+∂θ̇3
+) −(
+∂L
+∂θ3
+) = 0
+⇒{
+θ̈1 + (Ω0
+2 + ω0
+2)θ1 −ω0
+2θ2 = 0
+θ̈2 + (Ω0
+2 + 2ω0
+2)θ2 −ω0
+2θ1 −ω0
+2θ3 = 0
+θ̈3 + (Ω0
+2 + ω0
+2)θ3 −ω0
+2θ2 = 0
+ 
+4- Les pulsations propres : 
+On considère les solutions du système de type sinusoïdal : 
+Donc :{
+θ1(t) = A1 cos(ωt + φ1) ⇒θ̈1 = −ω2θ1
+θ2(t) = A2 cos(ωt + φ2) ⇒θ̈2 = −ω2θ2
+θ3(t) = A3 cos(ωt + φ3) ⇒θ̈3 = −ω2θ3
+ 
+En remplaçant les solutions dans le système différentiel, On obtient un système linéaire  
+suivant : 
+{
+(−ω2 + Ω0
+2 + ω0
+2)θ1 −ω0
+2θ2 = 0                   
+(−ω2 + Ω0
+2 + 2ω0
+2)θ2 −ω0
+2θ1 −ω0
+2θ3 = 0
+(−ω2 + Ω0
+2 + ω0
+2)θ3 −ω0
+2θ2 = 0                   
+ 
+(
+−ω2 + Ω0
+2 + ω0
+2
+−ω0
+2
+0
+−ω0
+2
+−ω2 + Ω0
+2 + 2ω0
+2
+−ω0
+2
+0
+−ω0
+2
+−ω2 + Ω0
+2 + ω0
+2
+) (
+x1
+x2
+x3
+) = (
+0
+0
+0
+) 
+Le système admet des solutions non nulles si seulement : det = 0 
+|
+−ω2 + Ω0
+2 + ω0
+2
+−ω0
+2
+0
+−ω0
+2
+−ω2 + Ω0
+2 + 2ω0
+2
+−ω0
+2
+0
+−ω0
+2
+−ω2 + Ω0
+2 + ω0
+2
+| = 0 
+D’où : 
+ 
+(−ω2 + Ω0
+2 + ω0
+2)[ω4 −(2Ω0
+2 + 3ω0
+2) ω2 + Ω0
+4 + 3ω0
+2Ω0
+2] = 0 
+ Les pulsations propres sont : {
+ω1 = Ω0
+ω2 = √Ω0
+2 + ω0
+2     
+ω3 = √Ω0
+2 + 3ω0
+2 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+130 
+ 
+V.6  Exercices supplémentaires   
+Exercice N°1: 
+Une molécule diatomique est schématisée figure ci-contre.  
+Ses deux atomes sont identiques et ne peuvent se déplacer que  
+sur l'axe Ox horizontal. 
+1- Trouver l’énergie  cinétique 𝐸𝑐 et potentielle 𝐸𝑃 du système. 
+2- Trouver l’équation différentielle du mouvement  
+3- Calculer les pulsations propres. 
+4- Calculer les rapports d'amplitudes de chaque mode. Décrire le mouvement des atomes dans  
+     chacun des modes. 
+Exercice N°2 : 
+Soit le système mécanique représenté sur la figure ci-dessous et composé de deux oscillateurs 
+harmoniques  (M, K)  couplés par un ressort de constante de raideur K0. Les deux masses sont 
+supposées se déplacer sans frottement sur un plan horizontal et leurs élongations par rapport à 
+leurs positions d’équilibre sont repérées par x1 et x2.  
+ 
+ 
+ 
+1- Quel est le nombre de degré de liberté ? donner le type du couplage ? 
+2- Trouver l’énergie  cinétique 𝐸𝑐 et potentielle 𝐸𝑃 du système. 
+3- Trouver l’équation différentielle du mouvement et écrire les deux équations sous forme  
+    d’une matrice M (x1
+x2) = (0
+0) 
+4- Déterminer les pulsations propres du système. 
+5- Etablir les solutions des équations différentielles du système, dans le cas : 
+      x1 (t = 0) = x0 , x2 (t = 0) = 0 et ẋ1 (t = 0) = ẋ2 (t = 0) = 0 
+ 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+131 
+ 
+Exercice N°3: 
+Soit le système mécanique, constitué de deux  
+pendules simples de longueur L et de masses  
+m1, m2 représentés dans la figure ci contre comme suit : 
+1- Quel est le nombre de degré de liberté ?  
+     Donner le type du couplage ? 
+2- Etablir le Lagrangien du système. 
+3- Donner les équations différentielles du mouvement  
+     pour les faibles oscillations. 
+4- On pose les constantes suivantes : ω0
+2 =
+g
+L et μ =
+m1
+m2 . 
+     Déterminer dans ce cas les pulsations propres du système  ω1 et ω2 en fonction  
+     des paramètres ω0 et μ. 
+5- Déterminer les solutions générales. 
+Exercice N°4: 
+On considère le système oscillatoire mécanique de la figure  
+ci-contre, la masse M glisse sans frottement sur un plan  
+horizontal autour de sa position de repos et entraine par  
+l’intermédiaire d’un ressort de constante K le pendule  
+(de masse ponctuelle m et de longueur L) dans son mouvement. 
+Le ressort horizontal soude à la masse M et en A au pendule  
+relie les deux oscillateurs. (OA = a) 
+1- Décrire le système et donner le type du couplage ? 
+2- Déterminer l’énergie  cinétique 𝐸𝑐 et potentielle 𝐸𝑃 du système. 
+3- Ecrire les équations du mouvement en fonction de x et θ. 
+4- On prend : M = m, a =
+L
+4 , mg =
+15
+16 KL, L = 1(m). Calculer les pulsations du système et  
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+132 
+ 
+     déduire les modes propres. 
+5- Donner les équations du mouvement x(t) et θ(t). 
+Exercice N°5 : 
+On considère le système représenté sur la figure  
+ci-contre. Sur la masse m1 agit une force horizontale  
+sinusoïdale de pulsation 𝜔 et d'amplitude F0. Les  
+déplacements des masses m1 et m2 par rapport à leurs positions d'équilibre sont 
+respectivement x1(t) et x2(t). 
+1-  Etablir les équations différentielles qui régissent le mouvement du système. 
+2- En utilisant les notations complexes, déduire les équations algébriques satisfaites par 
+    ẋ1(t) et ẋ2(t) en régime sinusoïdal permanent. 
+3- En calculant le rapport  
+ẋ1(t)
+ẋ2(t) , montrer que le mouvement des masses m1 et m2, ne 
+     peuvent être qu'en phase ou en opposition de phase. Déterminer les pulsations pour 
+     lesquelles ẋ1(t) et ẋ2(t) sont en phase. 
+Exercice N°6 : 
+Sur un arbre OO’ horizontal et fixe, de masse négligeable, encastré à ses extrémités O et O’, 
+sont fixés trois disques (D1), (D2) et (D3) de centres respectifs O1, O2 et O3 et de même  
+moment d’inertie J par rapport à leur axe commun OO’. On désignera θ1(t) 
+θ2(t) et θ3(t), les angles angulaires de rotation de chacun des trois disques par rapport à 
+leur position de repos. voire  la figure ci-dessous.  
+Les quatre partis O1O2, O1O2, O2O3de et O3O’de l’arbre ont même constante de torsion C. 
+On posera la constante : ω0
+2 =
+C
+J 
+ 
+
+Chapitre V                                          Oscillation des systèmes à plusieurs degrés de liberté 
+ 
+133 
+ 
+1- Déterminer le Lagrangien de ce système. 
+2- Etablir les équations différentielles du second ordre vérifiées par les angles 
+    θ1(t),θ2(t) et θ3(t). 
+3- En déduire les trois pulsations propres ω1, ω2 et ω3 de ce système en fonction de ω0. 
+4- Calculer l’énergie mécanique totale E de cette chaîne de trois disques, pour chacun des  
+     modes propres, en fonction de C et de l’amplitude angulaire θ1 du disque D1. 
+5- On applique au seul disque D1 un couple moteur de moment sinusoïdal, de pulsation 𝜔 et  
+d'amplitude Γ0.    Γ = Γ0cosωt. 
+-Etablir en fonction du paramètre  X = (
+ω
+ω0)
+2
+, les amplitudes angulaires A1, A2 et A3 de   
+ chacun des disques en régime forcé. 
+-Pour quelles valeurs de X ce système est-il en résonance ? 
+ 
+
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Références bibliographie 
+
+Références bibliographiques   
+ 
+134 
+ 
+ 
+Références bibliographiques  
+ H. Lumbroso, « Ondes Mécaniques et Sonores », Edition Dunod, ISBN 2-10- 00468-8, 
+2000. 
+ J. Bruneaux, « Vibrations, ondes » , Ellipses éditions, Paris , 2008. 
+ R.N. Chaudhuri, «Waves and Oscillations, second edition», new age international 
+publishers, ISBN (13): 978-81-224-2842-1. 
+ B. Crowell, « Vibrations and Waves », ISBN 0-9704670-3-6, California, 2006. 
+ George C.King, « Vibrations and waves », Wiley, This edition first published, 2009. 
+ G. Landsberg, « Vibrations et Ondes, Optique», Edition Mir Moscou, ISBN 5-03-
+000128-X, 1988. 
+ M. Tamine, O. Lamrous, « vibrations et ondes », edition opu ISBN 1-02-3698, 1993. 
+ T. Becherrawy, « Vibrations, ondes et optique », Hermes science, Éditions Lavoisier, 
+Tome4, Paris, 2010. 
+ M. Balkanski, C. Sebene, « Ondes et phénomènes vibratoires », Edition Dunod, 1973. 
+ J. Bruneaux, Vibrations ondes, ellipses, 2008. 
+ C. Gruber, W. Benoit, « Mécanique Générale», Edition presses polytechnique et 
+universitaires romandes, ISBN 2-88074-305-2, 1998. 
+ H. Djelouah  , « Vibration et ondes, manuel de cours », Université des sciences et 
+technologies Houari Boumediene, 2006-2007. 
+ N. Aklouche, « Cours de Physique 3 (Partie Vibrations) », Polycopié de l’université 
+FerhatAbbas – Sétif, 2012. 
+ 

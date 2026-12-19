@@ -1,0 +1,115 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function verifiedEnshStudent() {
+      return signedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.matches('^[^@]+@ensh[.]dz$');
+    }
+
+    function owns(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validMatricule(value) {
+      return value is string && value.matches('^[0-9]{8}$');
+    }
+
+    function validModule(value) {
+      return value == 'physique_03' || value == 'physique_04';
+    }
+
+    match /users/{uid} {
+      allow read: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.auth.token.email is string
+        && request.auth.token.email.matches('^[^@]+@ensh[.]dz$')
+        && validMatricule(request.resource.data.matricule);
+      allow delete: if owns(uid);
+    }
+
+    match /publicProfiles/{uid} {
+      allow read: if signedIn();
+      allow create, update: if verifiedEnshStudent()
+        && owns(uid)
+        && request.resource.data.xp is number
+        && request.resource.data.xp >= 0
+        && request.resource.data.xp <= 100000
+        && request.resource.data.totalStars is number
+        && request.resource.data.totalStars >= 0
+        && request.resource.data.totalStars <= 150
+        && request.resource.data.accuracy is number
+        && request.resource.data.accuracy >= 0
+        && request.resource.data.accuracy <= 100
+        && validModule(request.resource.data.moduleId)
+        && !('email' in request.resource.data)
+        && !('matricule' in request.resource.data);
+      allow delete: if owns(uid);
+    }
+
+    match /progress/{uid}/levels/{levelId} {
+      allow read: if owns(uid);
+      allow create, update: if owns(uid)
+        && verifiedEnshStudent()
+        && validModule(request.resource.data.moduleId)
+        && request.resource.data.stars is number
+        && request.resource.data.stars >= 0
+        && request.resource.data.stars <= 3
+        && request.resource.data.bestScore is number
+        && request.resource.data.bestScore >= 0
+        && request.resource.data.bestScore <= 100
+        && request.resource.data.bestTimeSec is number
+        && request.resource.data.bestTimeSec >= 0
+        && request.resource.data.attempts is number
+        && request.resource.data.attempts >= 1;
+      allow delete: if owns(uid);
+    }
+
+    match /reading/{uid}/resources/{resourceId} {
+      allow read: if owns(uid);
+      allow create, update: if owns(uid)
+        && verifiedEnshStudent()
+        && validModule(request.resource.data.moduleId)
+        && request.resource.data.opened == true
+        && request.resource.data.readSeconds is number
+        && request.resource.data.readSeconds >= 0;
+      allow delete: if owns(uid);
+    }
+
+    match /mistakes/{uid}/items/{questionId} {
+      allow read: if owns(uid);
+      allow create, update: if owns(uid)
+        && verifiedEnshStudent()
+        && validModule(request.resource.data.moduleId)
+        && request.resource.data.chapterId is string
+        && request.resource.data.levelId is string
+        && request.resource.data.questionId is string
+        && request.resource.data.wrongCount is number
+        && request.resource.data.wrongCount >= 1
+        && request.resource.data.wrongCount <= 1000;
+      allow delete: if owns(uid);
+    }
+
+    match /matricules/{matricule} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn()
+        && validMatricule(matricule)
+        && request.resource.data.uid == request.auth.uid
+        && !exists(/databases/$(database)/documents/matricules/$(matricule));
+      allow update: if false;
+      allow delete: if signedIn()
+        && resource.data.uid == request.auth.uid;
+    }
+
+    match /learningContent/{document=**} {
+      allow read: if true;
+      allow write: if signedIn() && request.auth.token.admin == true;
+    }
+  }
+}
