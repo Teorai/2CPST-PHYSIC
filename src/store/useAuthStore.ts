@@ -145,8 +145,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         transaction.set(doc(firestore, 'users', user.uid), profile)
       })
       await sendEmailVerification(user)
-      await signOut(auth)
-      set({ user: null, profile: null, loading: false })
+      set({ loading: false })
     } catch (error) {
       await deleteUser(user).catch(() => undefined)
       if ((error as Error).message === 'MATRICULE_ALREADY_USED') throw error
