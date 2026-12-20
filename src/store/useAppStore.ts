@@ -5,7 +5,6 @@ import type { ModuleId } from '../domain/types'
 import { LocalRepository } from '../repository/LocalRepository'
 import type { BackgroundMode, ColorTheme } from '../utils/backgroundMode'
 import { detectLanguage } from '../utils/i18n'
-import { useAuthStore } from './useAuthStore'
 
 const repository = new LocalRepository()
 
@@ -59,13 +58,9 @@ export const useAppStore = create<AppState>()(persist((set, get) => ({
   },
   setDisplayName: (displayName) => set({ displayName: displayName.trim() || 'Élève' }),
   awardPoints: (amount) => {
-    const authUser = useAuthStore.getState().user
-    if (authUser && !authUser.emailVerified) return
     set((state) => ({ points: state.points + Math.max(0, amount) }))
   },
   completeLesson: (id) => {
-    const authUser = useAuthStore.getState().user
-    if (authUser && !authUser.emailVerified) return
     if (!get().completedLessons.includes(id)) set((state) => ({ completedLessons: [...state.completedLessons, id] }))
   },
   recordLevelResult: (levelId, result) => {
@@ -83,8 +78,6 @@ export const useAppStore = create<AppState>()(persist((set, get) => ({
     })
   },
   markSectionStudied: (id) => {
-    const authUser = useAuthStore.getState().user
-    if (authUser && !authUser.emailVerified) return
     if (!get().studiedSections.includes(id)) set((state) => ({ studiedSections: [...state.studiedSections, id] }))
   },
   loadData: async () => {

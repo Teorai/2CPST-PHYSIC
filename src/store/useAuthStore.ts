@@ -193,11 +193,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   submitLevel: async (levelId, stars, bestScore, bestTimeSec, moduleId = 'physique_03') => {
     const user = get().user
     const profile = get().profile
-    if (!user?.emailVerified || !profile) throw new Error('VERIFICATION_REQUIRED')
+    if (!user || !profile) throw new Error('VERIFICATION_REQUIRED')
+    const uid = user.uid
     let gained = 0
     await runTransaction(firestore, async (transaction) => {
-      const progressRef = doc(firestore, 'progress', user.uid, 'levels', levelId)
-      const publicRef = doc(firestore, 'publicProfiles', user.uid)
+      const progressRef = doc(firestore, 'progress', uid, 'levels', levelId)
+      const publicRef = doc(firestore, 'publicProfiles', uid)
       const progressSnapshot = await transaction.get(progressRef)
       const publicSnapshot = await transaction.get(publicRef)
       const previous = progressSnapshot.exists() ? progressSnapshot.data() : null
@@ -241,13 +242,14 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   submitResource: async (resourceId, readSeconds, scrollDepth, markStudied, moduleId = 'physique_03') => {
     const user = get().user
     const profile = get().profile
-    if (!user?.emailVerified || !profile) throw new Error('VERIFICATION_REQUIRED')
+    if (!user || !profile) throw new Error('VERIFICATION_REQUIRED')
+    const uid = user.uid
     const qualifies = markStudied || (readSeconds >= 20 && scrollDepth >= 0.6)
     if (!qualifies) return 0
     let gained = 0
     await runTransaction(firestore, async (transaction) => {
-      const readingRef = doc(firestore, 'reading', user.uid, 'resources', resourceId)
-      const publicRef = doc(firestore, 'publicProfiles', user.uid)
+      const readingRef = doc(firestore, 'reading', uid, 'resources', resourceId)
+      const publicRef = doc(firestore, 'publicProfiles', uid)
       const readingSnapshot = await transaction.get(readingRef)
       if (readingSnapshot.exists()) return
       const publicSnapshot = await transaction.get(publicRef)
