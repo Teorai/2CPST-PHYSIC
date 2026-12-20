@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import { Link, NavLink, Navigate, Route, Routes, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useAppStore } from './store/useAppStore'
 import { parseLearningData } from './utils/content'
@@ -9,7 +9,7 @@ import type { Language, LanguageMap } from './domain/types'
 import { MathText } from './components/MathText'
 import { localizedText } from './utils/i18n'
 import { useAuthStore } from './store/useAuthStore'
-import { LoginPage, RegisterPage } from './components/AuthPages'
+import { AuthEntry, LoginPage, RegisterPage } from './components/AuthPages'
 import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
 import { firestore } from './lib/firebase'
 import { LoadingSplash } from './components/LoadingSplash'
@@ -184,14 +184,14 @@ function App() {
         <AnimatePresence mode="wait">
           <motion.div key={location.pathname} initial={reducedMotion ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reducedMotion ? undefined : { opacity: 0, y: -5 }} transition={reducedMotion ? { duration: 0 } : { type: 'spring', stiffness: 270, damping: 28 }} className="page-wrap">
           <Routes>
-            <Route path="/" element={<Navigate to="/gateway" replace />} />
-            <Route path="/gateway" element={<ModuleGateway />} />
-            <Route path="/m/physique_04/*" element={<Physique04Redirect />} />
-            <Route path="/m/:moduleId/road" element={<Road />} />
-            <Route path="/m/:moduleId/courses" element={<Courses />} />
-            <Route path="/m/:moduleId/courses/:chapterId" element={<ChapterStudy />} />
-            <Route path="/m/:moduleId/quiz" element={<Quiz />} />
-            <Route path="/m/:moduleId/lesson/:chapterId/:lessonId" element={<LessonPage />} />
+            <Route path="/" element={authLoading ? null : (authUser ? <Navigate to="/gateway" replace /> : <AuthEntry />)} />
+            <Route path="/gateway" element={<RequireAuth><ModuleGateway /></RequireAuth>} />
+            <Route path="/m/physique_04/*" element={<RequireAuth><Physique04Redirect /></RequireAuth>} />
+            <Route path="/m/:moduleId/road" element={<RequireAuth><Road /></RequireAuth>} />
+            <Route path="/m/:moduleId/courses" element={<RequireAuth><Courses /></RequireAuth>} />
+            <Route path="/m/:moduleId/courses/:chapterId" element={<RequireAuth><ChapterStudy /></RequireAuth>} />
+            <Route path="/m/:moduleId/quiz" element={<RequireAuth><Quiz /></RequireAuth>} />
+            <Route path="/m/:moduleId/lesson/:chapterId/:lessonId" element={<RequireAuth><LessonPage /></RequireAuth>} />
             <Route path="/road" element={<ModuleRedirect suffix="/road" />} />
             <Route path="/courses" element={<ModuleRedirect suffix="/courses" />} />
             <Route path="/quiz" element={<ModuleRedirect suffix="/quiz" />} />
@@ -214,6 +214,13 @@ function App() {
 function ModuleRedirect({ suffix }: { suffix: string }) {
   const moduleId = useAppStore((s) => s.currentModuleId)
   return <Navigate to={`/m/${moduleId}${suffix}`} replace />
+}
+
+function RequireAuth({ children }: { children: ReactNode }) {
+  const authUser = useAuthStore((s) => s.user)
+  const authLoading = useAuthStore((s) => s.loading)
+  if (authLoading) return null
+  return authUser ? <>{children}</> : <Navigate to="/" replace />
 }
 
 function Physique04Redirect() {
@@ -248,10 +255,8 @@ function Topbar() {
   const backgroundMode = useAppStore((s) => s.backgroundMode)
   const setBackgroundMode = useAppStore((s) => s.setBackgroundMode)
   const [settingsOpen, setSettingsOpen] = useState(false)
-  const currentModuleId = useAppStore((s) => s.currentModuleId)
-  const navigate = useNavigate()
   const t = copy[language]
-  return <header className="topbar"><div className="breadcrumb">ESPACE D’APPRENTISSAGE <span>/</span> <b>{t.overview}</b></div><div className="top-actions"><div className="module-switcher"><Link className="module-gateway-link" to="/gateway" aria-label={language === 'ar' ? 'الوحدات' : language === 'en' ? 'Modules' : 'Modules'}>{currentModuleId === 'physique_03' ? 'Physique 03' : 'Physique 04'} ▾</Link><div className="module-switcher-menu"><button type="button" onClick={() => { useAppStore.getState().setCurrentModule('physique_03'); navigate('/m/physique_03/road') }}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => window.dispatchEvent(new CustomEvent('ensh-toast',{detail:language==='ar'?'متاح في الفصل الثاني':language==='en'?'Available in Semester 2':'Disponible au semestre 2'}))}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div></div><span className="points-pill"><Icon name="star" size={14} /> {points} XP</span><div className="display-settings"><button className="display-settings-toggle" type="button" onClick={() => setSettingsOpen(!settingsOpen)} aria-label={t.displaySettings} aria-expanded={settingsOpen} aria-controls="display-settings-panel"><Icon name="settings" size={18} /></button>{settingsOpen && <div className="display-settings-panel" id="display-settings-panel" role="group" aria-label={t.displaySettings}><div className="setting-row"><span>{t.theme}</span><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? t.dark : t.light}</button></div><label htmlFor="background-mode">{t.background}</label><select id="background-mode" value={backgroundMode} onChange={(event) => { const mode = event.target.value; if (mode === 'full' || mode === 'calm' || mode === 'off') setBackgroundMode(mode) }}><option value="full">{t.full}</option><option value="calm">{t.calm}</option><option value="off">{t.off}</option></select></div>}</div><div className="language-menu" role="group" aria-label={t.languageName}>{(['ar', 'fr', 'en'] as const).map((item) => <button key={item} type="button" className={language === item ? 'active' : ''} onClick={() => setLanguage(item)} lang={item} aria-pressed={language === item}>{item.toUpperCase()}</button>)}</div><Link className="avatar top-avatar" to="/profile" aria-label={t.profile}><Icon name="star" size={15} /></Link></div></header>
+  return <header className="topbar"><div className="breadcrumb">ESPACE D’APPRENTISSAGE <span>/</span> <b>{t.overview}</b></div><div className="top-actions"><span className="points-pill"><Icon name="star" size={14} /> {points} XP</span><div className="display-settings"><button className="display-settings-toggle" type="button" onClick={() => setSettingsOpen(!settingsOpen)} aria-label={t.displaySettings} aria-expanded={settingsOpen} aria-controls="display-settings-panel"><Icon name="settings" size={18} /></button>{settingsOpen && <div className="display-settings-panel" id="display-settings-panel" role="group" aria-label={t.displaySettings}><div className="setting-row"><span>{t.theme}</span><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? t.dark : t.light}</button></div><label htmlFor="background-mode">{t.background}</label><select id="background-mode" value={backgroundMode} onChange={(event) => { const mode = event.target.value; if (mode === 'full' || mode === 'calm' || mode === 'off') setBackgroundMode(mode) }}><option value="full">{t.full}</option><option value="calm">{t.calm}</option><option value="off">{t.off}</option></select></div>}</div><div className="language-menu" role="group" aria-label={t.languageName}>{(['ar', 'fr', 'en'] as const).map((item) => <button key={item} type="button" className={language === item ? 'active' : ''} onClick={() => setLanguage(item)} lang={item} aria-pressed={language === item}>{item.toUpperCase()}</button>)}</div><Link className="avatar top-avatar" to="/profile" aria-label={t.profile}><Icon name="star" size={15} /></Link></div></header>
 }
 
 function SectionHeading({ title, subtitle, eyebrow }: { title: string; subtitle?: string; eyebrow?: string }) {

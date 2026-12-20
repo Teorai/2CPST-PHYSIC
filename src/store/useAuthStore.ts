@@ -108,10 +108,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       }
     }
   }),
-  register: async ({ name, matricule, email, group, password, language, theme }) => {
+  register: async ({ name, matricule = '', email, group, password, language, theme }) => {
     const normalizedEmail = normalizeEmail(email)
     if (!isEnshEmail(normalizedEmail)) throw new Error('INVALID_ENSH_EMAIL')
-    if (!isValidMatricule(matricule)) throw new Error('INVALID_MATRICULE')
+    if (matricule && !isValidMatricule(matricule)) throw new Error('INVALID_MATRICULE')
     if (password.length < 8) throw new Error('WEAK_PASSWORD')
 
     let credential
@@ -136,10 +136,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     }
     try {
       await runTransaction(firestore, async (transaction) => {
-        const matriculeRef = doc(firestore, 'matricules', matricule)
-        const lock = await transaction.get(matriculeRef)
-        if (lock.exists()) throw new Error('MATRICULE_ALREADY_USED')
-        transaction.set(matriculeRef, { uid: user.uid })
+        if (matricule) {
+          const matriculeRef = doc(firestore, 'matricules', matricule)
+          const lock = await transaction.get(matriculeRef)
+          if (lock.exists()) throw new Error('MATRICULE_ALREADY_USED')
+          transaction.set(matriculeRef, { uid: user.uid })
+        }
         transaction.set(doc(firestore, 'users', user.uid), profile)
       })
       await sendEmailVerification(user)

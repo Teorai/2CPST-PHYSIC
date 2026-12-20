@@ -11,7 +11,8 @@ const copy = {
     forgot: 'Mot de passe oublié ?', submitLogin: 'Se connecter', submitRegister: 'S’inscrire',
     emailHint: 'exemple: famille.prenom@ensh.dz', verification: 'Un e-mail de vérification a été envoyé. Vérifiez aussi vos courriers indésirables.',
     privacy: 'J’accepte que mon nom, groupe, progression et XP soient enregistrés pour le fonctionnement du compte.',
-    weak: 'Le mot de passe doit contenir au moins 8 caractères.'
+    weak: 'Le mot de passe doit contenir au moins 8 caractères.',
+    noAccount: 'Pas encore de compte ?', createAccount: 'Créer un compte', haveAccount: 'Déjà un compte ?', signIn: 'Se connecter'
   },
   ar: {
     login: 'تسجيل الدخول', register: 'إنشاء حساب', email: 'عنوان ENSH', matricule: 'رقم القيد ENSH',
@@ -19,7 +20,8 @@ const copy = {
     forgot: 'نسيت كلمة المرور؟', submitLogin: 'دخول', submitRegister: 'تسجيل',
     emailHint: 'مثال: family.name@ensh.dz', verification: 'تم إرسال رابط التحقق إلى بريدك. تحقق أيضًا من مجلد الرسائل غير المرغوبة.',
     privacy: 'أوافق على حفظ اسمي وفوجي والتقدم ونقاط XP لتشغيل الحساب.',
-    weak: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.'
+    weak: 'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.',
+    noAccount: 'ليس لديك حساب بعد؟', createAccount: 'إنشاء حساب', haveAccount: 'لديك حساب بالفعل؟', signIn: 'تسجيل الدخول'
   },
   en: {
     login: 'Sign in', register: 'Create account', email: 'ENSH email', matricule: 'ENSH matricule',
@@ -27,7 +29,8 @@ const copy = {
     forgot: 'Forgot password?', submitLogin: 'Sign in', submitRegister: 'Register',
     emailHint: 'example: family.name@ensh.dz', verification: 'A verification email was sent. Please also check Spam.',
     privacy: 'I agree that my name, group, progress and XP will be stored to operate the account.',
-    weak: 'Password must contain at least 8 characters.'
+    weak: 'Password must contain at least 8 characters.',
+    noAccount: "Don't have an account?", createAccount: 'Create account', haveAccount: 'Already have an account?', signIn: 'Sign in'
   }
 }
 
@@ -109,4 +112,41 @@ export function RegisterPage() {
     } catch (error) { setNotice(messageFor((error as Error).message, t)) }
   }
   return <section className="auth-layout"><div className="panel auth-card"><span className="eyebrow">ENSH · 2CPS</span><h1>{t.register}</h1><form onSubmit={submit}><label htmlFor="register-name">{t.name}</label><input id="register-name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} /><label htmlFor="register-matricule">{t.matricule}</label><input id="register-matricule" value={matricule} onChange={(e) => setMatricule(e.target.value.replace(/\D/g, '').slice(0, 8))} inputMode="numeric" maxLength={8} /><label htmlFor="register-email">{t.email}</label><input id="register-email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.emailHint} /><label htmlFor="register-group">{t.group}</label><select id="register-group" value={group} onChange={(e) => setGroup(e.target.value)}>{Array.from({ length: 8 }, (_, i) => <option key={i} value={`Groupe ${String(i + 1).padStart(2, '0')}`}>Groupe {String(i + 1).padStart(2, '0')}</option>)}</select><label htmlFor="register-password">{t.password}</label><div className="password-field"><input id="register-password" type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide' : 'Show'}>{showPassword ? 'Hide' : 'Show'}</button></div><div className="password-strength" data-strength={password.length >= 8 ? 'strong' : 'weak'} /><label htmlFor="register-confirm">{t.confirm}</label><input id="register-confirm" type={showPassword ? 'text' : 'password'} value={confirm} onChange={(e) => setConfirm(e.target.value)} /><label className="consent-row"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} /><span>{t.privacy}</span></label><button className="button button-primary full-button" type="submit">{t.submitRegister}</button></form><Link className="auth-switch" to="/login">{t.login}</Link>{notice && <div className="import-notice" role="status">{notice}</div>}</div></section>
+}
+
+export function AuthEntry() {
+  const language = useAppStore((s) => s.language)
+  const t = copy[language]
+  const theme = useAppStore((s) => s.theme)
+  const user = useAuthStore((s) => s.user)
+  const login = useAuthStore((s) => s.login)
+  const register = useAuthStore((s) => s.register)
+  const resetPassword = useAuthStore((s) => s.resetPassword)
+  const navigate = useNavigate()
+  const [mode, setMode] = useState<'signin' | 'signup'>('signin')
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [confirm, setConfirm] = useState('')
+  const [showPassword, setShowPassword] = useState(false)
+  const [notice, setNotice] = useState('')
+  const emailPattern = '[a-z0-9]+(?:[._\x27-][a-z0-9]+)*\\.[a-z0-9]+(?:[._\x27-][a-z0-9]+)*@ensh\\.dz$'
+  if (user) return <Navigate to="/gateway" replace />
+  const switchMode = (next: 'signin' | 'signup') => { setMode(next); setNotice('') }
+  const submit = async (event: FormEvent) => {
+    event.preventDefault()
+    setNotice('')
+    if (!isEnshEmail(email)) { setNotice(messageFor('INVALID_ENSH_EMAIL', t)); return }
+    if (mode === 'signup') {
+      if (!name.trim()) { setNotice(t.name); return }
+      if (password.length < 8) { setNotice(t.weak); return }
+      if (password !== confirm) { setNotice(t.confirm); return }
+      try { await register({ name, matricule: '', email, group: 'Groupe 01', password, language, theme }); setNotice(t.verification); navigate('/login') }
+      catch (error) { setNotice(messageFor((error as Error).message, t)) }
+      return
+    }
+    try { await login(email, password); navigate('/') }
+    catch (error) { setNotice(messageFor((error as Error).message, t)) }
+  }
+  return <section className="auth-layout"><div className="panel auth-card"><span className="eyebrow">ENSH · 2CPS</span><h1>{mode === 'signin' ? t.login : t.register}</h1><div className="auth-mode-toggle" role="group" aria-label={t.login}><button type="button" className={mode === 'signin' ? 'active' : ''} onClick={() => switchMode('signin')}>{t.login}</button><button type="button" className={mode === 'signup' ? 'active' : ''} onClick={() => switchMode('signup')}>{t.register}</button></div><form onSubmit={submit}>{mode === 'signup' ? <><label htmlFor="entry-name">{t.name}</label><input id="entry-name" autoComplete="name" maxLength={60} value={name} onChange={(e) => setName(e.target.value)} /></> : null}<label htmlFor="entry-email">{t.email}</label><input id="entry-email" autoComplete="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t.emailHint} pattern={emailPattern} /><label htmlFor="entry-password">{t.password}</label><div className="password-field"><input id="entry-password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} />          <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide' : 'Show'}>{showPassword ? 'Hide' : 'Show'}</button></div>{mode === 'signup' ? <><label htmlFor="entry-confirm">{t.confirm}</label><input id="entry-confirm" autoComplete="new-password" type={showPassword ? 'text' : 'password'} value={confirm} onChange={(e) => setConfirm(e.target.value)} /></> : null}<button className="button button-primary full-button" type="submit">{mode === 'signin' ? t.submitLogin : t.submitRegister}</button></form>{mode === 'signin' ? <><button className="text-link" type="button" onClick={async () => { try { await resetPassword(email); setNotice(copy[language].verification) } catch (error) { setNotice(messageFor((error as Error).message, t)) } }}>{t.forgot}</button><p className="auth-switch-line">{t.noAccount} <button className="text-link" type="button" onClick={() => switchMode('signup')}>{t.createAccount}</button></p></> : <p className="auth-switch-line">{t.haveAccount} <button className="text-link" type="button" onClick={() => switchMode('signin')}>{t.signIn}</button></p>}{notice && <div className="import-notice" role="alert">{notice}</div>}</div></section>
 }
