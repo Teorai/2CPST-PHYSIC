@@ -147,6 +147,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       await sendEmailVerification(user)
       set({ loading: false })
     } catch (error) {
+      console.error('Firestore registration failed:', error)
       await deleteUser(user).catch(() => undefined)
       if ((error as Error).message === 'MATRICULE_ALREADY_USED') throw error
       throw new Error('PROFILE_CREATE_FAILED')
