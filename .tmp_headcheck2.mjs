@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+const c = fs.readFileSync('.tmp_head_seed.ts', 'utf8');
+console.log('makeQuestion occurrences:', (c.match(/makeQuestion/g) || []).length);
+console.log('q-ch1-8 present:', c.includes('q-ch1-8'));
+console.log('q-ch2-15 present:', c.includes('q-ch2-15'));
+console.log('q-ch5-20 present:', c.includes('q-ch5-20'));
+const ids = [...c.matchAll(/makeQuestion\('(q-ch\d+-\d+)'/g)].map(m => m[1]);
+console.log('parsed ids:', ids.length);
+const counts = new Map(); for (const id of ids) counts.set(id, (counts.get(id) ?? 0) + 1);
+console.log('dups:', [...counts.entries()].filter(([, n]) => n > 1));

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
@@ -32,11 +32,11 @@ const copy = {
     overview: 'Ton espace de révision', chapters: 'Chapitres', lessons: 'Leçons', progress: 'Progression',
     focus: 'Session focus', focusSub: 'Une question à la fois, sans pression.', start: 'Lancer un quiz',
     roadTitle: 'Ta route vers la maîtrise', roadSub: 'Avance à ton rythme, étape après étape.',
-    coursesTitle: 'Explorer les cours', coursesSub: 'Des repères pour apprendre, à vérifier avec tes supports officiels.',
-    leaderboardTitle: 'Classement démo', leaderboardSub: 'Des scores fictifs pour illustrer l’expérience.',
+    coursesTitle: 'Explorer les cours', coursesSub: 'Des repères pour apprendre, à partir de tes supports officiels.',
+    leaderboardTitle: 'Classement', leaderboardSub: 'Les meilleurs scores de la cohorte ENSH.',
     profileTitle: 'Ton profil', name: 'Nom affiché', save: 'Enregistrer', totalPoints: 'Points cumulés',
-    adminTitle: 'Espace admin', adminSub: 'Outils locaux de gestion du contenu de démonstration.',
-    review: 'Contenu démo • à vérifier', all: 'Tous les chapitres', solved: 'Leçon terminée',
+    adminTitle: 'Espace admin', adminSub: 'Gestion du contenu du module.',
+    all: 'Tous les chapitres', solved: 'Leçon terminée',
     answer: 'Valider', next: 'Question suivante', result: 'Résultat', done: 'Terminer le quiz',
     explanation: 'Explication', timer: 'Temps focus', loading: 'Préparation de ton espace…',
     pinLabel: 'Code PIN administrateur', unlock: 'Déverrouiller', close: 'Fermer',
@@ -56,11 +56,11 @@ const copy = {
     overview: 'مساحة المراجعة', chapters: 'الفصول', lessons: 'الدروس', progress: 'التقدم',
     focus: 'جلسة تركيز', focusSub: 'سؤال واحد في كل مرة، دون ضغط.', start: 'ابدأ الاختبار',
     roadTitle: 'طريقك نحو الإتقان', roadSub: 'تقدم بالسرعة التي تناسبك، خطوة بعد خطوة.',
-    coursesTitle: 'استكشف الدروس', coursesSub: 'مراجع للتعلم، تحقق منها عبر مصادر المقرر الرسمية.',
+    coursesTitle: 'استكشف الدروس', coursesSub: 'مراجع للتعلم، اعتمد عليها مع مصادر المقرر الرسمية.',
     leaderboardTitle: 'ترتيب تجريبي', leaderboardSub: 'نتائج افتراضية لعرض تجربة التطبيق.',
     profileTitle: 'ملفك الشخصي', name: 'الاسم الظاهر', save: 'حفظ', totalPoints: 'مجموع النقاط',
     adminTitle: 'مساحة الإدارة', adminSub: 'أدوات محلية لإدارة المحتوى التجريبي.',
-    review: 'محتوى تجريبي • يحتاج إلى مراجعة', all: 'كل الفصول', solved: 'تم إكمال الدرس',
+    all: 'كل الفصول', solved: 'تم إكمال الدرس',
     answer: 'تأكيد', next: 'السؤال التالي', result: 'النتيجة', done: 'إنهاء الاختبار',
     explanation: 'التفسير', timer: 'وقت التركيز', loading: 'جارٍ إعداد مساحتك…',
     pinLabel: 'رمز PIN للمسؤول', unlock: 'فتح القفل', close: 'إغلاق',
@@ -79,11 +79,11 @@ const copy = {
     overview: 'Your study space', chapters: 'Chapters', lessons: 'Lessons', progress: 'Progress',
     focus: 'Focus session', focusSub: 'One question at a time, without pressure.', start: 'Start quiz',
     roadTitle: 'Your path to mastery', roadSub: 'Progress at your pace, step by step.',
-    coursesTitle: 'Explore courses', coursesSub: 'Study guides to review with your official resources.',
-    leaderboardTitle: 'Demo leaderboard', leaderboardSub: 'Sample scores showing the experience.',
+    coursesTitle: 'Explore courses', coursesSub: 'Study guides based on your official resources.',
+    leaderboardTitle: 'Leaderboard', leaderboardSub: 'Top scores from the ENSH cohort.',
     profileTitle: 'Your profile', name: 'Display name', save: 'Save', totalPoints: 'Total points',
-    adminTitle: 'Admin area', adminSub: 'Local demonstration content tools.',
-    review: 'Demo content • to review', all: 'All chapters', solved: 'Lesson completed',
+    adminTitle: 'Admin area', adminSub: 'Module content management.',
+    all: 'All chapters', solved: 'Lesson completed',
     answer: 'Validate', next: 'Next question', result: 'Result', done: 'Finish quiz',
     explanation: 'Explanation', timer: 'Focus time', loading: 'Preparing your space…',
     pinLabel: 'Administrator PIN code', unlock: 'Unlock', close: 'Close',
@@ -266,8 +266,6 @@ function SectionHeading({ title, subtitle, eyebrow }: { title: string; subtitle?
 }
 
 
-function ReviewNotice({ text }: { text: string }) { return <div className="review-notice"><Icon name="info" size={16} />{text}<span className="review-detail">SOURCE MATÉRIEL NON FOURNI</span></div> }
-
 function Road() {
   const { moduleId: routeModuleId } = useParams()
   useEffect(() => {
@@ -286,9 +284,8 @@ function Road() {
       const isActive = !isComplete && previousComplete
       const isBoss = /boss|challenge/i.test(chapter.id)
       const state = isComplete ? 'complete' : isActive ? 'active' : 'upcoming'
-      return <div className="road-item" key={chapter.id} data-chapter-id={chapter.id}><div className={`road-node ${state} ${isBoss ? 'is-boss' : ''}`}>{isComplete ? <Icon name="check" size={16} /> : String(index + 1).padStart(2, '0')}</div><div className="panel road-card"><div className={`chapter-symbol color-${index % 5}`}><Icon name={chapterIcons[index % chapterIcons.length]} size={20} /></div><div className="road-content"><div className="road-meta"><span>ÉTAPE {String(index + 1).padStart(2, '0')}</span><span className="review-tag">À VÉRIFIER</span></div><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="lesson-chips">{chapter.lessons.map((lesson) => <Link key={lesson.id} to={`/m/${moduleId}/lesson/${chapter.id}/${lesson.id}`} className="lesson-chip"><MathText text={localizedText(lesson.title, language)} /> <span><Icon name="arrow" size={13} /></span></Link>)}</div><RoadLevels chapterId={chapter.id} moduleId={moduleId} language={language} /></div></div></div>
+      return <div className="road-item" key={chapter.id} data-chapter-id={chapter.id}><div className={`road-node ${state} ${isBoss ? 'is-boss' : ''}`}>{isComplete ? <Icon name="check" size={16} /> : String(index + 1).padStart(2, '0')}</div><div className="panel road-card"><div className={`chapter-symbol color-${index % 5}`}><Icon name={chapterIcons[index % chapterIcons.length]} size={20} /></div><div className="road-content"><div className="road-meta"><span>ÉTAPE {String(index + 1).padStart(2, '0')}</span></div><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="lesson-chips">{chapter.lessons.map((lesson) => <Link key={lesson.id} to={`/m/${moduleId}/lesson/${chapter.id}/${lesson.id}`} className="lesson-chip"><MathText text={localizedText(lesson.title, language)} /> <span><Icon name="arrow" size={13} /></span></Link>)}</div><RoadLevels chapterId={chapter.id} moduleId={moduleId} language={language} /></div></div></div>
     })}</div>
-    <ReviewNotice text={t.review} />
   </>
 }
 
@@ -324,10 +321,53 @@ function Courses() {
   const moduleId = useAppStore((s) => s.currentModuleId)
   const chapters = useAppStore((s) => s.learningData!.chapters).filter((chapter) => !chapter.moduleId || chapter.moduleId === moduleId)
   return <><SectionHeading eyebrow="BIBLIOTHÈQUE" title={t.coursesTitle} subtitle={t.coursesSub} />
-    <div className="course-grid">{chapters.map((chapter, i) => <Link className="panel course-card course-card-link" to={`/m/${moduleId}/courses/${chapter.id}`} key={chapter.id}><div className="course-card-top"><div className={`chapter-symbol color-${i % 5}`}><Icon name={chapterIcons[i % chapterIcons.length]} size={20} /></div><span className="review-tag">DÉMO</span></div><span className="eyebrow">CHAPITRE {String(i + 1).padStart(2, '0')}</span><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="course-bottom"><span>{chapter.lessons.length} {t.lessons.toLowerCase()}</span><span className="round-arrow" aria-hidden="true"><Icon name="arrow" size={15} /></span></div></Link>)}</div>
+        <div className="course-grid">{chapters.map((chapter, i) => <Link className="panel course-card course-card-link" to={`/m/${moduleId}/courses/${chapter.id}`} key={chapter.id}><div className="course-card-top"><div className={`chapter-symbol color-${i % 5}`}><Icon name={chapterIcons[i % chapterIcons.length]} size={20} /></div></div><span className="eyebrow">CHAPITRE {String(i + 1).padStart(2, '0')}</span><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="course-bottom"><span>{chapter.lessons.length} {t.lessons.toLowerCase()}</span><span className="round-arrow" aria-hidden="true"><Icon name="arrow" size={15} /></span></div></Link>)}</div>
     <CoursesResources language={language} moduleId={moduleId} />
-    <ReviewNotice text={t.review} />
   </>
+}
+
+/** Returns true when the resource file is reachable (HTTP 2xx/3xx). */
+async function resourceExists(url: string): Promise<boolean> {
+  try {
+    const res = await fetch(url, { method: 'HEAD', cache: 'no-store' })
+    if (res.ok) return true
+    if (res.status === 405 || res.status === 403) {
+      const get = await fetch(url, { method: 'GET', cache: 'no-store' })
+      return get.ok
+    }
+    return false
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Opens a resource PDF in a new tab, or shows a clear fallback when the file
+ * has not been uploaded yet. `window.open` returns a window even for 404s, so
+ * we check availability first instead of relying on the popup result.
+ */
+async function openResource(fileUrl: string, language: Language) {
+  const url = encodeURI(fileUrl)
+  const exists = await resourceExists(url)
+  if (exists) {
+    const win = window.open(url, '_blank', 'noopener,noreferrer')
+    if (win) win.opener = null
+    return
+  }
+  // Some static hosts don't support HEAD; try opening directly as a last attempt.
+  const direct = window.open(url, '_blank', 'noopener,noreferrer')
+  if (direct) { direct.opener = null; return }
+  const message = language === 'ar'
+    ? 'هذا الملف غير مرفوع بعد. راجع اسم الملف أو رابط الـ PDF.'
+    : language === 'en'
+      ? 'This file has not been uploaded yet. Check the PDF link.'
+      : 'Ce fichier n’est pas encore téléversé. Vérifiez le lien PDF.'
+  const modal = document.createElement('div')
+  modal.setAttribute('role', 'dialog')
+  modal.className = 'pdf-fallback'
+  modal.innerHTML = `<p>${message}</p><button type="button">${language === 'ar' ? 'إغلاق' : language === 'en' ? 'Close' : 'Fermer'}</button>`
+  modal.querySelector('button')?.addEventListener('click', () => modal.remove())
+  document.body.appendChild(modal)
 }
 
 function CoursesResources({ language, moduleId }: { language: Language; moduleId: string }) {
@@ -347,8 +387,9 @@ function CoursesResources({ language, moduleId }: { language: Language; moduleId
     resources: { fr: 'Ressources du module', ar: 'موارد الوحدة', en: 'Module resources' }
   } as const
   const visible = items.filter((item) => filter === 'all' ? true : filter === 'cours' ? item.kind === 'cours' : filter === 'tdtw' ? (item.kind === 'td' || item.kind === 'tw') : (item.kind === 'emd' || item.kind === 'emd_corrige'))
+  const openPdf = (fileUrl: string) => { void openResource(fileUrl, language) }
   return <section className="panel" style={{ marginTop: 24 }}><span className="eyebrow">{localizedText(labels.resources, language)}</span><div className="leaderboard-filters" role="group" aria-label={localizedText(labels.resources, language)} style={{ marginBottom: 16 }}>{(['all', 'cours', 'tdtw', 'emd'] as const).map((key) => <button type="button" key={key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>{localizedText(labels[key], language)}</button>)}</div><div className="resource-list">{visible.map((item) => {
-    return <div className="resource-row" key={item.id}><div style={{ flex: 1, minWidth: 0 }}><b><MathText text={localizedText(item.title, language)} /></b><small>{item.kind.toUpperCase()} · {item.chapterId}</small></div><span className="resource-actions"><a className="button button-quiet" href={encodeURI(item.fileUrl)} target="_blank" rel="noreferrer">{localizedText({ fr: 'Ouvrir le PDF', ar: 'افتح PDF', en: 'Open PDF' }, language)}</a><Link className="button button-quiet" to={`/m/${moduleId}/courses/${item.chapterId}`}>{localizedText({ fr: 'Fiche du chapitre', ar: 'بطاقة الفصل', en: 'Chapter sheet' }, language)}</Link></span></div>
+    return <div className="resource-row" key={item.id}><div style={{ flex: 1, minWidth: 0 }}><b><MathText text={localizedText(item.title, language)} /></b><small>{item.kind.toUpperCase()} · {item.chapterId}</small></div><span className="resource-actions"><button type="button" className="button button-primary" onClick={() => openPdf(item.fileUrl)}>{localizedText({ fr: 'Ouvrir le PDF', ar: 'افتح PDF', en: 'Open PDF' }, language)}</button><button type="button" className="button button-quiet" onClick={() => openPdf(item.fileUrl)}>{localizedText({ fr: 'Voir la fiche', ar: '??? ?????', en: 'View Sheet' }, language)}</button></span></div>
   })}</div></section>
 }
 
@@ -506,16 +547,12 @@ function ChapterStudy() {
           {listed.length === 0 ? <p>{emptyCopy}</p> : (
             <ul className="resource-list">
               {listed.map((item) => {
-                const lvl = chapterLevels(data, chapter.id).find((l) => l.kind !== 'boss') ?? chapterLevels(data, chapter.id)[0]
+                const openPdf = () => { void openResource(item.fileUrl, language) }
                 return (
                   <li key={item.id}>
-                    <a href={encodeURI(item.fileUrl)} target="_blank" rel="noreferrer">{localizedText(item.title, language)}</a>
+                    <span className="resource-title"><MathText text={localizedText(item.title, language)} /></span>
                     <small>{item.kind}</small>
-                    {lvl && (
-                      <Link className="button button-primary" to={`/m/${moduleId}/quiz?level=${lvl.id}`}>
-                        {language === 'ar' ? 'تدرب هاذا الدرس' : language === 'en' ? 'Practice this Lesson' : 'Pratiquer cette leçon'}
-                      </Link>
-                    )}
+                    <span className="resource-actions"><button type="button" className="button button-primary" onClick={openPdf}>{language === 'ar' ? 'فتح PDF' : language === 'en' ? 'Open PDF' : 'Ouvrir le PDF'}</button><button type="button" className="button button-quiet" onClick={openPdf}>{language === 'ar' ? '??? ?????' : language === 'en' ? 'View Sheet' : 'Voir la fiche'}</button></span>
                   </li>
                 )
               })}
@@ -526,7 +563,6 @@ function ChapterStudy() {
       <Link className="button button-primary study-practice" to={`/m/${moduleId}/quiz?level=${(chapterLevels(data, chapter.id).find((l) => !useAppStore.getState().levelResults[l.id]?.stars) ?? chapterLevels(data, chapter.id)[0])?.id ?? ''}`}>
         {language === 'ar' ? 'تدرب هاذا الفصل في المسار' : language === 'en' ? 'Practice this chapter on the Road' : 'Pratiquer ce chapitre sur le parcours'}
       </Link>
-      <ReviewNotice text={t.review} />
     </>
   )
 }
@@ -559,13 +595,33 @@ function Quiz() {
   const [searchParams] = useSearchParams()
   const level = getLevel(useAppStore.getState().learningData!, searchParams.get('level') ?? '') ?? null
   const chapterFilter = searchParams.get('chapter')
-  const allQuestions = useAppStore((s) => s.learningData!.questions).filter((item) => !item.moduleId || item.moduleId === moduleId)
-  const scoped = level ? allQuestions.filter((item) => level.questionIds.includes(item.id))
+  const allQuestionsRaw = useAppStore((s) => s.learningData!.questions)
+  const allQuestions = useMemo(
+    () => allQuestionsRaw.filter((item) => !item.moduleId || item.moduleId === moduleId),
+    [allQuestionsRaw, moduleId]
+  )
+  const scoped = useMemo(() => level ? allQuestions.filter((item) => level.questionIds.includes(item.id))
     : chapterFilter ? allQuestions.filter((item) => item.chapterId === chapterFilter)
-    : allQuestions
-  const questions = scoped.flatMap((item) => item.type === 'multi_step' && item.steps
+    : allQuestions, [allQuestions, level, chapterFilter])
+  const questions = useMemo(() => scoped.flatMap((item) => item.type === 'multi_step' && item.steps
     ? item.steps.map((step) => ({ ...item, id: `${item.id}#${step.id}`, prompt: step.prompt, choices: step.choices, answer: step.answer, explanation: step.explanation, type: 'choice' as const, steps: undefined }))
-    : [item])
+    : [item]), [scoped])
+  // Randomize question order and answer options once per session (stable while the session runs).
+  const shuffledQuestions = useMemo(() => {
+    const seed = String(level?.id ?? chapterFilter ?? 'focus') + String(Date.now())
+    let s = 0
+    for (let i = 0; i < seed.length; i += 1) s = (s * 31 + seed.charCodeAt(i)) >>> 0
+    const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 }
+    const arr = [...questions]
+    for (let i = arr.length - 1; i > 0; i -= 1) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]] }
+    const picked = level ? arr : arr.slice(0, Math.min(12, arr.length))
+    return picked.map((q) => {
+      const opts = [...q.choices]
+      for (let i = opts.length - 1; i > 0; i -= 1) { const j = Math.floor(rand() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]] }
+      const newAnswer = opts.indexOf(q.choices[q.answer])
+      return { ...q, choices: opts, answer: newAnswer }
+    })
+  }, [questions, level?.id, chapterFilter])
   const awardPoints = useAppStore((s) => s.awardPoints)
   const [index, setIndex] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
@@ -581,7 +637,7 @@ function Quiz() {
   const finishedRef = useRef(false)
   const finishRef = useRef<() => void>(() => undefined)
   const t = copy[language]
-  const question = questions[index]
+  const question = shuffledQuestions[index]
   const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt.current) / 1000))
   const logWrongAnswer = (lastAnswer: unknown) => {
     if (!question) return
@@ -601,7 +657,7 @@ function Quiz() {
     if (finishedRef.current) return
     finishedRef.current = true
     const totalSec = Math.max(1, Math.round((Date.now() - startedAt.current) / 1000))
-    const pct = questions.length ? (score / questions.length) * 100 : 0
+    const pct = shuffledQuestions.length ? (score / shuffledQuestions.length) * 100 : 0
     const stars = starsForScore(pct, totalSec, targetTimeSec)
     awardPoints(score * 10)
     if (level) useAppStore.getState().recordLevelResult(level.id, { stars, bestScorePercent: pct, bestTimeSec: totalSec })
@@ -627,12 +683,12 @@ function Quiz() {
     return () => window.clearInterval(id)
   }, [targetTimeSec])
   const next = () => {
-    if (index + 1 >= questions.length) finish()
+    if (index + 1 >= shuffledQuestions.length) finish()
     else { setIndex(index + 1); setChoice(null); setAnswered(false) }
   }
   const clock = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`
-  if (finished || questions.length === 0) {
-    const stars = starsForScore(questions.length ? (score / questions.length) * 100 : 0, elapsedSec, targetTimeSec)
+  if (finished || shuffledQuestions.length === 0) {
+    const stars = starsForScore(shuffledQuestions.length ? (score / shuffledQuestions.length) * 100 : 0, elapsedSec, targetTimeSec)
     const challenge = buildChallengeCard({
       language,
       displayName: useAppStore.getState().displayName,
@@ -647,17 +703,16 @@ function Quiz() {
       else await navigator.clipboard?.writeText(challenge)
       setChallengeToast(language === 'ar' ? 'تم نسخ التحدي' : language === 'en' ? 'Challenge copied' : 'Défi copié')
     }
-    return <section className="panel result-card"><div className="result-symbol"><Icon name="star" size={38} /></div><span className="eyebrow">{t.focus}</span><h1>{t.result}</h1><p>{score} / {questions.length} · {xpGain > 0 ? `+${xpGain} XP` : `${score * 10} XP`}</p><div className="result-actions"><Link to={`/m/${useAppStore.getState().currentModuleId}/courses`} className="button button-primary">{t.courses}</Link><button type="button" className="button button-quiet" onClick={() => void share()}>{language === 'ar' ? 'تحدَّ زميلك' : language === 'en' ? 'Challenge a Friend' : 'Défier un camarade'}</button></div>{challengeToast && <div className="challenge-toast" role="status">{challengeToast}</div>}</section>
+    return <section className="panel result-card"><div className="result-symbol"><Icon name="star" size={38} /></div><span className="eyebrow">{t.focus}</span><h1>{t.result}</h1><p>{score} / {shuffledQuestions.length} · {xpGain > 0 ? `+${xpGain} XP` : `${score * 10} XP`}</p><div className="result-actions"><Link to={`/m/${useAppStore.getState().currentModuleId}/courses`} className="button button-primary">{t.courses}</Link><button type="button" className="button button-quiet" onClick={() => void share()}>{language === 'ar' ? 'تحدَّ زميلك' : language === 'en' ? 'Challenge a Friend' : 'Défier un camarade'}</button></div>{challengeToast && <div className="challenge-toast" role="status">{challengeToast}</div>}</section>
   }
   return <><SectionHeading eyebrow="FOCUS MODE · 10 MIN" title={t.focus} subtitle={t.focusSub} />
-    <section className="panel quiz-panel"><div className="quiz-toprow"><Link className="button button-quiet" to={`/m/${moduleId}/road`} onClick={(e) => { if ((index > 0 || answered) && !window.confirm(language === 'ar' ? 'الخروج من المستوى؟ سيتم فقدان التقدم الحالي.' : language === 'en' ? 'Leave this level? Current progress will be lost.' : 'Quitter le niveau ? La progression en cours sera perdue.')) e.preventDefault() }}>{language === 'ar' ? 'خروج' : language === 'en' ? 'Exit' : 'Quitter'}</Link><details className="formula-drawer"><summary aria-label="f(x)">f(x)</summary><div>{useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons.filter((l) => l.formula).map((l) => <div key={l.id}><b><MathText text={localizedText(l.title, language)} /></b><MathText text={`\\[${l.formula}\\]`} /></div>)}</div></details></div><div className="quiz-progress"><span>QUESTION {index + 1} / {questions.length}</span><div className="progress-track"><span style={{ width: `${(index / questions.length) * 100}%` }} /></div><span className="quiz-timer"><Icon name="timer" size={14} /> {clock}</span></div>
+    <section className="panel quiz-panel"><div className="quiz-toprow"><Link className="button button-quiet" to={`/m/${moduleId}/road`} onClick={(e) => { if ((index > 0 || answered) && !window.confirm(language === 'ar' ? 'الخروج من المستوى؟ سيتم فقدان التقدم الحالي.' : language === 'en' ? 'Leave this level? Current progress will be lost.' : 'Quitter le niveau ? La progression en cours sera perdue.')) e.preventDefault() }}>{language === 'ar' ? 'خروج' : language === 'en' ? 'Exit' : 'Quitter'}</Link><details className="formula-drawer"><summary aria-label="f(x)">f(x)</summary><div>{useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons.filter((l) => l.formula).map((l) => <div key={l.id}><b><MathText text={localizedText(l.title, language)} /></b><MathText text={`\\[${l.formula}\\]`} /></div>)}</div></details></div><div className="quiz-progress"><span>QUESTION {index + 1} / {shuffledQuestions.length}</span><div className="progress-track"><span style={{ width: `${(index / shuffledQuestions.length) * 100}%` }} /></div><span className="quiz-timer"><Icon name="timer" size={14} /> {clock}</span></div>
       <div className="quiz-chapter">{localizedText(useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.title, language)}</div>
       <Diagram id={(question.diagramId as DiagramId | undefined) ?? diagramForLesson(useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons[0]?.id ?? '', question.chapterId)} language={language} />
       <h2><MathText text={localizedText(question.prompt, language)} /></h2>{question.type === 'equation_builder' ? <EquationBuilder language={language} chips={[...(question.chipPool ?? []), ...(question.distractors ?? [])]} acceptedAnswers={question.acceptedAnswers ?? []} disabled={answered} onValidate={(result) => { setEquationResult(result); setAnswered(true); setChoice(result.correct ? question.answer : -1); if (result.correct) { setScore(score + 1); graduate() } else logWrongAnswer(result.extra) }} /> : <div className="choice-list">{displayOrder(question.id, question.choices.length).map((origIdx, displayIdx) => { const item = question.choices[origIdx]; return <button disabled={answered} key={`${question.id}-${origIdx}`} onClick={() => setChoice(origIdx)} className={`choice ${choice === origIdx ? 'selected' : ''} ${answered && origIdx === question.answer ? 'correct' : ''} ${answered && choice === origIdx && origIdx !== question.answer ? 'incorrect' : ''}`}><span className="choice-letter">{String.fromCharCode(65 + displayIdx)}</span><span className="choice-content"><MathText text={localizedText(item, language)} displayStyle /></span></button> })}</div>}
       {answered && <div className="answer-explanation"><b>{t.explanation}</b>{equationResult && !equationResult.correct && <p>{language === 'ar' ? 'حدود ناقصة أو زائدة: راجع المعاملات والإشارات.' : language === 'en' ? 'Missing or extra terms: check coefficients and signs.' : 'Termes manquants ou supplémentaires : vérifiez les coefficients et les signes.'}</p>}<p><MathText text={localizedText(question.explanation, language)} /></p></div>}
-      <div className="quiz-actions">{!answered ? (question.type === 'equation_builder' ? null : <button className="button button-primary" disabled={choice === null} onClick={() => { if (choice !== null) { setAnswered(true); if (choice === question.answer) { setScore(score + 1); graduate() } else logWrongAnswer(choice) } }}>{t.answer}</button>) : <button className="button button-primary" onClick={() => { setEquationResult(null); next() }}>{index + 1 === questions.length ? t.done : t.next}<Icon name="arrow" size={15} /></button>}</div>
+      <div className="quiz-actions">{!answered ? (question.type === 'equation_builder' ? null : <button className="button button-primary" disabled={choice === null} onClick={() => { if (choice !== null) { setAnswered(true); if (choice === question.answer) { setScore(score + 1); graduate() } else logWrongAnswer(choice) } }}>{t.answer}</button>) : <button className="button button-primary" onClick={() => { setEquationResult(null); next() }}>{index + 1 === shuffledQuestions.length ? t.done : t.next}<Icon name="arrow" size={15} /></button>}</div>
     </section>
-    <ReviewNotice text={t.review} />
   </>
 }
 
@@ -711,7 +766,7 @@ function Leaderboard() {
     ? scores
     : scores.map((entry) => ({ ...entry, points: Number(entry.xpByModule[standings] ?? 0) })).filter((entry) => entry.points > 0)
   const visible = (filter === 'group' && profile?.group ? standingsScores.filter((entry) => entry.group === profile.group) : standingsScores).sort((a, b) => b.points - a.points || b.stars - a.stars || b.accuracy - a.accuracy)
-  return <><SectionHeading eyebrow="COMMUNAUTÉ" title={t.leaderboardTitle} subtitle={t.leaderboardSub} /><div className="leaderboard-filters"><button type="button" className={standings === 'overall' ? 'active' : ''} onClick={() => setStandings('overall')}>{language === 'ar' ? 'المجموع' : language === 'en' ? 'Overall' : 'Global'}</button><button type="button" className={standings === 'physique_03' ? 'active' : ''} onClick={() => setStandings('physique_03')}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => window.dispatchEvent(new CustomEvent('ensh-toast',{detail:language==='ar'?'متاح في الفصل الثاني':language==='en'?'Available in Semester 2':'Disponible au semestre 2'}))}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div><div className="leaderboard-filters"><button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>{language === 'ar' ? 'كل الدفعة' : language === 'en' ? 'All Cohort' : 'Toute la cohorte'}</button><button type="button" className={filter === 'group' ? 'active' : ''} onClick={() => setFilter('group')}>{language === 'ar' ? 'فوجي' : language === 'en' ? 'By Group' : 'Par groupe'}</button></div><section className="panel leaderboard-panel"><div className="leaderboard-head"><span>{language === 'ar' ? 'المرتبة' : language === 'en' ? 'Rank' : 'Rang'}</span><span>{language === 'ar' ? 'الطالب' : language === 'en' ? 'Student' : 'Élève'}</span><span>XP</span></div>{loading ? <div className="leaderboard-skeleton" aria-label="Loading" /> : !authUser?.emailVerified ? <div className="leaderboard-empty">{language === 'ar' ? 'تحقق من بريد ENSH للظهور في الترتيب.' : language === 'en' ? 'Verify your ENSH email to appear on the leaderboard.' : 'Vérifie ton e-mail ENSH pour apparaître au classement.'}</div> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, i) => <div className={`leader-row ${entry.uid === authUser.uid ? 'my-rank' : ''}`} key={entry.uid}><span className="rank-number">{String(i + 1).padStart(2, '0')}</span><div className="leader-name"><span className="avatar purple">{entry.name.slice(0, 1).toUpperCase()}</span><b>{entry.name}{entry.uid === authUser.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}</b></div><strong>{entry.points} <small>XP</small></strong></div>)}</section><ReviewNotice text={t.leaderboardSub} /></>
+  return <><SectionHeading eyebrow="COMMUNAUTÉ" title={t.leaderboardTitle} subtitle={t.leaderboardSub} /><div className="leaderboard-filters"><button type="button" className={standings === 'overall' ? 'active' : ''} onClick={() => setStandings('overall')}>{language === 'ar' ? 'المجموع' : language === 'en' ? 'Overall' : 'Global'}</button><button type="button" className={standings === 'physique_03' ? 'active' : ''} onClick={() => setStandings('physique_03')}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => window.dispatchEvent(new CustomEvent('ensh-toast',{detail:language==='ar'?'متاح في الفصل الثاني':language==='en'?'Available in Semester 2':'Disponible au semestre 2'}))}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div><div className="leaderboard-filters"><button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>{language === 'ar' ? 'كل الدفعة' : language === 'en' ? 'All Cohort' : 'Toute la cohorte'}</button><button type="button" className={filter === 'group' ? 'active' : ''} onClick={() => setFilter('group')}>{language === 'ar' ? 'فوجي' : language === 'en' ? 'By Group' : 'Par groupe'}</button></div><section className="panel leaderboard-panel"><div className="leaderboard-head"><span>{language === 'ar' ? 'المرتبة' : language === 'en' ? 'Rank' : 'Rang'}</span><span>{language === 'ar' ? 'الطالب' : language === 'en' ? 'Student' : 'Élève'}</span><span>XP</span></div>{loading ? <div className="leaderboard-skeleton" aria-label="Loading" /> : !authUser?.emailVerified ? <div className="leaderboard-empty">{language === 'ar' ? 'تحقق من بريد ENSH للظهور في الترتيب.' : language === 'en' ? 'Verify your ENSH email to appear on the leaderboard.' : 'Vérifie ton e-mail ENSH pour apparaître au classement.'}</div> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, i) => <div className={`leader-row ${entry.uid === authUser.uid ? 'my-rank' : ''}`} key={entry.uid}><span className="rank-number">{String(i + 1).padStart(2, '0')}</span><div className="leader-name"><span className="avatar purple">{entry.name.slice(0, 1).toUpperCase()}</span><b>{entry.name}{entry.uid === authUser.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}</b></div><strong>{entry.points} <small>XP</small></strong></div>)}</section></>
 }
 
 function Profile() {
@@ -759,7 +814,7 @@ function Admin() {
   }
   if (!authUser || !isAdmin) return <><SectionHeading eyebrow="ADMINISTRATION" title={t.adminTitle} subtitle={t.adminSub} /><section className="panel admin-lock"><div className="lock-icon"><Icon name="lock" size={22} /></div><h2>{t.locked}</h2><p>Cette zone exige un compte professeur avec le claim Firebase <b>admin</b>.</p><Link className="button button-primary" to="/login">{t.login}<Icon name="arrow" size={15} /></Link></section></>
   if (!pinConfirmed) return <><SectionHeading eyebrow="ADMINISTRATION" title={t.adminTitle} subtitle={t.adminSub} /><section className="panel admin-lock"><div className="lock-icon"><Icon name="lock" size={22} /></div><h2>Confirmation facultative</h2><label htmlFor="admin-pin">{t.pinLabel}</label><input id="admin-pin" inputMode="numeric" type="password" value={pin} onChange={(e) => setPin(e.target.value)} /><button className="button button-primary" onClick={() => setPinConfirmed(pin.length === 0 || pin === '2468')}>Continuer</button>{notice && <small>{notice}</small>}</section></>
-  return <><SectionHeading eyebrow="ADMINISTRATION" title={t.adminTitle} subtitle={t.adminSub} /><div className="leaderboard-filters admin-module-switcher" role="group" aria-label="Module"><button type="button" className={adminModule === 'physique_03' ? 'active' : ''} onClick={() => setAdminModule('physique_03')}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => setAdminModule('physique_04')}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div><div className="admin-grid"><section className="panel admin-card"><div className="admin-card-icon"><Icon name="book" size={18} /></div><h2>Contenu de démonstration</h2><p>{data.chapters.length} chapitres · {data.chapters.reduce((n, c) => n + c.lessons.length, 0)} leçons · {data.questions.length} questions</p><div className="admin-actions"><button className="button button-primary" onClick={exportContent}>{t.export} <Icon name="download" size={15} /></button><label className="button button-quiet file-label">{t.import}<Icon name="upload" size={15} /><input type="file" accept="application/json,.json" onChange={(e) => void importContent(e.target.files?.[0])} /></label></div>{notice && <div role="status" className="import-notice">{notice}</div>}</section><section className="panel admin-card"><div className="admin-card-icon warn"><Icon name="info" size={18} /></div><h2>Avant de publier</h2><p>Les données fournies sont des exemples d’interface, sans source de cours. Remplace-les par un contenu autorisé puis fais valider les réponses.</p><div className="review-count">{data.chapters.filter((c) => c.needsReview).length} chapitres à vérifier</div></section></div><AdminQuestionEditor language={language} /><AdminLessonEditor language={language} /><ReviewNotice text={t.review} /></>
+  return <><SectionHeading eyebrow="ADMINISTRATION" title={t.adminTitle} subtitle={t.adminSub} /><div className="leaderboard-filters admin-module-switcher" role="group" aria-label="Module"><button type="button" className={adminModule === 'physique_03' ? 'active' : ''} onClick={() => setAdminModule('physique_03')}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => setAdminModule('physique_04')}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div><div className="admin-grid"><section className="panel admin-card"><div className="admin-card-icon"><Icon name="book" size={18} /></div><h2>Contenu du module</h2><p>{data.chapters.length} chapitres · {data.chapters.reduce((n, c) => n + c.lessons.length, 0)} leçons · {data.questions.length} questions</p><div className="admin-actions"><button className="button button-primary" onClick={exportContent}>{t.export} <Icon name="download" size={15} /></button><label className="button button-quiet file-label">{t.import}<Icon name="upload" size={15} /><input type="file" accept="application/json,.json" onChange={(e) => void importContent(e.target.files?.[0])} /></label></div>{notice && <div role="status" className="import-notice">{notice}</div>}</section><section className="panel admin-card"><div className="admin-card-icon warn"><Icon name="info" size={18} /></div><h2>Avant de publier</h2><p>Vérifie que chaque ressource et chaque réponse correspond bien au support de cours officiel avant publication.</p><div className="review-count">{data.questions.length} questions · {data.chapters.length} chapitres</div></section></div><AdminQuestionEditor language={language} /><AdminLessonEditor language={language} /></>
 }
 
 

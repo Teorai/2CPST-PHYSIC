@@ -16,7 +16,7 @@ function makeQuestion(
     id,
     moduleId: 'physique_03',
     chapterId,
-    needsReview: true,
+    needsReview: false,
     prompt: { fr: promptFr, ar: promptAr },
     choices: choices.map(([fr, ar]) => ({ fr, ar })),
     answer,
@@ -29,7 +29,7 @@ function makeQuestion(
 export const seedData: LearningData = {
   chapters: [
     {
-      id: 'ch1', icon: '◉', needsReview: true,
+      id: 'ch1', icon: '◉', needsReview: false,
       title: { fr: 'Oscillations libres non amorties', ar: 'التذبذبات الحرة غير المخمدة' , en: 'Free Undamped Oscillations' },
       subtitle: { fr: '1 DDL · Énergies · Équations de Lagrange', ar: 'درجة حرية واحدة · الطاقات · معادلات لاغرانج' , en: '1 DOF · Energies · Lagrange Equations' },
       lessons: [
@@ -43,7 +43,7 @@ export const seedData: LearningData = {
       ]
     },
     {
-      id: 'ch2', icon: '↗', needsReview: true,
+      id: 'ch2', icon: '↗', needsReview: false,
       title: { fr: 'Oscillations libres amorties', ar: 'التذبذبات الحرة المخمدة' , en: 'Free Damped Oscillations' },
       subtitle: { fr: 'Coefficient d’amortissement · Régimes', ar: 'معامل الخمود · أنظمة الحركة' , en: 'Damping Coefficient · Regimes' },
       lessons: [
@@ -57,7 +57,7 @@ export const seedData: LearningData = {
       ]
     },
     {
-      id: 'ch3', icon: '⌁', needsReview: true,
+      id: 'ch3', icon: '⌁', needsReview: false,
       title: { fr: 'Oscillations forcées et résonance', ar: 'التذبذبات القسرية والرنين' , en: 'Forced Oscillations & Resonance' },
       subtitle: { fr: 'Excitation · Impédance · Résonance', ar: 'الاستثارة · الممانعة · الرنين' , en: 'Excitation · Impedance · Resonance' },
       lessons: [
@@ -71,7 +71,7 @@ export const seedData: LearningData = {
       ]
     },
     {
-      id: 'ch4', icon: '⛓', needsReview: true,
+      id: 'ch4', icon: '⛓', needsReview: false,
       title: { fr: 'Systèmes couplés à deux DDL', ar: 'أنظمة مقترنة ذات درجتي حرية' , en: 'Coupled Two-DOF Systems' },
       subtitle: { fr: 'Modes propres · Battements', ar: 'الأوضاع الذاتية · النبضات' , en: 'Normal Modes · Beats' },
       lessons: [
@@ -84,7 +84,7 @@ export const seedData: LearningData = {
       ]
     },
     {
-      id: 'ch5', icon: '〰', needsReview: true,
+      id: 'ch5', icon: '〰', needsReview: false,
       title: { fr: 'Ondes mécaniques', ar: 'الموجات الميكانيكية' , en: 'Mechanical Waves' },
       subtitle: { fr: 'Cordes · Impédance · Réflexion · Ondes acoustiques', ar: 'الأوتار · الممانعة · الانعكاس · الموجات الصوتية' , en: 'Strings · Impedance · Reflection · Acoustic Waves' },
       lessons: [
@@ -98,13 +98,13 @@ export const seedData: LearningData = {
     }
   ],
   questions: [
-    { id: 'q-ch1-1', chapterId: 'ch1', needsReview: true, prompt: { fr: 'Pour un oscillateur harmonique conservatif, quelle équation décrit son mouvement ?', ar: 'بالنسبة لمذبذب توافقي محافظ، أي معادلة تصف حركته؟' }, choices: [{ fr: "$\\ddot{q}+\\omega_0^2 q=0$", ar: "$\\ddot{q}+\\omega_0^2 q=0$" }, { fr: "$\\ddot{q}+2\\delta\\dot{q}=F(t)$", ar: "$\\ddot{q}+2\\delta\\dot{q}=F(t)$" }, { fr: "$\\dot{q}=\\omega_0 q$", ar: "$\\dot{q}=\\omega_0 q$" }, { fr: "$\\ddot{q}-\\omega_0^2 q=0$", ar: "$\\ddot{q}-\\omega_0^2 q=0$" }], answer: 0, explanation: { fr: 'Dans le cas conservatif, il n’y a ni amortissement ni excitation : l’accélération est proportionnelle à l’opposée du déplacement.', ar: 'في الحالة المحافظة لا يوجد خمود ولا استثارة: التسارع يتناسب عكسياً مع الإزاحة.' } },
-    { id: 'q-ch2-1', chapterId: 'ch2', needsReview: true, prompt: { fr: "Pour quel régime faut-il comparer $\\delta$ à $\\omega_0$ ?", ar: "لمعرفة أي نظام يجب مقارنة $\\delta$ بـ $\\omega_0$؟" }, choices: [{ fr: 'Oscillations libres amorties', ar: 'التذبذبات الحرة المخمدة' }, { fr: 'Ondes électromagnétiques', ar: 'الموجات الكهرومغناطيسية' }, { fr: 'Équilibre statique', ar: 'التوازن الساكن' }, { fr: 'Résonance forcée', ar: 'الرنين القسري' }], answer: 0, explanation: { fr: "$\\delta$ est le coefficient d’amortissement (damping) et $\\omega_0$ la pulsation propre ; leur comparaison détermine le régime.", ar: "$\\delta$ هو معامل التخميد (Amortissement) و $\\omega_0$ النبضة الذاتية (Pulsation propre)، والمقارنة بينهما تحدد النظام." } },
-    { id: 'q-ch3-1', chapterId: 'ch3', needsReview: true, prompt: { fr: "Dans le corrigé ENSH 2026, lorsque $\\omega=\\sqrt{\\frac{K}{m}}$, que vaut l’impédance terminale dans le cas présenté ?", ar: "وفق تصحيح ENSH لعام 2026، عندما $\\omega=\\sqrt{\\frac{K}{m}}$، ما قيمة الممانعة الطرفية في الحالة المقدمة؟" }, choices: [{ fr: "$Z_T = \\alpha $", ar: "$Z_T = \\alpha $" }, { fr: "$Z_T = Z_c$", ar: "$Z_T = Z_c$" }, { fr: "$Z_T = j\\omega m$", ar: "$Z_T = j\\omega m$" }, { fr: "$Z_T = -jK/\\omega $", ar: "$Z_T = -jK/\\omega $" }], answer: 0, explanation: { fr: "À $\\omega=\\sqrt{\\frac{K}{m}}$, les parties de masse et de raideur de l’impédance s’annulent, laissant $Z_T=\\alpha$.", ar: "عند $\\omega=\\sqrt{\\frac{K}{m}}$، تلغي مكونات الكتلة والمرونة في الممانعة بعضها، فتصبح $Z_T=\\alpha$." } },
-    { id: 'q-ch4-1', chapterId: 'ch4', needsReview: true, prompt: { fr: 'Comment obtient-on les pulsations propres d’un système à deux degrés de liberté ?', ar: 'كيف نحصل على النبضات الذاتية لنظام يحتوي على درجتي حرية؟' }, choices: [{ fr: "À partir de $\\det(K - \\omega^2M)=0$", ar: "من $\\det(K - \\omega^2M)=0$" }, { fr: "À partir de $E_c = E_p$", ar: "من $E_c = E_p$" }, { fr: "À partir de $R = 1$", ar: "من $R = 1$" }, { fr: "À partir de $v = \\lambda f$", ar: "من $v = \\lambda f$" }], answer: 0, explanation: { fr: 'Le problème aux valeurs propres utilise les matrices de raideur K et d’inertie M.', ar: 'مسألة القيم الذاتية تستخدم مصفوفتي الجساءة K والعطالة M.' } },
-    { id: 'q-ch5-1', chapterId: 'ch5', needsReview: true, prompt: { fr: 'Pour une corde sous tension T, comment peut-on écrire une onde incidente vers les x décroissants et une onde réfléchie ?', ar: 'لوتر مشدود بقوة T، كيف نكتب موجة ساقطة وموجة منعكسة؟' }, choices: [{ fr: "$y(x,t)=Ae^{j(\\omega t-kx)}+Be^{j(\\omega t+kx)}$", ar: "$y(x,t)=Ae^{j(\\omega t-kx)}+Be^{j(\\omega t+kx)}$" }, { fr: "$y(x,t)=A \\cos(kx)$", ar: "$y(x,t)=A \\cos(kx)$" }, { fr: "$y(x,t)=Ae^{-kx}$", ar: "$y(x,t)=Ae^{-kx}$" }, { fr: "$y(x,t)=Ae^{j\\omega t}+Bt$", ar: "$y(x,t)=Ae^{j\\omega t}+Bt$" }], answer: 0, explanation: { fr: "Le terme $e^{j(\\omega t-kx)}$ correspond à une onde incidente progressive ; $e^{j(\\omega t+kx)}$ correspond à une onde réfléchie.", ar: "الحد $e^{j(\\omega t-kx)}$ يمثل موجة ساقطة متقدمة، أما $e^{j(\\omega t+kx)}$ فيمثل موجة منعكسة." } },
-    { id: 'q-ch5-2', chapterId: 'ch5', needsReview: true, prompt: { fr: 'Dans le cas α = Zc, que devient le coefficient de réflexion de déplacement selon le corrigé ?', ar: 'عندما α = Zc، ماذا يصبح معامل انعكاس الإزاحة وفق التصحيح؟' }, choices: [{ fr: 'Le coefficient est nul : r = 0', ar: 'المعامل يساوي صفراً: r = 0' }, { fr: 'Le coefficient vaut 1', ar: 'المعامل يساوي 1' }, { fr: 'Le coefficient vaut -1', ar: 'المعامل يساوي -1' }, { fr: 'Le coefficient est infini', ar: 'المعامل غير منتهٍ' }], answer: 0, explanation: { fr: 'Avec α = Zc, l’impédance terminale est adaptée et il ne reste aucune onde réfléchie dans cette configuration.', ar: 'عند α = Zc تكون الممانعة الطرفية مطابقة، ولا يبقى في هذه الحالة أي موجة منعكسة.' } },
-    { id: 'q-ch5-3', chapterId: 'ch5', needsReview: true, prompt: { fr: 'Quelle relation donne le coefficient de réflexion de déplacement à partir de Zc et ZT ?', ar: 'أي علاقة تعطي معامل انعكاس الإزاحة بدلالة Zc و ZT؟' }, choices: [{ fr: "$R=(Zc-ZT)/(Zc+ZT)$", ar: "$R=(Zc-ZT)/(Zc+ZT)$" }, { fr: "$R=ZT/Zc$", ar: "$R=ZT/Zc$" }, { fr: "$R=Zc·ZT$", ar: "$R=Zc·ZT$" }, { fr: "$R=Zc+ZT$", ar: "$R=Zc+ZT$" }], answer: 0, explanation: { fr: 'Cette relation classique relie l’impédance caractéristique Zc à l’impédance terminale ZT.', ar: 'هذه العلاقة تربط الممانعة المميزة Zc بالممانعة الطرفية ZT.' } },
+    { id: 'q-ch1-1', chapterId: 'ch1', needsReview: false, prompt: { fr: 'Pour un oscillateur harmonique conservatif, quelle équation décrit son mouvement ?', ar: 'بالنسبة لمذبذب توافقي محافظ، أي معادلة تصف حركته؟' }, choices: [{ fr: "$\\ddot{q}+\\omega_0^2 q=0$", ar: "$\\ddot{q}+\\omega_0^2 q=0$" }, { fr: "$\\ddot{q}+2\\delta\\dot{q}=F(t)$", ar: "$\\ddot{q}+2\\delta\\dot{q}=F(t)$" }, { fr: "$\\dot{q}=\\omega_0 q$", ar: "$\\dot{q}=\\omega_0 q$" }, { fr: "$\\ddot{q}-\\omega_0^2 q=0$", ar: "$\\ddot{q}-\\omega_0^2 q=0$" }], answer: 0, explanation: { fr: 'Dans le cas conservatif, il n’y a ni amortissement ni excitation : l’accélération est proportionnelle à l’opposée du déplacement.', ar: 'في الحالة المحافظة لا يوجد خمود ولا استثارة: التسارع يتناسب عكسياً مع الإزاحة.' } },
+    { id: 'q-ch2-1', chapterId: 'ch2', needsReview: false, prompt: { fr: "Pour quel régime faut-il comparer $\\delta$ à $\\omega_0$ ?", ar: "لمعرفة أي نظام يجب مقارنة $\\delta$ بـ $\\omega_0$؟" }, choices: [{ fr: 'Oscillations libres amorties', ar: 'التذبذبات الحرة المخمدة' }, { fr: 'Ondes électromagnétiques', ar: 'الموجات الكهرومغناطيسية' }, { fr: 'Équilibre statique', ar: 'التوازن الساكن' }, { fr: 'Résonance forcée', ar: 'الرنين القسري' }], answer: 0, explanation: { fr: "$\\delta$ est le coefficient d’amortissement (damping) et $\\omega_0$ la pulsation propre ; leur comparaison détermine le régime.", ar: "$\\delta$ هو معامل التخميد (Amortissement) و $\\omega_0$ النبضة الذاتية (Pulsation propre)، والمقارنة بينهما تحدد النظام." } },
+    { id: 'q-ch3-1', chapterId: 'ch3', needsReview: false, prompt: { fr: "Dans le corrigé ENSH 2026, lorsque $\\omega=\\sqrt{\\frac{K}{m}}$, que vaut l’impédance terminale dans le cas présenté ?", ar: "وفق تصحيح ENSH لعام 2026، عندما $\\omega=\\sqrt{\\frac{K}{m}}$، ما قيمة الممانعة الطرفية في الحالة المقدمة؟" }, choices: [{ fr: "$Z_T = \\alpha $", ar: "$Z_T = \\alpha $" }, { fr: "$Z_T = Z_c$", ar: "$Z_T = Z_c$" }, { fr: "$Z_T = j\\omega m$", ar: "$Z_T = j\\omega m$" }, { fr: "$Z_T = -jK/\\omega $", ar: "$Z_T = -jK/\\omega $" }], answer: 0, explanation: { fr: "À $\\omega=\\sqrt{\\frac{K}{m}}$, les parties de masse et de raideur de l’impédance s’annulent, laissant $Z_T=\\alpha$.", ar: "عند $\\omega=\\sqrt{\\frac{K}{m}}$، تلغي مكونات الكتلة والمرونة في الممانعة بعضها، فتصبح $Z_T=\\alpha$." } },
+    { id: 'q-ch4-1', chapterId: 'ch4', needsReview: false, prompt: { fr: 'Comment obtient-on les pulsations propres d’un système à deux degrés de liberté ?', ar: 'كيف نحصل على النبضات الذاتية لنظام يحتوي على درجتي حرية؟' }, choices: [{ fr: "À partir de $\\det(K - \\omega^2M)=0$", ar: "من $\\det(K - \\omega^2M)=0$" }, { fr: "À partir de $E_c = E_p$", ar: "من $E_c = E_p$" }, { fr: "À partir de $R = 1$", ar: "من $R = 1$" }, { fr: "À partir de $v = \\lambda f$", ar: "من $v = \\lambda f$" }], answer: 0, explanation: { fr: 'Le problème aux valeurs propres utilise les matrices de raideur K et d’inertie M.', ar: 'مسألة القيم الذاتية تستخدم مصفوفتي الجساءة K والعطالة M.' } },
+    { id: 'q-ch5-1', chapterId: 'ch5', needsReview: false, prompt: { fr: 'Pour une corde sous tension T, comment peut-on écrire une onde incidente vers les x décroissants et une onde réfléchie ?', ar: 'لوتر مشدود بقوة T، كيف نكتب موجة ساقطة وموجة منعكسة؟' }, choices: [{ fr: "$y(x,t)=Ae^{j(\\omega t-kx)}+Be^{j(\\omega t+kx)}$", ar: "$y(x,t)=Ae^{j(\\omega t-kx)}+Be^{j(\\omega t+kx)}$" }, { fr: "$y(x,t)=A \\cos(kx)$", ar: "$y(x,t)=A \\cos(kx)$" }, { fr: "$y(x,t)=Ae^{-kx}$", ar: "$y(x,t)=Ae^{-kx}$" }, { fr: "$y(x,t)=Ae^{j\\omega t}+Bt$", ar: "$y(x,t)=Ae^{j\\omega t}+Bt$" }], answer: 0, explanation: { fr: "Le terme $e^{j(\\omega t-kx)}$ correspond à une onde incidente progressive ; $e^{j(\\omega t+kx)}$ correspond à une onde réfléchie.", ar: "الحد $e^{j(\\omega t-kx)}$ يمثل موجة ساقطة متقدمة، أما $e^{j(\\omega t+kx)}$ فيمثل موجة منعكسة." } },
+    { id: 'q-ch5-2', chapterId: 'ch5', needsReview: false, prompt: { fr: 'Dans le cas α = Zc, que devient le coefficient de réflexion de déplacement selon le corrigé ?', ar: 'عندما α = Zc، ماذا يصبح معامل انعكاس الإزاحة وفق التصحيح؟' }, choices: [{ fr: 'Le coefficient est nul : r = 0', ar: 'المعامل يساوي صفراً: r = 0' }, { fr: 'Le coefficient vaut 1', ar: 'المعامل يساوي 1' }, { fr: 'Le coefficient vaut -1', ar: 'المعامل يساوي -1' }, { fr: 'Le coefficient est infini', ar: 'المعامل غير منتهٍ' }], answer: 0, explanation: { fr: 'Avec α = Zc, l’impédance terminale est adaptée et il ne reste aucune onde réfléchie dans cette configuration.', ar: 'عند α = Zc تكون الممانعة الطرفية مطابقة، ولا يبقى في هذه الحالة أي موجة منعكسة.' } },
+    { id: 'q-ch5-3', chapterId: 'ch5', needsReview: false, prompt: { fr: 'Quelle relation donne le coefficient de réflexion de déplacement à partir de Zc et ZT ?', ar: 'أي علاقة تعطي معامل انعكاس الإزاحة بدلالة Zc و ZT؟' }, choices: [{ fr: "$R=(Zc-ZT)/(Zc+ZT)$", ar: "$R=(Zc-ZT)/(Zc+ZT)$" }, { fr: "$R=ZT/Zc$", ar: "$R=ZT/Zc$" }, { fr: "$R=Zc·ZT$", ar: "$R=Zc·ZT$" }, { fr: "$R=Zc+ZT$", ar: "$R=Zc+ZT$" }], answer: 0, explanation: { fr: 'Cette relation classique relie l’impédance caractéristique Zc à l’impédance terminale ZT.', ar: 'هذه العلاقة تربط الممانعة المميزة Zc بالممانعة الطرفية ZT.' } },
     makeQuestion('q-ch1-2', 'ch1',
       'Pour une masse m reliée à un ressort de raideur k, quelle est la pulsation propre ?',
       'لكتلة m موصولة بنابض صلابته k، ما النبضة الذاتية (Pulsation propre)؟',
@@ -279,7 +279,7 @@ export const seedData: LearningData = {
       moduleId: 'physique_03',
       chapterId: 'ch1',
       type: 'equation_builder',
-      needsReview: true,
+      needsReview: false,
       prompt: { fr: 'Construire Ec pour une masse–ressort.', ar: 'ركّب Ec لنظام كتلة ونابض.', en: 'Build Ec for a mass–spring system.' },
       equationPrompt: { fr: 'Énergie cinétique Ec', ar: 'الطاقة الحركية Ec', en: 'Kinetic energy Ec' },
       choices: [],
@@ -295,7 +295,7 @@ export const seedData: LearningData = {
       moduleId: 'physique_03',
       chapterId: 'ch1',
       type: 'equation_builder',
-      needsReview: true,
+      needsReview: false,
       prompt: { fr: 'Construire Ep pour un ressort linéaire.', ar: 'ركّب Ep لنابض خطي.', en: 'Build Ep for a linear spring.' },
       equationPrompt: { fr: 'Énergie potentielle Ep', ar: 'الطاقة الكامنة Ep', en: 'Potential energy Ep' },
       choices: [],
@@ -311,7 +311,7 @@ export const seedData: LearningData = {
       moduleId: 'physique_03',
       chapterId: 'ch1',
       type: 'equation_builder',
-      needsReview: true,
+      needsReview: false,
       prompt: { fr: 'Construire Ep pour un pendule simple.', ar: 'ركّب Ep لبندول بسيط.', en: 'Build Ep for a simple pendulum.' },
       equationPrompt: { fr: 'Énergie potentielle Ep', ar: 'الطاقة الكامنة Ep', en: 'Potential energy Ep' },
       choices: [],
@@ -323,19 +323,19 @@ export const seedData: LearningData = {
       explanation: { fr: 'Deux conventions sont équivalentes à une constante additive près: $-mgl\\cos\\theta$ ou $mgl(1-\\cos\\theta)$.', ar: 'اتفاقيتان متكافئتان باستثناء ثابت جمعي: $-mgl\\cos\\theta$ أو $mgl(1-\\cos\\theta)$.', en: 'Two conventions differ only by an additive constant: $-mgl\\cos\\theta$ or $mgl(1-\\cos\\theta)$.' }
     },
     // --- True/False items ---
-    { id: 'tf-ch1-1', chapterId: 'ch1', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : pour un oscillateur libre non amorti, la pulsation propre $\\omega_0$ dépend de l’amplitude initiale.', ar: 'صح أم خطأ: بالنسبة لمذبذب حر غير مخمد، تعتمد النبضة الذاتية $\\omega_0$ على السعة الابتدائية.', en: 'True or false: for a free undamped oscillator, the natural frequency $\\omega_0$ depends on the initial amplitude.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : $\\omega_0$ ne dépend que des paramètres du système ($\\sqrt{k/m}$), pas des conditions initiales.', ar: 'خطأ: $\\omega_0$ يعتمد فقط على معاملات النظام ($\\sqrt{k/m}$) وليس على الشروط الابتدائية.', en: 'False: $\\omega_0$ depends only on system parameters ($\\sqrt{k/m}$), not on initial conditions.' } },
-    { id: 'tf-ch1-2', chapterId: 'ch1', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : le lagrangien d’un système conservatif est $\\mathcal{L}=E_c-E_p$.', ar: 'صح أم خطأ: لاغرانجيان نظام محافظ هو $\\mathcal{L}=E_c-E_p$.', en: 'True or false: the Lagrangian of a conservative system is $\\mathcal{L}=E_c-E_p$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : c’est la définition du lagrangien pour forces conservatives.', ar: 'صح: هذا هو تعريف اللاغرانجيان عند وجود قوى محافظة.', en: 'True: this is the definition of the Lagrangian for conservative forces.' } },
-    { id: 'tf-ch2-1', chapterId: 'ch2', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : en régime pseudopériodique, l’amplitude décroît exponentiellement comme $e^{-\\delta t}$.', ar: 'صح أم خطأ: في النظام شبه الدوري، تتناقص السعة أسيًا مثل $e^{-\\delta t}$.', en: 'True or false: in the underdamped regime, the amplitude decays exponentially as $e^{-\\delta t}$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : la réponse contient le facteur $e^{-\\delta t}\\cos(\\omega_dt+\\varphi)$.', ar: 'صح: تحتوي الاستجابة على العامل $e^{-\\delta t}\\cos(\\omega_dt+\\varphi)$.', en: 'True: the response contains the factor $e^{-\\delta t}\\cos(\\omega_dt+\\varphi)$.' } },
-    { id: 'tf-ch2-2', chapterId: 'ch2', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : au régime critique ($\\delta=\\omega_0$), le système oscille avec une pulsation réelle.', ar: 'صح أم خطأ: عند النظام النقدي ($\\delta=\\omega_0$)، يتذبذب النظام بنبضة حقيقية.', en: 'True or false: at critical damping ($\\delta=\\omega_0$), the system oscillates with a real angular frequency.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : au régime critique le retour à l’équilibre est apériodique (racine double réelle).', ar: 'خطأ: عند النظام النقدي العودة إلى التوازن لادورية (جذر حقيقي مضاعف).', en: 'False: at critical damping the return to equilibrium is aperiodic (double real root).' } },
-    { id: 'tf-ch3-1', chapterId: 'ch3', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : en régime permanent forcé, la réponse oscille à la pulsation propre $\\omega_0$.', ar: 'صح أم خطأ: في النظام الدائم القسري، تستجيب الحركة بالنبضة الذاتية $\\omega_0$.', en: 'True or false: in forced steady state, the response oscillates at the natural frequency $\\omega_0$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : la réponse permanente suit la fréquence de l’excitation $\\Omega$.', ar: 'خطأ: تستجيب الحركة الدائمة بتردد الاستثارة $\\Omega$.', en: 'False: the steady response follows the driving frequency $\\Omega$.' } },
-    { id: 'tf-ch3-2', chapterId: 'ch3', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : sans amortissement, l’amplitude à la résonance devient infinie.', ar: 'صح أم خطأ: من دون خمود، تصبح السعة عند الرنين لا نهائية.', en: 'True or false: without damping, the amplitude at resonance becomes infinite.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : le dénominateur s’annule à $\\Omega=\\omega_0$ si $\\delta=0$.', ar: 'صح: ينعدم المقام عند $\\Omega=\\omega_0$ إذا كان $\\delta=0$.', en: 'True: the denominator vanishes at $\\Omega=\\omega_0$ when $\\delta=0$.' } },
-    { id: 'tf-ch4-1', chapterId: 'ch4', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : un système à deux DDL possède deux pulsations propres.', ar: 'صح أم خطأ: نظام درجتي حرية له نبضتان ذاتيتان.', en: 'True or false: a 2-DOF system has two natural frequencies.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : l’équation caractéristique $\\det(K-\\omega^2M)=0$ est du second degré en $\\omega^2$.', ar: 'صح: المعادلة المميزة $\\det(K-\\omega^2M)=0$ من الدرجة الثانية في $\\omega^2$.', en: 'True: the characteristic equation $\\det(K-\\omega^2M)=0$ is quadratic in $\\omega^2$.' } },
-    { id: 'tf-ch4-2', chapterId: 'ch4', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : les battements exigent deux pulsations très éloignées.', ar: 'صح أم خطأ: تتطلب ظاهرة النبضات نبضتين متباعدتين جدًا.', en: 'True or false: beats require two very distant frequencies.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : les battements naissent de deux pulsations voisines.', ar: 'خطأ: تنشأ النبضات عن نبضتين متقاربتين.', en: 'False: beats arise from two nearby frequencies.' } },
-    { id: 'tf-ch5-1', chapterId: 'ch5', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : la célérité sur une corde vaut $V=\\sqrt{T/\\mu}$.', ar: 'صح أم خطأ: سرعة الانتشار على وتر هي $V=\\sqrt{T/\\mu}$.', en: 'True or false: the wave speed on a string is $V=\\sqrt{T/\\mu}$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : c’est la célérité d’une onde transversale sur une corde idéale.', ar: 'صح: هذه سرعة الموجة المستعرضة على وتر مثالي.', en: 'True: this is the speed of a transverse wave on an ideal string.' } },
-    { id: 'tf-ch5-2', chapterId: 'ch5', type: 'true_false', needsReview: true, prompt: { fr: 'Vrai ou faux : si l’impédance terminale est adaptée ($Z_T=Z_c$), la réflexion est totale.', ar: 'صح أم خطأ: إذا كانت الممانعة الطرفية مطابقة ($Z_T=Z_c$)، يكون الانعكاس كليًا.', en: 'True or false: if the terminal impedance is matched ($Z_T=Z_c$), reflection is total.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : $R=0$ en adaptation parfaite, il n’y a aucune onde réfléchie.', ar: 'خطأ: مع التطابق التام $R=0$، لا توجد موجة منعكسة.', en: 'False: with perfect matching $R=0$, there is no reflected wave.' } },
+    { id: 'tf-ch1-1', chapterId: 'ch1', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : pour un oscillateur libre non amorti, la pulsation propre $\\omega_0$ dépend de l’amplitude initiale.', ar: 'صح أم خطأ: بالنسبة لمذبذب حر غير مخمد، تعتمد النبضة الذاتية $\\omega_0$ على السعة الابتدائية.', en: 'True or false: for a free undamped oscillator, the natural frequency $\\omega_0$ depends on the initial amplitude.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : $\\omega_0$ ne dépend que des paramètres du système ($\\sqrt{k/m}$), pas des conditions initiales.', ar: 'خطأ: $\\omega_0$ يعتمد فقط على معاملات النظام ($\\sqrt{k/m}$) وليس على الشروط الابتدائية.', en: 'False: $\\omega_0$ depends only on system parameters ($\\sqrt{k/m}$), not on initial conditions.' } },
+    { id: 'tf-ch1-2', chapterId: 'ch1', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : le lagrangien d’un système conservatif est $\\mathcal{L}=E_c-E_p$.', ar: 'صح أم خطأ: لاغرانجيان نظام محافظ هو $\\mathcal{L}=E_c-E_p$.', en: 'True or false: the Lagrangian of a conservative system is $\\mathcal{L}=E_c-E_p$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : c’est la définition du lagrangien pour forces conservatives.', ar: 'صح: هذا هو تعريف اللاغرانجيان عند وجود قوى محافظة.', en: 'True: this is the definition of the Lagrangian for conservative forces.' } },
+    { id: 'tf-ch2-1', chapterId: 'ch2', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : en régime pseudopériodique, l’amplitude décroît exponentiellement comme $e^{-\\delta t}$.', ar: 'صح أم خطأ: في النظام شبه الدوري، تتناقص السعة أسيًا مثل $e^{-\\delta t}$.', en: 'True or false: in the underdamped regime, the amplitude decays exponentially as $e^{-\\delta t}$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : la réponse contient le facteur $e^{-\\delta t}\\cos(\\omega_dt+\\varphi)$.', ar: 'صح: تحتوي الاستجابة على العامل $e^{-\\delta t}\\cos(\\omega_dt+\\varphi)$.', en: 'True: the response contains the factor $e^{-\\delta t}\\cos(\\omega_dt+\\varphi)$.' } },
+    { id: 'tf-ch2-2', chapterId: 'ch2', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : au régime critique ($\\delta=\\omega_0$), le système oscille avec une pulsation réelle.', ar: 'صح أم خطأ: عند النظام النقدي ($\\delta=\\omega_0$)، يتذبذب النظام بنبضة حقيقية.', en: 'True or false: at critical damping ($\\delta=\\omega_0$), the system oscillates with a real angular frequency.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : au régime critique le retour à l’équilibre est apériodique (racine double réelle).', ar: 'خطأ: عند النظام النقدي العودة إلى التوازن لادورية (جذر حقيقي مضاعف).', en: 'False: at critical damping the return to equilibrium is aperiodic (double real root).' } },
+    { id: 'tf-ch3-1', chapterId: 'ch3', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : en régime permanent forcé, la réponse oscille à la pulsation propre $\\omega_0$.', ar: 'صح أم خطأ: في النظام الدائم القسري، تستجيب الحركة بالنبضة الذاتية $\\omega_0$.', en: 'True or false: in forced steady state, the response oscillates at the natural frequency $\\omega_0$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : la réponse permanente suit la fréquence de l’excitation $\\Omega$.', ar: 'خطأ: تستجيب الحركة الدائمة بتردد الاستثارة $\\Omega$.', en: 'False: the steady response follows the driving frequency $\\Omega$.' } },
+    { id: 'tf-ch3-2', chapterId: 'ch3', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : sans amortissement, l’amplitude à la résonance devient infinie.', ar: 'صح أم خطأ: من دون خمود، تصبح السعة عند الرنين لا نهائية.', en: 'True or false: without damping, the amplitude at resonance becomes infinite.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : le dénominateur s’annule à $\\Omega=\\omega_0$ si $\\delta=0$.', ar: 'صح: ينعدم المقام عند $\\Omega=\\omega_0$ إذا كان $\\delta=0$.', en: 'True: the denominator vanishes at $\\Omega=\\omega_0$ when $\\delta=0$.' } },
+    { id: 'tf-ch4-1', chapterId: 'ch4', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : un système à deux DDL possède deux pulsations propres.', ar: 'صح أم خطأ: نظام درجتي حرية له نبضتان ذاتيتان.', en: 'True or false: a 2-DOF system has two natural frequencies.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : l’équation caractéristique $\\det(K-\\omega^2M)=0$ est du second degré en $\\omega^2$.', ar: 'صح: المعادلة المميزة $\\det(K-\\omega^2M)=0$ من الدرجة الثانية في $\\omega^2$.', en: 'True: the characteristic equation $\\det(K-\\omega^2M)=0$ is quadratic in $\\omega^2$.' } },
+    { id: 'tf-ch4-2', chapterId: 'ch4', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : les battements exigent deux pulsations très éloignées.', ar: 'صح أم خطأ: تتطلب ظاهرة النبضات نبضتين متباعدتين جدًا.', en: 'True or false: beats require two very distant frequencies.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : les battements naissent de deux pulsations voisines.', ar: 'خطأ: تنشأ النبضات عن نبضتين متقاربتين.', en: 'False: beats arise from two nearby frequencies.' } },
+    { id: 'tf-ch5-1', chapterId: 'ch5', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : la célérité sur une corde vaut $V=\\sqrt{T/\\mu}$.', ar: 'صح أم خطأ: سرعة الانتشار على وتر هي $V=\\sqrt{T/\\mu}$.', en: 'True or false: the wave speed on a string is $V=\\sqrt{T/\\mu}$.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 0, explanation: { fr: 'Vrai : c’est la célérité d’une onde transversale sur une corde idéale.', ar: 'صح: هذه سرعة الموجة المستعرضة على وتر مثالي.', en: 'True: this is the speed of a transverse wave on an ideal string.' } },
+    { id: 'tf-ch5-2', chapterId: 'ch5', type: 'true_false', needsReview: false, prompt: { fr: 'Vrai ou faux : si l’impédance terminale est adaptée ($Z_T=Z_c$), la réflexion est totale.', ar: 'صح أم خطأ: إذا كانت الممانعة الطرفية مطابقة ($Z_T=Z_c$)، يكون الانعكاس كليًا.', en: 'True or false: if the terminal impedance is matched ($Z_T=Z_c$), reflection is total.' }, choices: [{ fr: 'Vrai', ar: 'صح', en: 'True' }, { fr: 'Faux', ar: 'خطأ', en: 'False' }], answer: 1, explanation: { fr: 'Faux : $R=0$ en adaptation parfaite, il n’y a aucune onde réfléchie.', ar: 'خطأ: مع التطابق التام $R=0$، لا توجد موجة منعكسة.', en: 'False: with perfect matching $R=0$, there is no reflected wave.' } },
     // --- Multi-step EMD-style boss items (grounded in exam2023 & RCVER exercises) ---
     {
-      id: 'boss-ch2-exam2023', chapterId: 'ch2', type: 'multi_step', needsReview: true, diagramId: 'mass-spring-damper',
+      id: 'boss-ch2-exam2023', chapterId: 'ch2', type: 'multi_step', needsReview: false, diagramId: 'mass-spring-damper',
       prompt: { fr: 'EMD — Tige avec masses m₁, m₂ aux extrémités, ressort k et amortisseur α, pivot O. Étapes : Ec → Ep → D → équation.', ar: 'امتحان — قضيب بكتلتين m₁ و m₂ في الطرفين ونابض k ومخمد α ومحور O. الخطوات: Ec ← Ep ← D ← المعادلة.', en: 'EMD — Rod with masses m₁, m₂ at the ends, spring k, damper α, pivot O. Steps: Ec → Ep → D → equation.' },
       choices: [], answer: 0,
       explanation: { fr: 'On applique Lagrange : $\\mathcal{L}=E_c-E_p$, puis la dissipation de Rayleigh.', ar: 'نطبق لاغرانج: $\\mathcal{L}=E_c-E_p$، ثم تبديد رايلي.', en: 'Apply Lagrange: $\\mathcal{L}=E_c-E_p$, then Rayleigh dissipation.' },
@@ -347,7 +347,7 @@ export const seedData: LearningData = {
       ]
     },
     {
-      id: 'boss-ch3-forced', chapterId: 'ch3', type: 'multi_step', needsReview: true, diagramId: 'resonance-curves',
+      id: 'boss-ch3-forced', chapterId: 'ch3', type: 'multi_step', needsReview: false, diagramId: 'resonance-curves',
       prompt: { fr: 'EMD — Oscillateur forcé amorti. Étapes : équation → ω₀ → amplitude permanente.', ar: 'امتحان — مذبذب قسري مخمد. الخطوات: المعادلة ← ω₀ ← السعة الدائمة.', en: 'EMD — Damped forced oscillator. Steps: equation → ω₀ → steady amplitude.' },
       choices: [], answer: 0,
       explanation: { fr: 'Méthode : Newton puis réponse harmonique permanente.', ar: 'الطريقة: نيوتن ثم الاستجابة التوافقية الدائمة.', en: 'Method: Newton, then steady harmonic response.' },
@@ -358,7 +358,7 @@ export const seedData: LearningData = {
       ]
     },
     {
-      id: 'boss-ch4-coupled', chapterId: 'ch4', type: 'multi_step', needsReview: true, diagramId: 'coupled-oscillators',
+      id: 'boss-ch4-coupled', chapterId: 'ch4', type: 'multi_step', needsReview: false, diagramId: 'coupled-oscillators',
       prompt: { fr: 'EMD — Deux masses identiques m, ressorts k, couplage central k_c. Étapes : équations → modes → pulsations.', ar: 'امتحان — كتلتان متماثلتان m ونوابض k واقتران مركزي k_c. الخطوات: المعادلات ← الأوضاع ← النبضات.', en: 'EMD — Two identical masses m, springs k, central coupling k_c. Steps: equations → modes → frequencies.' },
       choices: [], answer: 0,
       explanation: { fr: 'Coordonnées x₁, x₂ et découplage modal.', ar: 'الإحداثيان x₁ وx₂ وفك الاقتران النمطي.', en: 'Coordinates x₁, x₂ and modal decoupling.' },
@@ -369,7 +369,7 @@ export const seedData: LearningData = {
       ]
     },
     {
-      id: 'boss-ch5-string', chapterId: 'ch5', type: 'multi_step', needsReview: true, diagramId: 'wave-propagation',
+      id: 'boss-ch5-string', chapterId: 'ch5', type: 'multi_step', needsReview: false, diagramId: 'wave-propagation',
       prompt: { fr: 'EMD — Corde semi-infinie (μ, T) terminée par m, K, α. Étapes : ondes → Zc → ZT → R.', ar: 'امتحان — وتر نصف لا نهائي (μ, T) منتهٍ بـ m وK وα. الخطوات: الموجات ← Zc ← ZT ← R.', en: 'EMD — Semi-infinite string (μ, T) terminated by m, K, α. Steps: waves → Zc → ZT → R.' },
       choices: [], answer: 0,
       explanation: { fr: 'D’après le corrigé ENSH 2026.', ar: 'وفق تصحيح ENSH 2026.', en: 'Per the ENSH 2026 answer key.' },
@@ -378,108 +378,2766 @@ export const seedData: LearningData = {
         { id: 's2', prompt: { fr: '2) Célérité et impédance caractéristique :', ar: '2) السرعة والممانعة المميزة:', en: '2) Speed and characteristic impedance:' }, choices: [{ fr: '$V=\\sqrt{T/\\mu},\\ Z_c=\\sqrt{\\mu T}$', ar: '$V=\\sqrt{T/\\mu},\\ Z_c=\\sqrt{\\mu T}$', en: '$V=\\sqrt{T/\\mu},\\ Z_c=\\sqrt{\\mu T}$' }, { fr: '$V=T/\\mu,\\ Z_c=\\mu T$', ar: '$V=T/\\mu,\\ Z_c=\\mu T$', en: '$V=T/\\mu,\\ Z_c=\\mu T$' }, { fr: '$V=\\sqrt{\\mu/T},\\ Z_c=T/\\mu$', ar: '$V=\\sqrt{\\mu/T},\\ Z_c=T/\\mu$', en: '$V=\\sqrt{\\mu/T},\\ Z_c=T/\\mu$' }], answer: 0, explanation: { fr: 'Corde idéale sous tension T.', ar: 'وتر مثالي تحت الشد T.', en: 'Ideal string under tension T.' } },
         { id: 's3', prompt: { fr: '3) Coefficient de réflexion en déplacement :', ar: '3) معامل انعكاس الإزاحة:', en: '3) Displacement reflection coefficient:' }, choices: [{ fr: '$R=(Z_c-Z_T)/(Z_c+Z_T)$', ar: '$R=(Z_c-Z_T)/(Z_c+Z_T)$', en: '$R=(Z_c-Z_T)/(Z_c+Z_T)$' }, { fr: '$R=Z_T/Z_c$', ar: '$R=Z_T/Z_c$', en: '$R=Z_T/Z_c$' }, { fr: '$R=Z_cZ_T$', ar: '$R=Z_cZ_T$', en: '$R=Z_cZ_T$' }], answer: 0, explanation: { fr: 'Adaptation d’impédance au bord.', ar: 'مطابقة الممانعة عند الحد.', en: 'Impedance matching at the boundary.' } }
       ]
+    },
+{
+      id: 'q-ch1-3',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'énergie cinétique d\'une masse $m$ en translation de vitesse $\\dot x$ vaut :',
+        ar: 'الطاقة الحركية لكتلة $m$ بسرعة $\\dot x$ هي:',
+        en: 'The kinetic energy of a mass $m$ translating at speed $\\dot x$ is:'
+      },
+      choices: [
+        {
+          fr: '$E_c=\\tfrac{1}{2}m\\dot x^2$',
+          ar: '$E_c=\\tfrac{1}{2}m\\dot x^2$',
+          en: '$E_c=\\tfrac{1}{2}m\\dot x^2$'
+        },
+        {
+          fr: '$E_c=m\\dot x$',
+          ar: '$E_c=m\\dot x$',
+          en: '$E_c=m\\dot x$'
+        },
+        {
+          fr: '$E_c=\\tfrac{1}{2}k x^2$',
+          ar: '$E_c=\\tfrac{1}{2}k x^2$',
+          en: '$E_c=\\tfrac{1}{2}k x^2$'
+        },
+        {
+          fr: '$E_c=mgh$',
+          ar: '$E_c=mgh$',
+          en: '$E_c=mgh$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'En translation $E_c=\\tfrac{1}{2}m\\dot x^2$.',
+        ar: 'في الانتقال $E_c=\\tfrac{1}{2}m\\dot x^2$.',
+        en: 'For translation $E_c=\\tfrac{1}{2}m\\dot x^2$.'
+      }
+    },
+{
+      id: 'q-ch1-4',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'énergie potentielle élastique d\'un ressort $k$ étiré de $x$ vaut :',
+        ar: 'الطاقة الكامنة المرونية لنابض $k$ ومطاله $x$ هي:',
+        en: 'Elastic potential energy of a spring $k$ stretched by $x$ is:'
+      },
+      choices: [
+        {
+          fr: '$E_p=\\tfrac{1}{2}k x^2$',
+          ar: '$E_p=\\tfrac{1}{2}k x^2$',
+          en: '$E_p=\\tfrac{1}{2}k x^2$'
+        },
+        {
+          fr: '$E_p=k x$',
+          ar: '$E_p=k x$',
+          en: '$E_p=k x$'
+        },
+        {
+          fr: '$E_p=\\tfrac{1}{2}m x^2$',
+          ar: '$E_p=\\tfrac{1}{2}m x^2$',
+          en: '$E_p=\\tfrac{1}{2}m x^2$'
+        },
+        {
+          fr: '$E_p=m g x$',
+          ar: '$E_p=m g x$',
+          en: '$E_p=m g x$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Pour un ressort linéaire $E_p=\\tfrac{1}{2}k x^2$.',
+        ar: 'لنابض خطي $E_p=\\tfrac{1}{2}k x^2$.',
+        en: 'For a linear spring $E_p=\\tfrac{1}{2}k x^2$.'
+      }
+    },
+{
+      id: 'q-ch1-5',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Pour un système masse-ressort ($m,k$), la pulsation propre vaut :',
+        ar: 'لنظام كتلة-نابض ($m,k$) النبض الذاتي هو:',
+        en: 'For a mass-spring system ($m,k$), the natural angular frequency is:'
+      },
+      choices: [
+        {
+          fr: '$\\omega_0=\\sqrt{k/m}$',
+          ar: '$\\omega_0=\\sqrt{k/m}$',
+          en: '$\\omega_0=\\sqrt{k/m}$'
+        },
+        {
+          fr: '$\\omega_0=k/m$',
+          ar: '$\\omega_0=k/m$',
+          en: '$\\omega_0=k/m$'
+        },
+        {
+          fr: '$\\omega_0=\\sqrt{m/k}$',
+          ar: '$\\omega_0=\\sqrt{m/k}$',
+          en: '$\\omega_0=\\sqrt{m/k}$'
+        },
+        {
+          fr: '$\\omega_0=2\\pi k$',
+          ar: '$\\omega_0=2\\pi k$',
+          en: '$\\omega_0=2\\pi k$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'On obtient $\\omega_0=\\sqrt{k/m}$.',
+        ar: '$\\omega_0=\\sqrt{k/m}$.',
+        en: 'We get $\\omega_0=\\sqrt{k/m}$.'
+      }
+    },
+{
+      id: 'q-ch1-6',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La période propre $T_0$ est liée à $\\omega_0$ par :',
+        ar: 'الدور الذاتي $T_0$ مرتبط بـ $\\omega_0$ بـ:',
+        en: 'The natural period $T_0$ is related to $\\omega_0$ by:'
+      },
+      choices: [
+        {
+          fr: '$T_0=2\\pi/\\omega_0$',
+          ar: '$T_0=2\\pi/\\omega_0$',
+          en: '$T_0=2\\pi/\\omega_0$'
+        },
+        {
+          fr: '$T_0=\\omega_0/2\\pi$',
+          ar: '$T_0=\\omega_0/2\\pi$',
+          en: '$T_0=\\omega_0/2\\pi$'
+        },
+        {
+          fr: '$T_0=2\\pi\\omega_0$',
+          ar: '$T_0=2\\pi\\omega_0$',
+          en: '$T_0=2\\pi\\omega_0$'
+        },
+        {
+          fr: '$T_0=1/\\omega_0$',
+          ar: '$T_0=1/\\omega_0$',
+          en: '$T_0=1/\\omega_0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Par définition $T_0=2\\pi/\\omega_0$.',
+        ar: 'بالتعريف $T_0=2\\pi/\\omega_0$.',
+        en: 'By definition $T_0=2\\pi/\\omega_0$.'
+      }
+    },
+{
+      id: 'q-ch1-7',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le Lagrangien $\\mathcal{L}$ d\'un système conservatif est :',
+        ar: 'لاغرانج نظام محافظ هو:',
+        en: 'The Lagrangian $\\mathcal{L}$ of a conservative system is:'
+      },
+      choices: [
+        {
+          fr: '$\\mathcal{L}=E_c-E_p$',
+          ar: '$\\mathcal{L}=E_c-E_p$',
+          en: '$\\mathcal{L}=E_c-E_p$'
+        },
+        {
+          fr: '$\\mathcal{L}=E_c+E_p$',
+          ar: '$\\mathcal{L}=E_c+E_p$',
+          en: '$\\mathcal{L}=E_c+E_p$'
+        },
+        {
+          fr: '$\\mathcal{L}=E_p-E_c$',
+          ar: '$\\mathcal{L}=E_p-E_c$',
+          en: '$\\mathcal{L}=E_p-E_c$'
+        },
+        {
+          fr: '$\\mathcal{L}=E_c\\,E_p$',
+          ar: '$\\mathcal{L}=E_c\\,E_p$',
+          en: '$\\mathcal{L}=E_c\\,E_p$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Le lagrangien est $E_c-E_p$.',
+        ar: 'اللاغرانجي هو $E_c-E_p$.',
+        en: 'The Lagrangian is $E_c-E_p$.'
+      }
+    },
+{
+      id: 'q-ch1-8',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'équation d\'Euler-Lagrange pour $q$ s\'écrit :',
+        ar: 'معادلة أويلر-لاغرانج لـ $q$ تكتب:',
+        en: 'The Euler-Lagrange equation for $q$ is:'
+      },
+      choices: [
+        {
+          fr: '$\\frac{d}{dt}(\\frac{\\partial \\mathcal{L}}{\\partial \\dot q})-\\frac{\\partial \\mathcal{L}}{\\partial q}=0$',
+          ar: '$\\frac{d}{dt}(\\frac{\\partial \\mathcal{L}}{\\partial \\dot q})-\\frac{\\partial \\mathcal{L}}{\\partial q}=0$',
+          en: '$\\frac{d}{dt}(\\frac{\\partial \\mathcal{L}}{\\partial \\dot q})-\\frac{\\partial \\mathcal{L}}{\\partial q}=0$'
+        },
+        {
+          fr: '$\\frac{\\partial \\mathcal{L}}{\\partial q}=0$',
+          ar: '$\\frac{\\partial \\mathcal{L}}{\\partial q}=0$',
+          en: '$\\frac{\\partial \\mathcal{L}}{\\partial q}=0$'
+        },
+        {
+          fr: '$\\frac{d}{dt}(\\mathcal{L})=0$',
+          ar: '$\\frac{d}{dt}(\\mathcal{L})=0$',
+          en: '$\\frac{d}{dt}(\\mathcal{L})=0$'
+        },
+        {
+          fr: '$m\\ddot q=0$',
+          ar: '$m\\ddot q=0$',
+          en: '$m\\ddot q=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Forme standard d\'Euler-Lagrange.',
+        ar: 'صيغة أويلر-لاغرانج القياسية.',
+        en: 'Standard Euler-Lagrange form.'
+      }
+    },
+{
+      id: 'q-ch1-9',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Pour un oscillateur harmonique libre, l\'énergie mécanique totale $E_m$ est :',
+        ar: 'لمذبذب توافقي حر، الطاقة الميكانيكية الكلية $E_m$ تكون:',
+        en: 'For a free harmonic oscillator, total mechanical energy $E_m$ is:'
+      },
+      choices: [
+        {
+          fr: 'Constante',
+          ar: 'ثابتة',
+          en: 'Constant'
+        },
+        {
+          fr: 'Nulle',
+          ar: 'معدومة',
+          en: 'Zero'
+        },
+        {
+          fr: 'Croissante',
+          ar: 'متزايدة',
+          en: 'Increasing'
+        },
+        {
+          fr: 'Aléatoire',
+          ar: 'عشوائية',
+          en: 'Random'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Sans dissipation, $E_m=E_c+E_p$ se conserve.',
+        ar: 'بدون تبدد تُحفظ $E_m$.',
+        en: 'Without dissipation, $E_m$ is conserved.'
+      }
+    },
+{
+      id: 'q-ch1-10',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La solution générale de $\\ddot q+\\omega_0^2 q=0$ est :',
+        ar: 'الحل العام لـ $\\ddot q+\\omega_0^2 q=0$ هو:',
+        en: 'The general solution of $\\ddot q+\\omega_0^2 q=0$ is:'
+      },
+      choices: [
+        {
+          fr: '$q(t)=A\\cos(\\omega_0 t+\\varphi)$',
+          ar: '$q(t)=A\\cos(\\omega_0 t+\\varphi)$',
+          en: '$q(t)=A\\cos(\\omega_0 t+\\varphi)$'
+        },
+        {
+          fr: '$q(t)=A e^{\\omega_0 t}$',
+          ar: '$q(t)=A e^{\\omega_0 t}$',
+          en: '$q(t)=A e^{\\omega_0 t}$'
+        },
+        {
+          fr: '$q(t)=A t+B$',
+          ar: '$q(t)=A t+B$',
+          en: '$q(t)=A t+B$'
+        },
+        {
+          fr: '$q(t)=A e^{-\\delta t}$',
+          ar: '$q(t)=A e^{-\\delta t}$',
+          en: '$q(t)=A e^{-\\delta t}$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Mouvement libre non amorti sinusoïdal.',
+        ar: 'حركة حرة غير مخمدة جيبية.',
+        en: 'Free undamped motion is sinusoidal.'
+      }
+    },
+{
+      id: 'q-ch1-11',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le nombre de degrés de liberté (DDL) est :',
+        ar: 'عدد درجات الحرية هو:',
+        en: 'The number of degrees of freedom (DOF) is:'
+      },
+      choices: [
+        {
+          fr: 'Le nombre de coordonnées indépendantes nécessaires',
+          ar: 'عدد الإحداثيات المستقلة اللازمة',
+          en: 'The number of independent coordinates needed'
+        },
+        {
+          fr: 'Le nombre de ressorts',
+          ar: 'عدد النوابض',
+          en: 'The number of springs'
+        },
+        {
+          fr: 'La masse totale',
+          ar: 'الكتلة الكلية',
+          en: 'The total mass'
+        },
+        {
+          fr: 'Le nombre de forces',
+          ar: 'عدد القوى',
+          en: 'The number of forces'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Un DDL = une coordonnée généralisée indépendante.',
+        ar: 'درجة حرية = إحداثي معمم مستقل.',
+        en: 'One DOF = one independent generalized coordinate.'
+      }
+    },
+{
+      id: 'q-ch1-12',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Pour un pendule simple de longueur $l$ (petites oscillations), $\\omega_0$ vaut :',
+        ar: 'لنواس بسيط طوله $l$ (ذبذبات صغيرة) $\\omega_0$ تساوي:',
+        en: 'For a simple pendulum of length $l$ (small oscillations), $\\omega_0$ is:'
+      },
+      choices: [
+        {
+          fr: '$\\omega_0=\\sqrt{g/l}$',
+          ar: '$\\omega_0=\\sqrt{g/l}$',
+          en: '$\\omega_0=\\sqrt{g/l}$'
+        },
+        {
+          fr: '$\\omega_0=\\sqrt{l/g}$',
+          ar: '$\\omega_0=\\sqrt{l/g}$',
+          en: '$\\omega_0=\\sqrt{l/g}$'
+        },
+        {
+          fr: '$\\omega_0=g/l$',
+          ar: '$\\omega_0=g/l$',
+          en: '$\\omega_0=g/l$'
+        },
+        {
+          fr: '$\\omega_0=mgl$',
+          ar: '$\\omega_0=mgl$',
+          en: '$\\omega_0=mgl$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Linéarisé: $\\ddot\\theta+(g/l)\\theta=0$.',
+        ar: 'بالمقاربة الخطية: $\\ddot\\theta+(g/l)\\theta=0$.',
+        en: 'Linearized: $\\ddot\\theta+(g/l)\\theta=0$.'
+      }
+    },
+{
+      id: 'q-ch1-13',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'énergie cinétique d\'un corps en rotation d\'inertie $J$ et vitesse $\\dot\\theta$ est :',
+        ar: 'طاقة حركية لجسم دوراني عطالته $J$ وسرعته $\\dot\\theta$ هي:',
+        en: 'Kinetic energy of a rotating body with inertia $J$ and speed $\\dot\\theta$ is:'
+      },
+      choices: [
+        {
+          fr: '$E_c=\\tfrac{1}{2}J\\dot\\theta^2$',
+          ar: '$E_c=\\tfrac{1}{2}J\\dot\\theta^2$',
+          en: '$E_c=\\tfrac{1}{2}J\\dot\\theta^2$'
+        },
+        {
+          fr: '$E_c=J\\dot\\theta$',
+          ar: '$E_c=J\\dot\\theta$',
+          en: '$E_c=J\\dot\\theta$'
+        },
+        {
+          fr: '$E_c=\\tfrac{1}{2}m\\dot\\theta^2$',
+          ar: '$E_c=\\tfrac{1}{2}m\\dot\\theta^2$',
+          en: '$E_c=\\tfrac{1}{2}m\\dot\\theta^2$'
+        },
+        {
+          fr: '$E_c=\\tfrac{1}{2}J\\theta^2$',
+          ar: '$E_c=\\tfrac{1}{2}J\\theta^2$',
+          en: '$E_c=\\tfrac{1}{2}J\\theta^2$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'En rotation $E_c=\\tfrac{1}{2}J\\dot\\theta^2$.',
+        ar: 'في الدوران $E_c=\\tfrac{1}{2}J\\dot\\theta^2$.',
+        en: 'In rotation $E_c=\\tfrac{1}{2}J\\dot\\theta^2$.'
+      }
+    },
+{
+      id: 'q-ch1-14',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La condition d\'équilibre statique s\'obtient en annulant :',
+        ar: 'شرط التوازن الساكن يحصل بإعدام:',
+        en: 'The static equilibrium condition is obtained by setting to zero:'
+      },
+      choices: [
+        {
+          fr: '$dE_p/dq$',
+          ar: '$dE_p/dq$',
+          en: '$dE_p/dq$'
+        },
+        {
+          fr: 'La vitesse',
+          ar: 'السرعة',
+          en: 'The velocity'
+        },
+        {
+          fr: 'L\'énergie cinétique',
+          ar: 'الطاقة الحركية',
+          en: 'Kinetic energy'
+        },
+        {
+          fr: 'La masse',
+          ar: 'الكتلة',
+          en: 'The mass'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'À l\'équilibre $dE_p/dq=0$.',
+        ar: 'عند التوازن $dE_p/dq=0$.',
+        en: 'At equilibrium $dE_p/dq=0$.'
+      }
+    },
+{
+      id: 'q-ch1-15',
+      chapterId: 'ch1',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Un système à 1 degré de liberté est décrit par :',
+        ar: 'نظام بدرجة حرية واحدة يوصف بـ:',
+        en: 'A 1-DOF system is described by:'
+      },
+      choices: [
+        {
+          fr: 'Une seule coordonnée généralisée',
+          ar: 'إحداثي معمم واحد',
+          en: 'One generalized coordinate'
+        },
+        {
+          fr: 'Deux coordonnées indépendantes',
+          ar: 'إحداثيين مستقلين',
+          en: 'Two independent coordinates'
+        },
+        {
+          fr: 'Aucune coordonnée',
+          ar: 'لا إحداثي',
+          en: 'No coordinate'
+        },
+        {
+          fr: 'Trois masses',
+          ar: 'ثلاث كتل',
+          en: 'Three masses'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '1 DDL = 1 coordonnée généralisée.',
+        ar: 'درجة حرية واحدة = إحداثي معمم واحد.',
+        en: '1 DOF = 1 generalized coordinate.'
+      }
+    },
+{
+      id: 'q-ch2-2',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'équation d\'un oscillateur amorti libre (1 DDL) est :',
+        ar: 'معادلة مهتز مخمد حر هي:',
+        en: 'The equation of a free damped oscillator (1 DOF) is:'
+      },
+      choices: [
+        {
+          fr: '$\\ddot q+2\\delta\\dot q+\\omega_0^2 q=0$',
+          ar: '$\\ddot q+2\\delta\\dot q+\\omega_0^2 q=0$',
+          en: '$\\ddot q+2\\delta\\dot q+\\omega_0^2 q=0$'
+        },
+        {
+          fr: '$\\ddot q+\\omega_0^2 q=0$',
+          ar: '$\\ddot q+\\omega_0^2 q=0$',
+          en: '$\\ddot q+\\omega_0^2 q=0$'
+        },
+        {
+          fr: '$\\ddot q+2\\delta q=0$',
+          ar: '$\\ddot q+2\\delta q=0$',
+          en: '$\\ddot q+2\\delta q=0$'
+        },
+        {
+          fr: '$\\dot q+\\omega_0 q=0$',
+          ar: '$\\dot q+\\omega_0 q=0$',
+          en: '$\\dot q+\\omega_0 q=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Le terme $2\\delta\\dot q$ modélise l\'amortissement visqueux.',
+        ar: 'الحد $2\\delta\\dot q$ يمثل التخميد اللزج.',
+        en: '$2\\delta\\dot q$ models viscous damping.'
+      }
+    },
+{
+      id: 'q-ch2-3',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le régime pseudo-périodique correspond à :',
+        ar: 'النظام شبه الدوري يوافق:',
+        en: 'The underdamped regime corresponds to:'
+      },
+      choices: [
+        {
+          fr: '$\\delta < \\omega_0$',
+          ar: '$\\delta < \\omega_0$',
+          en: '$\\delta < \\omega_0$'
+        },
+        {
+          fr: '$\\delta = \\omega_0$',
+          ar: '$\\delta = \\omega_0$',
+          en: '$\\delta = \\omega_0$'
+        },
+        {
+          fr: '$\\delta > \\omega_0$',
+          ar: '$\\delta > \\omega_0$',
+          en: '$\\delta > \\omega_0$'
+        },
+        {
+          fr: '$\\delta = 0$ seulement',
+          ar: '$\\delta = 0$ فقط',
+          en: '$\\delta = 0$ only'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$\\delta<\\omega_0$ donne des oscillations amorties.',
+        ar: '$\\delta<\\omega_0$ يعطي تذبذبات مخمدة.',
+        en: '$\\delta<\\omega_0$ gives damped oscillations.'
+      }
+    },
+{
+      id: 'q-ch2-4',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le régime critique correspond à :',
+        ar: 'النظام الحرج يوافق:',
+        en: 'Critical damping corresponds to:'
+      },
+      choices: [
+        {
+          fr: '$\\delta = \\omega_0$',
+          ar: '$\\delta = \\omega_0$',
+          en: '$\\delta = \\omega_0$'
+        },
+        {
+          fr: '$\\delta < \\omega_0$',
+          ar: '$\\delta < \\omega_0$',
+          en: '$\\delta < \\omega_0$'
+        },
+        {
+          fr: '$\\delta > \\omega_0$',
+          ar: '$\\delta > \\omega_0$',
+          en: '$\\delta > \\omega_0$'
+        },
+        {
+          fr: '$\\omega_0=0$',
+          ar: '$\\omega_0=0$',
+          en: '$\\omega_0=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Seuil critique: $\\delta=\\omega_0$.',
+        ar: 'العتبة الحرجة: $\\delta=\\omega_0$.',
+        en: 'Critical threshold: $\\delta=\\omega_0$.'
+      }
+    },
+{
+      id: 'q-ch2-5',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le régime apériodique correspond à :',
+        ar: 'النظام اللا دوري يوافق:',
+        en: 'Overdamped regime corresponds to:'
+      },
+      choices: [
+        {
+          fr: '$\\delta > \\omega_0$',
+          ar: '$\\delta > \\omega_0$',
+          en: '$\\delta > \\omega_0$'
+        },
+        {
+          fr: '$\\delta < \\omega_0$',
+          ar: '$\\delta < \\omega_0$',
+          en: '$\\delta < \\omega_0$'
+        },
+        {
+          fr: '$\\delta = \\omega_0$',
+          ar: '$\\delta = \\omega_0$',
+          en: '$\\delta = \\omega_0$'
+        },
+        {
+          fr: '$\\delta=0$',
+          ar: '$\\delta=0$',
+          en: '$\\delta=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$\\delta>\\omega_0$: retour sans oscillation.',
+        ar: '$\\delta>\\omega_0$: عودة بدون تذبذب.',
+        en: 'Overdamped: no oscillation.'
+      }
+    },
+{
+      id: 'q-ch2-6',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La pseudo-pulsation $\\omega_d$ vaut :',
+        ar: 'النبض شبه الدوري $\\omega_d$ يساوي:',
+        en: 'The damped pseudo-frequency $\\omega_d$ is:'
+      },
+      choices: [
+        {
+          fr: '$\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$',
+          ar: '$\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$',
+          en: '$\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$'
+        },
+        {
+          fr: '$\\omega_d=\\omega_0+\\delta$',
+          ar: '$\\omega_d=\\omega_0+\\delta$',
+          en: '$\\omega_d=\\omega_0+\\delta$'
+        },
+        {
+          fr: '$\\omega_d=\\sqrt{\\delta^2-\\omega_0^2}$',
+          ar: '$\\omega_d=\\sqrt{\\delta^2-\\omega_0^2}$',
+          en: '$\\omega_d=\\sqrt{\\delta^2-\\omega_0^2}$'
+        },
+        {
+          fr: '$\\omega_d=\\omega_0/\\delta$',
+          ar: '$\\omega_d=\\omega_0/\\delta$',
+          en: '$\\omega_d=\\omega_0/\\delta$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$.',
+        ar: '$\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$.',
+        en: '$\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$.'
+      }
+    },
+{
+      id: 'q-ch2-7',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le décrément logarithmique $\\Lambda$ mesure :',
+        ar: 'اللوغاريتم التناقصي $\\Lambda$ يقيس:',
+        en: 'The logarithmic decrement $\\Lambda$ measures:'
+      },
+      choices: [
+        {
+          fr: 'La décroissance d\'amplitude entre deux maxima successifs',
+          ar: 'تناقص السعة بين قمتين متتاليتين',
+          en: 'Amplitude decay between two successive maxima'
+        },
+        {
+          fr: 'La période propre',
+          ar: 'الدور الذاتي',
+          en: 'The natural period'
+        },
+        {
+          fr: 'La masse du système',
+          ar: 'كتلة النظام',
+          en: 'System mass'
+        },
+        {
+          fr: 'La fréquence d\'excitation',
+          ar: 'تردد الإثارة',
+          en: 'Excitation frequency'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$\\Lambda=\\delta T_d$.',
+        ar: '$\\Lambda=\\delta T_d$.',
+        en: '$\\Lambda=\\delta T_d$.'
+      }
+    },
+{
+      id: 'q-ch2-8',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le facteur de qualité $Q$ vaut :',
+        ar: 'عامل الجودة $Q$ يساوي:',
+        en: 'The quality factor $Q$ is:'
+      },
+      choices: [
+        {
+          fr: '$Q=\\omega_0/(2\\delta)$',
+          ar: '$Q=\\omega_0/(2\\delta)$',
+          en: '$Q=\\omega_0/(2\\delta)$'
+        },
+        {
+          fr: '$Q=2\\delta/\\omega_0$',
+          ar: '$Q=2\\delta/\\omega_0$',
+          en: '$Q=2\\delta/\\omega_0$'
+        },
+        {
+          fr: '$Q=\\delta\\omega_0$',
+          ar: '$Q=\\delta\\omega_0$',
+          en: '$Q=\\delta\\omega_0$'
+        },
+        {
+          fr: '$Q=\\omega_0-\\delta$',
+          ar: '$Q=\\omega_0-\\delta$',
+          en: '$Q=\\omega_0-\\delta$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$Q=\\omega_0/(2\\delta)$.',
+        ar: '$Q=\\omega_0/(2\\delta)$.',
+        en: '$Q=\\omega_0/(2\\delta)$.'
+      }
+    },
+{
+      id: 'q-ch2-9',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Pour un amortissement visqueux de coefficient $c$, $2\\delta$ vaut :',
+        ar: 'لتخميد لزج معامله $c$ فإن $2\\delta$ تساوي:',
+        en: 'For viscous damping coefficient $c$, $2\\delta$ equals:'
+      },
+      choices: [
+        {
+          fr: '$c/m$',
+          ar: '$c/m$',
+          en: '$c/m$'
+        },
+        {
+          fr: '$m/c$',
+          ar: '$m/c$',
+          en: '$m/c$'
+        },
+        {
+          fr: '$c k$',
+          ar: '$c k$',
+          en: '$c k$'
+        },
+        {
+          fr: '$k/m$',
+          ar: '$k/m$',
+          en: '$k/m$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Par identification $2\\delta=c/m$.',
+        ar: 'بالمطابقة $2\\delta=c/m$.',
+        en: 'By identification $2\\delta=c/m$.'
+      }
+    },
+{
+      id: 'q-ch2-10',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'En régime pseudo-périodique, l\'enveloppe est :',
+        ar: 'في النظام شبه الدوري، الغلاف هو:',
+        en: 'In the underdamped regime, the envelope is:'
+      },
+      choices: [
+        {
+          fr: '$e^{-\\delta t}$ décroissante',
+          ar: '$e^{-\\delta t}$ متناقص',
+          en: 'A decaying $e^{-\\delta t}$'
+        },
+        {
+          fr: 'Une droite',
+          ar: 'مستقيم',
+          en: 'A straight line'
+        },
+        {
+          fr: 'Constante',
+          ar: 'ثابت',
+          en: 'Constant'
+        },
+        {
+          fr: 'Croissante',
+          ar: 'متزايد',
+          en: 'Growing'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'L\'amplitude décroît comme $e^{-\\delta t}$.',
+        ar: 'السعة تتناقص كـ $e^{-\\delta t}$.',
+        en: 'Amplitude decays as $e^{-\\delta t}$.'
+      }
+    },
+{
+      id: 'q-ch2-11',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La pseudo-période $T_d$ s\'exprime par :',
+        ar: 'شبه الدور $T_d$ يعبر عنه بـ:',
+        en: 'The damped period $T_d$ is given by:'
+      },
+      choices: [
+        {
+          fr: '$T_d=2\\pi/\\omega_d$',
+          ar: '$T_d=2\\pi/\\omega_d$',
+          en: '$T_d=2\\pi/\\omega_d$'
+        },
+        {
+          fr: '$T_d=2\\pi/\\omega_0$',
+          ar: '$T_d=2\\pi/\\omega_0$',
+          en: '$T_d=2\\pi/\\omega_0$'
+        },
+        {
+          fr: '$T_d=\\omega_d/2\\pi$',
+          ar: '$T_d=\\omega_d/2\\pi$',
+          en: '$T_d=\\omega_d/2\\pi$'
+        },
+        {
+          fr: '$T_d=2\\pi\\delta$',
+          ar: '$T_d=2\\pi\\delta$',
+          en: '$T_d=2\\pi\\delta$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$T_d=2\\pi/\\omega_d$.',
+        ar: '$T_d=2\\pi/\\omega_d$.',
+        en: '$T_d=2\\pi/\\omega_d$.'
+      }
+    },
+{
+      id: 'q-ch2-12',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Quand $\\delta$ augmente (sous-critique), $\\omega_d$ :',
+        ar: 'عندما تزداد $\\delta$ (تحت الحرج)، $\\omega_d$:',
+        en: 'When $\\delta$ increases (underdamped), $\\omega_d$:'
+      },
+      choices: [
+        {
+          fr: 'Diminue',
+          ar: 'تنقص',
+          en: 'Decreases'
+        },
+        {
+          fr: 'Augmente',
+          ar: 'تزداد',
+          en: 'Increases'
+        },
+        {
+          fr: 'Reste constante',
+          ar: 'تبقى ثابتة',
+          en: 'Stays constant'
+        },
+        {
+          fr: 'Devient nulle immédiatement',
+          ar: 'تنعدم فوراً',
+          en: 'Becomes zero immediately'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$ diminue.',
+        ar: '$\\omega_d$ تنقص.',
+        en: '$\\omega_d$ decreases.'
+      }
+    },
+{
+      id: 'q-ch2-13',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Au régime critique, la solution contient un terme en :',
+        ar: 'في النظام الحرج، الحل يحتوي حداً بـ:',
+        en: 'At critical damping, the solution contains a term in:'
+      },
+      choices: [
+        {
+          fr: '$(A+Bt)e^{-\\delta t}$',
+          ar: '$(A+Bt)e^{-\\delta t}$',
+          en: '$(A+Bt)e^{-\\delta t}$'
+        },
+        {
+          fr: '$A\\cos(\\omega_d t)$',
+          ar: '$A\\cos(\\omega_d t)$',
+          en: '$A\\cos(\\omega_d t)$'
+        },
+        {
+          fr: '$A e^{+\\delta t}$',
+          ar: '$A e^{+\\delta t}$',
+          en: '$A e^{+\\delta t}$'
+        },
+        {
+          fr: 'Constante uniquement',
+          ar: 'ثابت فقط',
+          en: 'Constant only'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Racine double: $(A+Bt)e^{-\\omega_0 t}$.',
+        ar: 'جذر مزدوج: $(A+Bt)e^{-\\omega_0 t}$.',
+        en: 'Double root: $(A+Bt)e^{-\\omega_0 t}$.'
+      }
+    },
+{
+      id: 'q-ch2-14',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Un amortissement plus fort (mais sous-critique) rend le retour à l\'équilibre :',
+        ar: 'تخميد أقوى (لكن تحت الحرج) يجعل العودة إلى التوازن:',
+        en: 'Stronger (but underdamped) damping makes return to equilibrium:'
+      },
+      choices: [
+        {
+          fr: 'Plus rapide en amplitude',
+          ar: 'أسرع من حيث السعة',
+          en: 'Faster in amplitude'
+        },
+        {
+          fr: 'Plus lent toujours',
+          ar: 'أبطأ دائماً',
+          en: 'Always slower'
+        },
+        {
+          fr: 'Impossible',
+          ar: 'مستحيلاً',
+          en: 'Impossible'
+        },
+        {
+          fr: 'Sans effet',
+          ar: 'بلا تأثير',
+          en: 'No effect'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Plus $\\delta$ est grand, plus l\'enveloppe décroît vite.',
+        ar: 'كلما زاد $\\delta$ تناقص الغلاف أسرع.',
+        en: 'Larger $\\delta$ means faster envelope decay.'
+      }
+    },
+{
+      id: 'q-ch2-15',
+      chapterId: 'ch2',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'En régime apériodique, le système :',
+        ar: 'في النظام اللا دوري، النظام:',
+        en: 'In overdamped regime, the system:'
+      },
+      choices: [
+        {
+          fr: 'Revient à l\'équilibre sans osciller',
+          ar: 'يعود إلى التوازن بدون تذبذب',
+          en: 'Returns to equilibrium without oscillating'
+        },
+        {
+          fr: 'Oscille indéfiniment',
+          ar: 'يتذبذب بلا نهاية',
+          en: 'Oscillates forever'
+        },
+        {
+          fr: 'Diverge',
+          ar: 'يتباعد',
+          en: 'Diverges'
+        },
+        {
+          fr: 'Oscille à $\\omega_0$',
+          ar: 'يتذبذب عند $\\omega_0$',
+          en: 'Oscillates at $\\omega_0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Pas d\'oscillation en régime apériodique.',
+        ar: 'لا تذبذب في النظام اللا دوري.',
+        en: 'No oscillation in overdamped regime.'
+      }
+    },
+{
+      id: 'q-ch3-2',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'équation d\'un oscillateur forcé amorti s\'écrit :',
+        ar: 'معادلة مهتز قسري مخمد تكتب:',
+        en: 'The equation of a forced damped oscillator is:'
+      },
+      choices: [
+        {
+          fr: '$\\ddot q+2\\delta\\dot q+\\omega_0^2 q = F(t)/m$',
+          ar: '$\\ddot q+2\\delta\\dot q+\\omega_0^2 q = F(t)/m$',
+          en: '$\\ddot q+2\\delta\\dot q+\\omega_0^2 q = F(t)/m$'
+        },
+        {
+          fr: '$\\ddot q+\\omega_0^2 q=0$',
+          ar: '$\\ddot q+\\omega_0^2 q=0$',
+          en: '$\\ddot q+\\omega_0^2 q=0$'
+        },
+        {
+          fr: '$\\ddot q+2\\delta q=F$',
+          ar: '$\\ddot q+2\\delta q=F$',
+          en: '$\\ddot q+2\\delta q=F$'
+        },
+        {
+          fr: '$\\dot q+\\omega_0^2 q=F$',
+          ar: '$\\dot q+\\omega_0^2 q=F$',
+          en: '$\\dot q+\\omega_0^2 q=F$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'On ajoute le second membre d\'excitation.',
+        ar: 'نضيف طرف الإثارة.',
+        en: 'Add the forcing term.'
+      }
+    },
+{
+      id: 'q-ch3-3',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'En régime permanent, la réponse oscille à :',
+        ar: 'في النظام الدائم، الاستجابة تتذبذب عند:',
+        en: 'In steady state, the response oscillates at:'
+      },
+      choices: [
+        {
+          fr: 'La pulsation d\'excitation $\\Omega$',
+          ar: 'نبض الإثارة $\\Omega$',
+          en: 'The excitation frequency $\\Omega$'
+        },
+        {
+          fr: 'La pulsation propre $\\omega_0$',
+          ar: 'النبض الذاتي $\\omega_0$',
+          en: 'The natural frequency $\\omega_0$'
+        },
+        {
+          fr: '$\\omega_d$',
+          ar: '$\\omega_d$',
+          en: '$\\omega_d$'
+        },
+        {
+          fr: 'Zéro',
+          ar: 'صفر',
+          en: 'Zero'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Le régime permanent suit l\'excitation.',
+        ar: 'النظام الدائم يتبع الإثارة.',
+        en: 'Steady state follows the excitation.'
+      }
+    },
+{
+      id: 'q-ch3-4',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La résonance d\'amplitude (amortissement faible) se produit près de :',
+        ar: 'رنين السعة (تخميد ضعيف) يحدث قرب:',
+        en: 'Amplitude resonance (light damping) occurs near:'
+      },
+      choices: [
+        {
+          fr: '$\\Omega \\approx \\omega_0$',
+          ar: '$\\Omega \\approx \\omega_0$',
+          en: '$\\Omega \\approx \\omega_0$'
+        },
+        {
+          fr: '$\\Omega = 0$',
+          ar: '$\\Omega = 0$',
+          en: '$\\Omega = 0$'
+        },
+        {
+          fr: '$\\Omega = 2\\omega_0$',
+          ar: '$\\Omega = 2\\omega_0$',
+          en: '$\\Omega = 2\\omega_0$'
+        },
+        {
+          fr: '$\\Omega \\gg \\omega_0$',
+          ar: '$\\Omega \\gg \\omega_0$',
+          en: '$\\Omega \\gg \\omega_0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Près de $\\omega_0$ l\'amplitude est maximale.',
+        ar: 'قرب $\\omega_0$ السعة أعظمية.',
+        en: 'Near $\\omega_0$ amplitude is maximal.'
+      }
+    },
+{
+      id: 'q-ch3-5',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le facteur de qualité $Q$ est lié à la largeur de résonance par :',
+        ar: 'عامل الجودة $Q$ مرتبط بعرض الرنين بـ:',
+        en: 'Quality factor $Q$ relates to resonance width by:'
+      },
+      choices: [
+        {
+          fr: '$Q=\\omega_0/\\Delta\\omega$',
+          ar: '$Q=\\omega_0/\\Delta\\omega$',
+          en: '$Q=\\omega_0/\\Delta\\omega$'
+        },
+        {
+          fr: '$Q=\\Delta\\omega/\\omega_0$',
+          ar: '$Q=\\Delta\\omega/\\omega_0$',
+          en: '$Q=\\Delta\\omega/\\omega_0$'
+        },
+        {
+          fr: '$Q=\\Delta\\omega\\cdot\\omega_0$',
+          ar: '$Q=\\Delta\\omega\\cdot\\omega_0$',
+          en: '$Q=\\Delta\\omega\\cdot\\omega_0$'
+        },
+        {
+          fr: '$Q=\\omega_0+\\Delta\\omega$',
+          ar: '$Q=\\omega_0+\\Delta\\omega$',
+          en: '$Q=\\omega_0+\\Delta\\omega$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$Q=\\omega_0/\\Delta\\omega$.',
+        ar: '$Q=\\omega_0/\\Delta\\omega$.',
+        en: '$Q=\\omega_0/\\Delta\\omega$.'
+      }
+    },
+{
+      id: 'q-ch3-6',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'À très basse fréquence ($\\Omega \\ll \\omega_0$), l\'amplitude tend vers :',
+        ar: 'عند تردد منخفض جداً ($\\Omega \\ll \\omega_0$) السعة تؤول إلى:',
+        en: 'At very low frequency ($\\Omega \\ll \\omega_0$), amplitude tends to:'
+      },
+      choices: [
+        {
+          fr: '$F_0/k$',
+          ar: '$F_0/k$',
+          en: '$F_0/k$'
+        },
+        {
+          fr: '0',
+          ar: '0',
+          en: '0'
+        },
+        {
+          fr: '$F_0/m$',
+          ar: '$F_0/m$',
+          en: '$F_0/m$'
+        },
+        {
+          fr: 'Infini',
+          ar: 'ما لا نهاية',
+          en: 'Infinity'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Réponse quasi-statique $F_0/k$.',
+        ar: 'استجابة شبه ساكنة $F_0/k$.',
+        en: 'Quasi-static response $F_0/k$.'
+      }
+    },
+{
+      id: 'q-ch3-7',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'À très haute fréquence ($\\Omega \\gg \\omega_0$), l\'amplitude tend vers :',
+        ar: 'عند تردد عالي جداً ($\\Omega \\gg \\omega_0$) السعة تؤول إلى:',
+        en: 'At very high frequency ($\\Omega \\gg \\omega_0$), amplitude tends to:'
+      },
+      choices: [
+        {
+          fr: '0',
+          ar: '0',
+          en: '0'
+        },
+        {
+          fr: '$F_0/k$',
+          ar: '$F_0/k$',
+          en: '$F_0/k$'
+        },
+        {
+          fr: 'Infini',
+          ar: 'ما لا نهاية',
+          en: 'Infinity'
+        },
+        {
+          fr: '$F_0/c$',
+          ar: '$F_0/c$',
+          en: '$F_0/c$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'L\'inertie empêche de suivre l\'excitation rapide.',
+        ar: 'القصور يمنع مواكبة الإثارة السريعة.',
+        en: 'Inertia prevents following fast excitation.'
+      }
+    },
+{
+      id: 'q-ch3-8',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'impédance mécanique d\'une masse $m$ est :',
+        ar: 'الممانعة الميكانيكية لكتلة $m$ هي:',
+        en: 'Mechanical impedance of a mass $m$ is:'
+      },
+      choices: [
+        {
+          fr: '$Z_m = j\\Omega m$',
+          ar: '$Z_m = j\\Omega m$',
+          en: '$Z_m = j\\Omega m$'
+        },
+        {
+          fr: '$Z_m = m/ j\\Omega$',
+          ar: '$Z_m = m/ j\\Omega$',
+          en: '$Z_m = m/ j\\Omega$'
+        },
+        {
+          fr: '$Z_m = k$',
+          ar: '$Z_m = k$',
+          en: '$Z_m = k$'
+        },
+        {
+          fr: '$Z_m = c$',
+          ar: '$Z_m = c$',
+          en: '$Z_m = c$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$Z_m=j\\Omega m$.',
+        ar: '$Z_m=j\\Omega m$.',
+        en: '$Z_m=j\\Omega m$.'
+      }
+    },
+{
+      id: 'q-ch3-9',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'impédance d\'un ressort de raideur $k$ est :',
+        ar: 'ممانعة نابض صلابته $k$ هي:',
+        en: 'Impedance of a spring $k$ is:'
+      },
+      choices: [
+        {
+          fr: '$Z_k = k/(j\\Omega)$',
+          ar: '$Z_k = k/(j\\Omega)$',
+          en: '$Z_k = k/(j\\Omega)$'
+        },
+        {
+          fr: '$Z_k = j\\Omega k$',
+          ar: '$Z_k = j\\Omega k$',
+          en: '$Z_k = j\\Omega k$'
+        },
+        {
+          fr: '$Z_k = k\\Omega$',
+          ar: '$Z_k = k\\Omega$',
+          en: '$Z_k = k\\Omega$'
+        },
+        {
+          fr: '$Z_k = m$',
+          ar: '$Z_k = m$',
+          en: '$Z_k = m$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$Z_k=k/(j\\Omega)$.',
+        ar: '$Z_k=k/(j\\Omega)$.',
+        en: '$Z_k=k/(j\\Omega)$.'
+      }
+    },
+{
+      id: 'q-ch3-10',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'impédance d\'un amortisseur visqueux $c$ est :',
+        ar: 'ممانعة مخمد لزج $c$ هي:',
+        en: 'Impedance of a viscous damper $c$ is:'
+      },
+      choices: [
+        {
+          fr: '$Z_c = c$',
+          ar: '$Z_c = c$',
+          en: '$Z_c = c$'
+        },
+        {
+          fr: '$Z_c = j\\Omega c$',
+          ar: '$Z_c = j\\Omega c$',
+          en: '$Z_c = j\\Omega c$'
+        },
+        {
+          fr: '$Z_c = c/j\\Omega$',
+          ar: '$Z_c = c/j\\Omega$',
+          en: '$Z_c = c/j\\Omega$'
+        },
+        {
+          fr: '$Z_c = c\\Omega$',
+          ar: '$Z_c = c\\Omega$',
+          en: '$Z_c = c\\Omega$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Amortisseur visqueux: impédance réelle $c$.',
+        ar: 'المخمد اللزج: ممانعة حقيقية $c$.',
+        en: 'Viscous damper: real impedance $c$.'
+      }
+    },
+{
+      id: 'q-ch3-11',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La puissance moyenne dissipée est maximale à :',
+        ar: 'القدرة المتوسطة المبددة أعظمية عند:',
+        en: 'Average dissipated power is maximal at:'
+      },
+      choices: [
+        {
+          fr: 'La résonance de vitesse',
+          ar: 'رنين السرعة',
+          en: 'Velocity resonance'
+        },
+        {
+          fr: '$\\Omega=0$',
+          ar: '$\\Omega=0$',
+          en: '$\\Omega=0$'
+        },
+        {
+          fr: '$\\Omega\\to\\infty$',
+          ar: '$\\Omega\\to\\infty$',
+          en: '$\\Omega\\to\\infty$'
+        },
+        {
+          fr: 'Jamais',
+          ar: 'أبداً',
+          en: 'Never'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$P=c\\dot x^2$ max à la résonance de vitesse.',
+        ar: '$P=c\\dot x^2$ أعظمية عند رنين السرعة.',
+        en: '$P=c\\dot x^2$ max at velocity resonance.'
+      }
+    },
+{
+      id: 'q-ch3-12',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le déphasage à la résonance ($\\Omega=\\omega_0$) vaut :',
+        ar: 'فرق الطور عند الرنين ($\\Omega=\\omega_0$) يساوي:',
+        en: 'Phase lag at resonance ($\\Omega=\\omega_0$) is:'
+      },
+      choices: [
+        {
+          fr: '$-\\pi/2$',
+          ar: '$-\\pi/2$',
+          en: '$-\\pi/2$'
+        },
+        {
+          fr: '0',
+          ar: '0',
+          en: '0'
+        },
+        {
+          fr: '$-\\pi$',
+          ar: '$-\\pi$',
+          en: '$-\\pi$'
+        },
+        {
+          fr: '$+\\pi/2$',
+          ar: '$+\\pi/2$',
+          en: '$+\\pi/2$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'À résonance le déphasage est $-90^\\circ$.',
+        ar: 'عند الرنين فرق الطور $-90^\\circ$.',
+        en: 'At resonance phase lag is $-90^\\circ$.'
+      }
+    },
+{
+      id: 'q-ch3-13',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'isolation vibratoire est efficace lorsque :',
+        ar: 'العزل الاهتزازي يكون فعالاً عندما:',
+        en: 'Vibration isolation is effective when:'
+      },
+      choices: [
+        {
+          fr: '$\\Omega > \\sqrt{2}\\,\\omega_0$',
+          ar: '$\\Omega > \\sqrt{2}\\,\\omega_0$',
+          en: '$\\Omega > \\sqrt{2}\\,\\omega_0$'
+        },
+        {
+          fr: '$\\Omega < \\omega_0$',
+          ar: '$\\Omega < \\omega_0$',
+          en: '$\\Omega < \\omega_0$'
+        },
+        {
+          fr: '$\\Omega=\\omega_0$',
+          ar: '$\\Omega=\\omega_0$',
+          en: '$\\Omega=\\omega_0$'
+        },
+        {
+          fr: 'Toujours',
+          ar: 'دائماً',
+          en: 'Always'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Isolation efficace pour $\\Omega>\\sqrt{2}\\omega_0$.',
+        ar: 'العزل فعال لـ $\\Omega>\\sqrt{2}\\omega_0$.',
+        en: 'Isolation effective for $\\Omega>\\sqrt{2}\\omega_0$.'
+      }
+    },
+{
+      id: 'q-ch3-14',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'En augmentant l\'amortissement, le pic de résonance :',
+        ar: 'بزيادة التخميد، ذروة الرنين:',
+        en: 'Increasing damping makes the resonance peak:'
+      },
+      choices: [
+        {
+          fr: 'Diminue',
+          ar: 'تنخفض',
+          en: 'Decrease'
+        },
+        {
+          fr: 'Augmente',
+          ar: 'ترتفع',
+          en: 'Increase'
+        },
+        {
+          fr: 'Reste identique',
+          ar: 'تبقى نفسها',
+          en: 'Stay the same'
+        },
+        {
+          fr: 'Se décale à 0',
+          ar: 'تنتقل إلى 0',
+          en: 'Shift to 0'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Plus d\'amortissement réduit le pic.',
+        ar: 'زيادة التخميد تقلل الذروة.',
+        en: 'More damping reduces the peak.'
+      }
+    },
+{
+      id: 'q-ch3-15',
+      chapterId: 'ch3',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La pulsation de résonance d\'amplitude (faible amortissement) est :',
+        ar: 'نبض رنين السعة (تخميد ضعيف) هو:',
+        en: 'Amplitude resonance frequency (light damping) is:'
+      },
+      choices: [
+        {
+          fr: '$\\Omega_r=\\omega_0\\sqrt{1-2\\xi^2}$',
+          ar: '$\\Omega_r=\\omega_0\\sqrt{1-2\\xi^2}$',
+          en: '$\\Omega_r=\\omega_0\\sqrt{1-2\\xi^2}$'
+        },
+        {
+          fr: '$\\Omega_r=2\\omega_0$',
+          ar: '$\\Omega_r=2\\omega_0$',
+          en: '$\\Omega_r=2\\omega_0$'
+        },
+        {
+          fr: '$\\Omega_r=\\omega_0/2$',
+          ar: '$\\Omega_r=\\omega_0/2$',
+          en: '$\\Omega_r=\\omega_0/2$'
+        },
+        {
+          fr: '$\\Omega_r=0$',
+          ar: '$\\Omega_r=0$',
+          en: '$\\Omega_r=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Pour amortissement faible $\\Omega_r$ est légèrement sous $\\omega_0$.',
+        ar: 'لتخميد ضعيف $\\Omega_r$ أقل قليلاً من $\\omega_0$.',
+        en: 'For light damping $\\Omega_r$ is slightly below $\\omega_0$.'
+      }
+    },
+{
+      id: 'q-ch4-2',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Un système à 2 degrés de liberté possède :',
+        ar: 'نظام بدرجتي حرية يملك:',
+        en: 'A 2-DOF system has:'
+      },
+      choices: [
+        {
+          fr: '2 pulsations propres et 2 modes propres',
+          ar: 'نبضين ذاتيين ونمطين ذاتيين',
+          en: '2 natural frequencies and 2 mode shapes'
+        },
+        {
+          fr: '1 seule pulsation',
+          ar: 'نبض واحد فقط',
+          en: 'Only 1 frequency'
+        },
+        {
+          fr: '3 pulsations propres',
+          ar: '3 أنباض ذاتية',
+          en: '3 natural frequencies'
+        },
+        {
+          fr: 'Aucun mode propre',
+          ar: 'لا نمط ذاتي',
+          en: 'No mode shape'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$n$ DDL => $n$ modes propres.',
+        ar: '$n$ درجات حرية => $n$ أنماط.',
+        en: '$n$ DOF => $n$ modes.'
+      }
+    },
+{
+      id: 'q-ch4-3',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Les pulsations propres sont solutions de :',
+        ar: 'الأنباض الذاتية هي حلول:',
+        en: 'Natural frequencies are solutions of:'
+      },
+      choices: [
+        {
+          fr: '$\\det(K-\\omega^2 M)=0$',
+          ar: '$\\det(K-\\omega^2 M)=0$',
+          en: '$\\det(K-\\omega^2 M)=0$'
+        },
+        {
+          fr: '$\\det(K+M)=0$',
+          ar: '$\\det(K+M)=0$',
+          en: '$\\det(K+M)=0$'
+        },
+        {
+          fr: '$K=0$',
+          ar: '$K=0$',
+          en: '$K=0$'
+        },
+        {
+          fr: '$M=0$',
+          ar: '$M=0$',
+          en: '$M=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Condition de solutions non triviales.',
+        ar: 'شرط حلول غير تافهة.',
+        en: 'Condition for non-trivial solutions.'
+      }
+    },
+{
+      id: 'q-ch4-4',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Un mode propre est :',
+        ar: 'النمط الذاتي هو:',
+        en: 'A mode shape is:'
+      },
+      choices: [
+        {
+          fr: 'Une forme de vibration associée à une pulsation propre',
+          ar: 'شكل اهتزاز مرتبط بنبض ذاتي',
+          en: 'A vibration pattern associated with a natural frequency'
+        },
+        {
+          fr: 'Une force extérieure',
+          ar: 'قوة خارجية',
+          en: 'An external force'
+        },
+        {
+          fr: 'Un amortissement',
+          ar: 'تخميد',
+          en: 'A damping'
+        },
+        {
+          fr: 'Une masse ajoutée',
+          ar: 'كتلة مضافة',
+          en: 'An added mass'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Chaque pulsation propre a son mode.',
+        ar: 'كل نبض ذاتي له نمطه.',
+        en: 'Each natural frequency has its mode.'
+      }
+    },
+{
+      id: 'q-ch4-5',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le mode fondamental correspond à :',
+        ar: 'النمط الأساسي يوافق:',
+        en: 'The fundamental mode corresponds to:'
+      },
+      choices: [
+        {
+          fr: 'La plus petite pulsation propre',
+          ar: 'أصغر نبض ذاتي',
+          en: 'The smallest natural frequency'
+        },
+        {
+          fr: 'La plus grande pulsation',
+          ar: 'أكبر نبض',
+          en: 'The largest frequency'
+        },
+        {
+          fr: '$\\omega=0$ uniquement',
+          ar: '$\\omega=0$ فقط',
+          en: '$\\omega=0$ only'
+        },
+        {
+          fr: 'La pulsation d\'excitation',
+          ar: 'نبض الإثارة',
+          en: 'The excitation frequency'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Le 1er mode a la fréquence la plus basse.',
+        ar: 'النمط الأول له أدنى تردد.',
+        en: 'The 1st mode has the lowest frequency.'
+      }
+    },
+{
+      id: 'q-ch4-6',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Dans un mode en phase, les deux masses :',
+        ar: 'في نمط على طور واحد، الكتلتان:',
+        en: 'In an in-phase mode, the two masses:'
+      },
+      choices: [
+        {
+          fr: 'Se déplacent dans le même sens',
+          ar: 'تتحركان في نفس الاتجاه',
+          en: 'Move in the same direction'
+        },
+        {
+          fr: 'En sens opposés',
+          ar: 'في اتجاهين متعاكسين',
+          en: 'In opposite directions'
+        },
+        {
+          fr: 'Restent immobiles',
+          ar: 'تبقيان ساكنتين',
+          en: 'Stay still'
+        },
+        {
+          fr: 'Tournent',
+          ar: 'تدوران',
+          en: 'Rotate'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'En phase = même sens.',
+        ar: 'على طور واحد = نفس الاتجاه.',
+        en: 'In-phase = same direction.'
+      }
+    },
+{
+      id: 'q-ch4-7',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Dans un mode en opposition de phase, les deux masses :',
+        ar: 'في نمط متعاكس الطور، الكتلتان:',
+        en: 'In an out-of-phase mode, the two masses:'
+      },
+      choices: [
+        {
+          fr: 'Se déplacent en sens opposés',
+          ar: 'تتحركان في اتجاهين متعاكسين',
+          en: 'Move in opposite directions'
+        },
+        {
+          fr: 'Dans le même sens',
+          ar: 'في نفس الاتجاه',
+          en: 'In the same direction'
+        },
+        {
+          fr: 'S\'arrêtent',
+          ar: 'تتوقفان',
+          en: 'Stop'
+        },
+        {
+          fr: 'Amplitude nulle',
+          ar: 'سعة معدومة',
+          en: 'Zero amplitude'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Opposition de phase = sens opposés.',
+        ar: 'تعاكس الطور = اتجاهان متعاكسان.',
+        en: 'Out-of-phase = opposite directions.'
+      }
+    },
+{
+      id: 'q-ch4-8',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le couplage entre deux oscillateurs permet :',
+        ar: 'الاقتران بين مهتزين يسمح بـ:',
+        en: 'Coupling between two oscillators allows:'
+      },
+      choices: [
+        {
+          fr: 'Un échange d\'énergie entre eux',
+          ar: 'تبادل الطاقة بينهما',
+          en: 'Energy exchange between them'
+        },
+        {
+          fr: 'D\'annuler la masse',
+          ar: 'إلغاء الكتلة',
+          en: 'Canceling mass'
+        },
+        {
+          fr: 'De supprimer les ressorts',
+          ar: 'حذف النوابض',
+          en: 'Removing springs'
+        },
+        {
+          fr: 'Aucune interaction',
+          ar: 'لا تفاعل',
+          en: 'No interaction'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Le couplage transmet l\'énergie.',
+        ar: 'الاقتران ينقل الطاقة.',
+        en: 'Coupling transfers energy.'
+      }
+    },
+{
+      id: 'q-ch4-9',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Les battements apparaissent lorsque :',
+        ar: 'تظهر الضربات عندما:',
+        en: 'Beats appear when:'
+      },
+      choices: [
+        {
+          fr: 'Deux fréquences propres sont proches',
+          ar: 'ترددان ذاتيان متقاربان',
+          en: 'Two natural frequencies are close'
+        },
+        {
+          fr: 'Les fréquences sont très éloignées',
+          ar: 'الترددات متباعدة جداً',
+          en: 'Frequencies are very far apart'
+        },
+        {
+          fr: 'Il n\'y a pas de couplage',
+          ar: 'لا يوجد اقتران',
+          en: 'There is no coupling'
+        },
+        {
+          fr: 'Le système est à 1 DDL',
+          ar: 'النظام بدرجة حرية واحدة',
+          en: 'The system is 1-DOF'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Fréquences voisines => battements.',
+        ar: 'ترددات متقاربة => ضربات.',
+        en: 'Nearby frequencies => beats.'
+      }
+    },
+{
+      id: 'q-ch4-10',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La matrice de masse $M$ d\'un système à 2 DDL est de taille :',
+        ar: 'مصفوفة الكتلة $M$ لنظام بدرجتي حرية أبعادها:',
+        en: 'The mass matrix $M$ of a 2-DOF system has size:'
+      },
+      choices: [
+        {
+          fr: '$2\\times 2$',
+          ar: '$2\\times 2$',
+          en: '$2\\times 2$'
+        },
+        {
+          fr: '$1\\times 1$',
+          ar: '$1\\times 1$',
+          en: '$1\\times 1$'
+        },
+        {
+          fr: '$3\\times 3$',
+          ar: '$3\\times 3$',
+          en: '$3\\times 3$'
+        },
+        {
+          fr: '$2\\times 1$',
+          ar: '$2\\times 1$',
+          en: '$2\\times 1$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '2 DDL => matrices 2x2.',
+        ar: 'درجتا حرية => مصفوفات 2x2.',
+        en: '2 DOF => 2x2 matrices.'
+      }
+    },
+{
+      id: 'q-ch4-11',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La matrice de raideur $K$ contient :',
+        ar: 'مصفوفة الصلابة $K$ تحتوي:',
+        en: 'The stiffness matrix $K$ contains:'
+      },
+      choices: [
+        {
+          fr: 'Les coefficients de raideur (et couplage)',
+          ar: 'معاملات الصلابة والاقتران',
+          en: 'Stiffness (and coupling) coefficients'
+        },
+        {
+          fr: 'Les masses',
+          ar: 'الكتل',
+          en: 'Masses'
+        },
+        {
+          fr: 'Les vitesses',
+          ar: 'السرعات',
+          en: 'Velocities'
+        },
+        {
+          fr: 'Les fréquences',
+          ar: 'الترددات',
+          en: 'Frequencies'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$K$ regroupe les termes de raideur.',
+        ar: '$K$ تجمع حدود الصلابة.',
+        en: '$K$ collects stiffness terms.'
+      }
+    },
+{
+      id: 'q-ch4-12',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Pour deux masses identiques couplées, le 1er mode a généralement :',
+        ar: 'لكتلتين متماثلتين مقترنتين، النمط الأول عادة:',
+        en: 'For two identical coupled masses, the 1st mode generally has:'
+      },
+      choices: [
+        {
+          fr: 'Les masses en phase',
+          ar: 'الكتلتان على نفس الطور',
+          en: 'Masses in phase'
+        },
+        {
+          fr: 'Les masses en opposition',
+          ar: 'الكتلتان متعاكستا الطور',
+          en: 'Masses out of phase'
+        },
+        {
+          fr: 'Une seule masse qui bouge',
+          ar: 'كتلة واحدة تتحرك',
+          en: 'Only one mass moving'
+        },
+        {
+          fr: 'Amplitude nulle',
+          ar: 'سعة معدومة',
+          en: 'Zero amplitude'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Le mode fondamental est en phase.',
+        ar: 'النمط الأساسي على نفس الطور.',
+        en: 'Fundamental mode is in-phase.'
+      }
+    },
+{
+      id: 'q-ch4-13',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'équation matricielle du mouvement libre non amorti est :',
+        ar: 'المعادلة المصفوفية للحركة الحرة غير المخمدة هي:',
+        en: 'The matrix equation of free undamped motion is:'
+      },
+      choices: [
+        {
+          fr: '$M\\ddot X + KX = 0$',
+          ar: '$M\\ddot X + KX = 0$',
+          en: '$M\\ddot X + KX = 0$'
+        },
+        {
+          fr: '$M X = K$',
+          ar: '$M X = K$',
+          en: '$M X = K$'
+        },
+        {
+          fr: '$\\dot X + KX=0$',
+          ar: '$\\dot X + KX=0$',
+          en: '$\\dot X + KX=0$'
+        },
+        {
+          fr: '$K\\ddot X + MX=0$',
+          ar: '$K\\ddot X + MX=0$',
+          en: '$K\\ddot X + MX=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$M\\ddot X+KX=0$.',
+        ar: '$M\\ddot X+KX=0$.',
+        en: '$M\\ddot X+KX=0$.'
+      }
+    },
+{
+      id: 'q-ch4-14',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'anti-résonance d\'un sous-système forcé correspond à :',
+        ar: 'مضاد الرنين لنظام فرعي قسري يوافق:',
+        en: 'Anti-resonance of a forced subsystem corresponds to:'
+      },
+      choices: [
+        {
+          fr: 'Un minimum d\'amplitude sur une masse',
+          ar: 'حد أدنى للسعة على كتلة',
+          en: 'A minimum amplitude on a mass'
+        },
+        {
+          fr: 'Un maximum toujours',
+          ar: 'حد أعظم دائماً',
+          en: 'Always a maximum'
+        },
+        {
+          fr: 'La destruction du système',
+          ar: 'تدمير النظام',
+          en: 'System destruction'
+        },
+        {
+          fr: '$\\Omega=0$',
+          ar: '$\\Omega=0$',
+          en: '$\\Omega=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Anti-résonance = minimum d\'amplitude.',
+        ar: 'مضاد الرنين = حد أدنى للسعة.',
+        en: 'Anti-resonance = amplitude minimum.'
+      }
+    },
+{
+      id: 'q-ch4-15',
+      chapterId: 'ch4',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Pour un système à 2 DDL, on obtient combien de fréquences propres ?',
+        ar: 'لنظام بدرجتي حرية، كم نحصل من تردد ذاتي؟',
+        en: 'For a 2-DOF system, how many natural frequencies are obtained?'
+      },
+      choices: [
+        {
+          fr: '2',
+          ar: '2',
+          en: '2'
+        },
+        {
+          fr: '1',
+          ar: '1',
+          en: '1'
+        },
+        {
+          fr: '4',
+          ar: '4',
+          en: '4'
+        },
+        {
+          fr: '0',
+          ar: '0',
+          en: '0'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Deux degrés de liberté => deux fréquences propres.',
+        ar: 'درجتا حرية => ترددان ذاتيان.',
+        en: 'Two DOF => two natural frequencies.'
+      }
+    },
+{
+      id: 'q-ch5-4',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'équation de propagation sur une corde est :',
+        ar: 'معادلة الانتشار على وتر هي:',
+        en: 'The wave propagation equation on a string is:'
+      },
+      choices: [
+        {
+          fr: '$\\frac{\\partial^2 y}{\\partial x^2}=\\frac{1}{V^2}\\frac{\\partial^2 y}{\\partial t^2}$',
+          ar: '$\\frac{\\partial^2 y}{\\partial x^2}=\\frac{1}{V^2}\\frac{\\partial^2 y}{\\partial t^2}$',
+          en: '$\\frac{\\partial^2 y}{\\partial x^2}=\\frac{1}{V^2}\\frac{\\partial^2 y}{\\partial t^2}$'
+        },
+        {
+          fr: '$\\frac{\\partial y}{\\partial t}=V y$',
+          ar: '$\\frac{\\partial y}{\\partial t}=V y$',
+          en: '$\\frac{\\partial y}{\\partial t}=V y$'
+        },
+        {
+          fr: '$\\ddot y+\\omega_0^2 y=0$',
+          ar: '$\\ddot y+\\omega_0^2 y=0$',
+          en: '$\\ddot y+\\omega_0^2 y=0$'
+        },
+        {
+          fr: '$\\nabla^2 y=0$',
+          ar: '$\\nabla^2 y=0$',
+          en: '$\\nabla^2 y=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Équation de d\'Alembert 1D.',
+        ar: 'معادلة دالمبير أحادية البعد.',
+        en: '1D d\'Alembert equation.'
+      }
+    },
+{
+      id: 'q-ch5-5',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La célérité $V$ sur une corde de tension $T$ et masse linéique $\\mu$ vaut :',
+        ar: 'سرعة الانتشار $V$ على وتر توتره $T$ وكتلته الخطية $\\mu$ تساوي:',
+        en: 'Wave speed $V$ on a string with tension $T$ and linear mass $\\mu$ is:'
+      },
+      choices: [
+        {
+          fr: '$V=\\sqrt{T/\\mu}$',
+          ar: '$V=\\sqrt{T/\\mu}$',
+          en: '$V=\\sqrt{T/\\mu}$'
+        },
+        {
+          fr: '$V=T/\\mu$',
+          ar: '$V=T/\\mu$',
+          en: '$V=T/\\mu$'
+        },
+        {
+          fr: '$V=\\sqrt{\\mu/T}$',
+          ar: '$V=\\sqrt{\\mu/T}$',
+          en: '$V=\\sqrt{\\mu/T}$'
+        },
+        {
+          fr: '$V=T\\mu$',
+          ar: '$V=T\\mu$',
+          en: '$V=T\\mu$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$V=\\sqrt{T/\\mu}$.',
+        ar: '$V=\\sqrt{T/\\mu}$.',
+        en: '$V=\\sqrt{T/\\mu}$.'
+      }
+    },
+{
+      id: 'q-ch5-6',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La relation entre $\\omega$, $k$ et $V$ est :',
+        ar: 'العلاقة بين $\\omega$ و $k$ و $V$ هي:',
+        en: 'The relation between $\\omega$, $k$ and $V$ is:'
+      },
+      choices: [
+        {
+          fr: '$V=\\omega/k$',
+          ar: '$V=\\omega/k$',
+          en: '$V=\\omega/k$'
+        },
+        {
+          fr: '$V=\\omega k$',
+          ar: '$V=\\omega k$',
+          en: '$V=\\omega k$'
+        },
+        {
+          fr: '$V=k/\\omega$',
+          ar: '$V=k/\\omega$',
+          en: '$V=k/\\omega$'
+        },
+        {
+          fr: '$V=\\omega+k$',
+          ar: '$V=\\omega+k$',
+          en: '$V=\\omega+k$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$\\omega=kV$.',
+        ar: '$\\omega=kV$.',
+        en: '$\\omega=kV$.'
+      }
+    },
+{
+      id: 'q-ch5-7',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Une onde progressive vers les $x$ croissants s\'écrit :',
+        ar: 'موجة متقدمة نحو $x$ المتزايدة تكتب:',
+        en: 'A progressive wave toward increasing $x$ is written as:'
+      },
+      choices: [
+        {
+          fr: '$y=A e^{j(\\omega t-kx)}$',
+          ar: '$y=A e^{j(\\omega t-kx)}$',
+          en: '$y=A e^{j(\\omega t-kx)}$'
+        },
+        {
+          fr: '$y=A e^{j(\\omega t+kx)}$',
+          ar: '$y=A e^{j(\\omega t+kx)}$',
+          en: '$y=A e^{j(\\omega t+kx)}$'
+        },
+        {
+          fr: '$y=A e^{-kx}$',
+          ar: '$y=A e^{-kx}$',
+          en: '$y=A e^{-kx}$'
+        },
+        {
+          fr: '$y=A\\cos(kx)$',
+          ar: '$y=A\\cos(kx)$',
+          en: '$y=A\\cos(kx)$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Signe $-kx$ vers les $x$ croissants.',
+        ar: 'الإشارة $-kx$ نحو $x$ المتزايدة.',
+        en: 'Sign $-kx$ toward increasing $x$.'
+      }
+    },
+{
+      id: 'q-ch5-8',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Une onde réfléchie vers les $x$ décroissants s\'écrit :',
+        ar: 'موجة منعكسة نحو $x$ المتناقصة تكتب:',
+        en: 'A reflected wave toward decreasing $x$ is written as:'
+      },
+      choices: [
+        {
+          fr: '$y=B e^{j(\\omega t+kx)}$',
+          ar: '$y=B e^{j(\\omega t+kx)}$',
+          en: '$y=B e^{j(\\omega t+kx)}$'
+        },
+        {
+          fr: '$y=B e^{j(\\omega t-kx)}$',
+          ar: '$y=B e^{j(\\omega t-kx)}$',
+          en: '$y=B e^{j(\\omega t-kx)}$'
+        },
+        {
+          fr: '$y=B e^{-kx}$',
+          ar: '$y=B e^{-kx}$',
+          en: '$y=B e^{-kx}$'
+        },
+        {
+          fr: '$y=B k x$',
+          ar: '$y=B k x$',
+          en: '$y=B k x$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Signe $+kx$ vers les $x$ décroissants.',
+        ar: 'الإشارة $+kx$ نحو $x$ المتناقصة.',
+        en: 'Sign $+kx$ toward decreasing $x$.'
+      }
+    },
+{
+      id: 'q-ch5-9',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'L\'impédance caractéristique d\'une corde vaut :',
+        ar: 'الممانعة المميزة لوتر تساوي:',
+        en: 'The characteristic impedance of a string is:'
+      },
+      choices: [
+        {
+          fr: '$Z_c=\\mu V=\\sqrt{T\\mu}$',
+          ar: '$Z_c=\\mu V=\\sqrt{T\\mu}$',
+          en: '$Z_c=\\mu V=\\sqrt{T\\mu}$'
+        },
+        {
+          fr: '$Z_c=T/\\mu$',
+          ar: '$Z_c=T/\\mu$',
+          en: '$Z_c=T/\\mu$'
+        },
+        {
+          fr: '$Z_c=V/\\mu$',
+          ar: '$Z_c=V/\\mu$',
+          en: '$Z_c=V/\\mu$'
+        },
+        {
+          fr: '$Z_c=1$',
+          ar: '$Z_c=1$',
+          en: '$Z_c=1$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$Z_c=\\mu V=\\sqrt{T\\mu}$.',
+        ar: '$Z_c=\\mu V=\\sqrt{T\\mu}$.',
+        en: '$Z_c=\\mu V=\\sqrt{T\\mu}$.'
+      }
+    },
+{
+      id: 'q-ch5-10',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Le coefficient de réflexion en amplitude $R$ vaut :',
+        ar: 'معامل الانعكاس في السعة $R$ يساوي:',
+        en: 'The amplitude reflection coefficient $R$ is:'
+      },
+      choices: [
+        {
+          fr: '$R=(Z_c-Z_T)/(Z_c+Z_T)$',
+          ar: '$R=(Z_c-Z_T)/(Z_c+Z_T)$',
+          en: '$R=(Z_c-Z_T)/(Z_c+Z_T)$'
+        },
+        {
+          fr: '$R=Z_T/Z_c$',
+          ar: '$R=Z_T/Z_c$',
+          en: '$R=Z_T/Z_c$'
+        },
+        {
+          fr: '$R=Z_c Z_T$',
+          ar: '$R=Z_c Z_T$',
+          en: '$R=Z_c Z_T$'
+        },
+        {
+          fr: '$R=Z_c-Z_T$',
+          ar: '$R=Z_c-Z_T$',
+          en: '$R=Z_c-Z_T$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$R=(Z_c-Z_T)/(Z_c+Z_T)$.',
+        ar: '$R=(Z_c-Z_T)/(Z_c+Z_T)$.',
+        en: '$R=(Z_c-Z_T)/(Z_c+Z_T)$.'
+      }
+    },
+{
+      id: 'q-ch5-11',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Adaptation d\'impédance ($Z_T=Z_c$) implique :',
+        ar: 'تكييف الممانعة ($Z_T=Z_c$) يعني:',
+        en: 'Impedance matching ($Z_T=Z_c$) implies:'
+      },
+      choices: [
+        {
+          fr: 'Aucune onde réfléchie ($R=0$)',
+          ar: 'لا موجة منعكسة ($R=0$)',
+          en: 'No reflected wave ($R=0$)'
+        },
+        {
+          fr: 'Réflexion totale',
+          ar: 'انعكاس تام',
+          en: 'Total reflection'
+        },
+        {
+          fr: 'Onde stationnaire',
+          ar: 'موجة مستقرة',
+          en: 'Standing wave'
+        },
+        {
+          fr: 'Amplitude infinie',
+          ar: 'سعة لا نهائية',
+          en: 'Infinite amplitude'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$Z_T=Z_c => R=0$.',
+        ar: '$Z_T=Z_c => R=0$.',
+        en: '$Z_T=Z_c => R=0$.'
+      }
+    },
+{
+      id: 'q-ch5-12',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Une extrémité fixe impose :',
+        ar: 'طرف ثابت يفرض:',
+        en: 'A fixed end imposes:'
+      },
+      choices: [
+        {
+          fr: '$y=0$ au bord',
+          ar: '$y=0$ عند الطرف',
+          en: '$y=0$ at the boundary'
+        },
+        {
+          fr: '$\\partial y/\\partial x=0$',
+          ar: '$\\partial y/\\partial x=0$',
+          en: '$\\partial y/\\partial x=0$'
+        },
+        {
+          fr: '$y$ maximal',
+          ar: '$y$ أعظمي',
+          en: '$y$ maximal'
+        },
+        {
+          fr: '$V=0$ partout',
+          ar: '$V=0$ في كل مكان',
+          en: '$V=0$ everywhere'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Extrémité fixe : déplacement nul.',
+        ar: 'طرف ثابت: إزاحة منعدمة.',
+        en: 'Fixed end: zero displacement.'
+      }
+    },
+{
+      id: 'q-ch5-13',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Une extrémité libre impose :',
+        ar: 'طرف حر يفرض:',
+        en: 'A free end imposes:'
+      },
+      choices: [
+        {
+          fr: '$\\partial y/\\partial x=0$',
+          ar: '$\\partial y/\\partial x=0$',
+          en: '$\\partial y/\\partial x=0$'
+        },
+        {
+          fr: '$y=0$',
+          ar: '$y=0$',
+          en: '$y=0$'
+        },
+        {
+          fr: '$Z_T=Z_c$',
+          ar: '$Z_T=Z_c$',
+          en: '$Z_T=Z_c$'
+        },
+        {
+          fr: '$R=0$',
+          ar: '$R=0$',
+          en: '$R=0$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Extrémité libre: pente nulle.',
+        ar: 'طرف حر: ميل منعدم.',
+        en: 'Free end: zero slope.'
+      }
+    },
+{
+      id: 'q-ch5-14',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La longueur d\'onde $\\lambda$ est liée à $k$ par :',
+        ar: 'طول الموجة $\\lambda$ مرتبط بـ $k$ بـ:',
+        en: 'Wavelength $\\lambda$ is related to $k$ by:'
+      },
+      choices: [
+        {
+          fr: '$\\lambda=2\\pi/k$',
+          ar: '$\\lambda=2\\pi/k$',
+          en: '$\\lambda=2\\pi/k$'
+        },
+        {
+          fr: '$\\lambda=k/2\\pi$',
+          ar: '$\\lambda=k/2\\pi$',
+          en: '$\\lambda=k/2\\pi$'
+        },
+        {
+          fr: '$\\lambda=2\\pi k$',
+          ar: '$\\lambda=2\\pi k$',
+          en: '$\\lambda=2\\pi k$'
+        },
+        {
+          fr: '$\\lambda=k$',
+          ar: '$\\lambda=k$',
+          en: '$\\lambda=k$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$k=2\\pi/\\lambda$.',
+        ar: '$k=2\\pi/\\lambda$.',
+        en: '$k=2\\pi/\\lambda$.'
+      }
+    },
+{
+      id: 'q-ch5-15',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Une onde stationnaire résulte de :',
+        ar: 'الموجة المستقرة تنتج عن:',
+        en: 'A standing wave results from:'
+      },
+      choices: [
+        {
+          fr: 'La superposition de deux ondes de sens opposés',
+          ar: 'تراكب موجتين في اتجاهين متعاكسين',
+          en: 'Superposition of two opposite-traveling waves'
+        },
+        {
+          fr: 'Une seule onde',
+          ar: 'موجة واحدة',
+          en: 'A single wave'
+        },
+        {
+          fr: 'L\'absence d\'onde',
+          ar: 'غياب موجة',
+          en: 'No wave'
+        },
+        {
+          fr: 'Une onde à fréquence nulle',
+          ar: 'موجة بتردد معدوم',
+          en: 'A zero-frequency wave'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Incident + réfléchi => onde stationnaire.',
+        ar: 'الواردة + المنعكسة => موجة مستقرة.',
+        en: 'Incident + reflected => standing wave.'
+      }
+    },
+{
+      id: 'q-ch5-16',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'Pour une corde fixée aux deux bouts de longueur $L$, les modes propres vérifient :',
+        ar: 'لوتر مثبت الطرفين طوله $L$ الأنماط الذاتية تحقق:',
+        en: 'For a string fixed at both ends of length $L$, normal modes satisfy:'
+      },
+      choices: [
+        {
+          fr: '$k_n=n\\pi/L$',
+          ar: '$k_n=n\\pi/L$',
+          en: '$k_n=n\\pi/L$'
+        },
+        {
+          fr: '$k_n=n\\pi/(2L)$',
+          ar: '$k_n=n\\pi/(2L)$',
+          en: '$k_n=n\\pi/(2L)$'
+        },
+        {
+          fr: '$k_n=2n\\pi L$',
+          ar: '$k_n=2n\\pi L$',
+          en: '$k_n=2n\\pi L$'
+        },
+        {
+          fr: '$k_n=L/n$',
+          ar: '$k_n=L/n$',
+          en: '$k_n=L/n$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: '$y(0)=y(L)=0 => k_n=n\\pi/L$.',
+        ar: '$y(0)=y(L)=0 => k_n=n\\pi/L$.',
+        en: '$y(0)=y(L)=0 => k_n=n\\pi/L$.'
+      }
+    },
+{
+      id: 'q-ch5-17',
+      chapterId: 'ch5',
+      moduleId: 'physique_03',
+      type: 'choice',
+      needsReview: false,
+      prompt: {
+        fr: 'La fréquence fondamentale d\'une corde de longueur $L$ fixée aux deux bouts est :',
+        ar: 'التردد الأساسي لوتر طوله $L$ مثبت الطرفين هو:',
+        en: 'The fundamental frequency of a string of length $L$ fixed at both ends is:'
+      },
+      choices: [
+        {
+          fr: '$f_1=V/(2L)$',
+          ar: '$f_1=V/(2L)$',
+          en: '$f_1=V/(2L)$'
+        },
+        {
+          fr: '$f_1=V/L$',
+          ar: '$f_1=V/L$',
+          en: '$f_1=V/L$'
+        },
+        {
+          fr: '$f_1=2V/L$',
+          ar: '$f_1=2V/L$',
+          en: '$f_1=2V/L$'
+        },
+        {
+          fr: '$f_1=L/V$',
+          ar: '$f_1=L/V$',
+          en: '$f_1=L/V$'
+        }
+      ],
+      answer: 0,
+      explanation: {
+        fr: 'Mode 1: $\\lambda_1=2L$ donc $f_1=V/2L$.',
+        ar: 'النمط 1: $\\lambda_1=2L$ إذن $f_1=V/2L$.',
+        en: 'Mode 1: $\\lambda_1=2L$ so $f_1=V/2L$.'
+      }
     }
   ]
 }
-
-// ---------------------------------------------------------------------------
-// English translations for seed questions and lesson summaries.
-// Authored in the 2026-12 handoff continuation; `reviewedEN` stays false
-// until the professor validates. Math-only choices keep the same expression
-// in English (set from the French string when no override is listed).
-// ---------------------------------------------------------------------------
-interface EnEntry { prompt?: string; choices?: string[]; explanation?: string }
-
-const EN_TRANSLATIONS: Record<string, EnEntry> = {
-  'q-ch1-1': { prompt: 'For a conservative harmonic oscillator, which equation describes its motion?', explanation: 'In the conservative case there is no damping and no excitation: acceleration is proportional to the opposite of displacement.' },
-  'q-ch1-2': { prompt: 'For a mass m attached to a spring of stiffness k, what is the natural angular frequency?', explanation: 'Linearisation about equilibrium gives $\\omega_0^2=k/m$, hence $\\omega_0=\\sqrt{k/m}$.' },
-  'q-ch1-3': { prompt: 'What period corresponds to an ideal mass–spring oscillator?', explanation: 'Since $T_0=2\\pi/\\omega_0$ and $\\omega_0=\\sqrt{k/m}$, we get $T_0=2\\pi\\sqrt{m/k}$.' },
-  'q-ch1-4': { prompt: 'What is the natural angular frequency of a simple pendulum at small angles?', explanation: 'With the small-angle approximation, the equation is $\\ddot\\theta+(g/l)\\theta=0$.' },
-  'q-ch1-5': { prompt: 'In an ideal LC circuit, which angular frequency characterises the free oscillations of the charge?', explanation: 'The equation $\\ddot q+q/(LC)=0$ gives $\\omega_0^2=1/(LC)$.' },
-  'q-ch1-6': { prompt: 'Which quantity remains constant for a free undamped oscillator?', choices: ['Total mechanical energy', 'Kinetic energy alone', 'Potential energy alone', 'Velocity at every instant'], explanation: 'Kinetic and potential energy exchange; their sum remains constant in the absence of dissipation.' },
-  'q-ch1-7': { prompt: 'Two springs of stiffness k₁ and k₂ are mounted in series. Which relation gives their equivalent stiffness?', explanation: 'In series, the elongations add under the same force, hence $1/k_{eq}=1/k_1+1/k_2$.' },
-  'q-ch2-1': { prompt: 'For which regime must $\\delta$ be compared with $\\omega_0$?', choices: ['Damped free oscillations', 'Electromagnetic waves', 'Static equilibrium', 'Forced resonance'], explanation: '$\\delta$ is the damping coefficient and $\\omega_0$ the natural angular frequency; comparing them determines the regime.' },
-  'q-ch2-2': { prompt: 'How is the force of a viscous damper of coefficient α written?', explanation: 'Viscous friction is proportional to velocity and opposite to the motion.' },
-  'q-ch2-3': { prompt: 'In $\\ddot q+2\\delta\\dot q+\\omega_0^2q=0$, what relation links δ to the viscous coefficient α for a mass m?', explanation: 'Dividing $m\\ddot q+\\alpha\\dot q+kq=0$ by m, the coefficient of $\\dot q$ becomes $\\alpha/m=2\\delta$.' },
-  'q-ch2-4': { prompt: 'Which condition corresponds to the underdamped (pseudoperiodic) regime?', explanation: 'When $\\delta<\\omega_0$, the roots are complex conjugates and the response oscillates with a decaying envelope.' },
-  'q-ch2-5': { prompt: 'Which angular frequency describes the oscillations in the underdamped regime?', explanation: 'The damped frequency is the imaginary part of the roots: $\\omega_d=\\sqrt{\\omega_0^2-\\delta^2}$.' },
-  'q-ch2-6': { prompt: 'How is the logarithmic decrement defined from two successive maxima of the same sign?', explanation: 'The decrement is the logarithm of the ratio of two successive amplitudes measured at the same phase point.' },
-  'q-ch2-7': { prompt: 'Which Rayleigh dissipation function corresponds to a viscous damper of coefficient α?', explanation: 'The dissipation function is half the viscous power $\\alpha\\dot q^2$.' },
-  'q-ch3-1': { prompt: 'In the ENSH 2026 answer key, when $\\omega=\\sqrt{\\frac{K}{m}}$, what is the terminal impedance in the case presented?', explanation: 'At $\\omega=\\sqrt{\\frac{K}{m}}$, the mass and stiffness parts of the impedance cancel, leaving $Z_T=\\alpha$.' },
-  'q-ch3-2': { prompt: 'Which equation describes a spring–mass–damper subjected to a harmonic force $F_0\\cos(\\Omega t)$?', explanation: "Newton's law gathers inertia, damping, elastic restoring force and the applied force." },
-  'q-ch3-3': { prompt: 'Which expression gives the steady-state amplitude of a damped forced harmonic oscillator?', explanation: 'The steady harmonic response is obtained by dividing $F_0/m$ by the magnitude of the dynamic stiffness.' },
-  'q-ch3-4': { prompt: 'For weak viscous damping, which angular frequency maximises the displacement amplitude?', explanation: 'Setting the derivative of the amplitude with respect to Ω to zero gives $\\Omega_R^2=\\omega_0^2-2\\delta^2$; this requires a real root.' },
-  'q-ch3-5': { prompt: 'At weak damping, how is the quality factor Q approximately expressed?', explanation: 'For $\\delta\\ll\\omega_0$, the quality factor is inversely proportional to the damping.' },
-  'q-ch3-6': { prompt: 'Which terminal mechanical impedance corresponds to a mass m, a damper α and a spring k?', explanation: 'In sinusoidal regime, the inertia term is $jm\\Omega$, the spring $-jk/\\Omega$ and the damper α.' },
-  'q-ch3-7': { prompt: 'Which equation describes a mass whose support moves according to y(t), with viscous damping?', explanation: 'The relative deformations of spring and damper are $x-y$ and $\\dot x-\\dot y$; moving them to the right-hand side gives this equation.' },
-  'q-ch4-1': { prompt: 'How are the natural angular frequencies of a two-degree-of-freedom system obtained?', explanation: 'The eigenvalue problem uses the stiffness matrix K and inertia matrix M.' },
-  'q-ch4-2': { prompt: 'How many independent generalised coordinates are needed to describe two coupled masses each moving on one axis?', choices: ['Two', 'One', 'Three', 'None'], explanation: 'Each mass here has an independent displacement; the system therefore has two degrees of freedom.' },
-  'q-ch4-3': { prompt: 'Which characteristic condition determines the natural frequencies of a linear undamped system?', explanation: 'A non-zero modal solution exists when the dynamic matrix $K-\\omega^2M$ is singular.' },
-  'q-ch4-4': { prompt: 'In two identical oscillators connected by a central spring kc, which angular frequency corresponds to the in-phase mode?', explanation: 'In phase, both ends of the coupling spring move together; it does not contribute to the modal restoring force.' },
-  'q-ch4-5': { prompt: 'In the same symmetric system, which angular frequency corresponds to the out-of-phase mode?', explanation: 'Out of phase, the central spring stretches by twice the modal displacement; the modal stiffness becomes $k+2k_c$.' },
-  'q-ch4-6': { prompt: 'Under which conditions is the beat phenomenon described in the course observed?', choices: ['Two oscillations of nearby frequencies are superposed', 'A single frequency is present', 'The frequencies are very far apart', 'The system is static'], explanation: 'Superposing two nearby angular frequencies produces a slow modulation of the amplitude.' },
-  'q-ch4-7': { prompt: 'Which element provides elastic coupling between two mechanical oscillators?', choices: ['A spring connecting the subsystems', 'A damper fixed only to the frame', 'An isolated immobile mass', 'A light source'], explanation: 'The course distinguishes elastic (spring), inertial (mass) and viscous (damper) coupling.' },
-  'q-ch5-1': { prompt: 'For a string under tension T, how can an incident wave travelling toward decreasing x and a reflected wave be written?', explanation: 'The term $e^{j(\\omega t-kx)}$ corresponds to an incident progressive wave; $e^{j(\\omega t+kx)}$ to a reflected wave.' },
-  'q-ch5-2': { prompt: 'In the case α = Zc, what does the displacement reflection coefficient become according to the answer key?', choices: ['The coefficient is zero: r = 0', 'The coefficient equals 1', 'The coefficient equals -1', 'The coefficient is infinite'], explanation: 'With α = Zc, the terminal impedance is matched and no reflected wave remains in this configuration.' },
-  'q-ch5-3': { prompt: 'Which relation gives the displacement reflection coefficient from Zc and ZT?', explanation: 'This classic relation links the characteristic impedance Zc to the terminal impedance ZT.' },
-  'q-ch5-4': { prompt: 'Which wave speed describes a transverse wave on a string of tension T and linear density μ?', explanation: 'For an ideal string, the wave speed is the square root of tension over linear density.' },
-  'q-ch5-5': { prompt: 'Which characteristic impedance corresponds to this stretched string?', explanation: 'The characteristic impedance of a string is $Z_c=\\mu V$; substituting $V=\\sqrt{T/\\mu}$ gives $\\sqrt{\\mu T}$.' },
-  'q-ch5-6': { prompt: 'For a standing wave with $|R|<1$, which expression gives the ratio of maximum to minimum amplitude?', explanation: 'The envelopes are $Y_{max}=1+|R|$ and $Y_{min}=1-|R|$; their ratio follows.' },
-  'q-ch5-7': { prompt: 'In the ENSH acoustic answer key, which pressure reflection coefficient is obtained at the damped end?', explanation: 'The dynamic boundary condition gives the ratio of reflected to incident pressure in this form.' }
-}
-
-// English summaries for the 33 lesson cards (titles already carry `en`).
-const EN_SUMMARIES: Record<string, string> = {
-  lagrange: 'Write the Lagrangian as the difference between kinetic energy Ec and potential energy Ep, then apply Lagrange’s equations.',
-  harmonique: 'For a conservative single-degree-of-freedom oscillator, the natural frequency depends on the stiffness and inertia parameters of the system.',
-  'ressort-masse': 'For a mass m connected to a spring of stiffness k, the natural frequency sets the period of free oscillations.',
-  'energie-conservation': 'Without damping or excitation, kinetic and potential energy exchange while their sum remains constant.',
-  'pendule-simple': 'For small amplitudes, sin θ ≈ θ and the simple pendulum reduces to a harmonic oscillator.',
-  'circuit-lc': 'In an ideal LC circuit, the charge q oscillates freely between the capacitor and the inductor.',
-  'ressorts-equivalents': 'Series and parallel spring associations change the equivalent stiffness of the system.',
-  amorti: 'In the underdamped regime, the motion combines exponential decay with pseudo-periodic oscillation.',
-  regimes: 'Comparing δ with ω₀ distinguishes the three damping regimes.',
-  'amortissement-visqueux': 'The viscous friction force is opposite to the velocity and proportional to it.',
-  'pulsation-amortie': 'In the underdamped regime, the oscillation keeps a real frequency below the natural frequency.',
-  'decrement-logarithmique': 'The decrement compares two successive amplitudes of the same sign separated by one pseudo-period.',
-  'facteur-qualite': 'For weak damping, the quality factor increases when dissipation decreases.',
-  'fonction-dissipation': "Rayleigh's function represents half the instantaneous power dissipated by a viscous damper.",
-  forcee: 'In sinusoidal steady state, the amplitude depends on the excitation frequency, damping and natural frequency.',
-  impedance: 'The terminal impedance relates force and velocity at the excitation point.',
-  'regime-permanent': 'After the transient dies out, the sinusoidal response has the excitation frequency and an amplitude set by the impedance.',
-  'phase-forcee': 'The forced response is generally not in phase with the applied force; the phase lag depends on frequency and damping.',
-  'pulsation-resonance': 'For a viscously damped oscillator, the amplitude maximum lies below the natural frequency if damping allows a resonance peak.',
-  'bande-passante': 'At weak damping, the bandwidth around resonance is linked to damping and the quality factor.',
-  'excitation-support': 'An imposed support displacement acts as a generalised force depending on its displacement and velocity.',
-  modes: 'The natural frequencies are determined from the characteristic determinant obtained for two degrees of freedom.',
-  battement: 'Beats appear when two nearby frequencies are superposed.',
-  'coordonnees-couplees': 'A two-degree-of-freedom system requires two independent coordinates and two coupled equations of motion.',
-  'modes-propres': 'Natural frequencies are obtained by setting the dynamic determinant of the undamped system to zero.',
-  'couplage-elastique': 'For two identical masses connected to identical springs and coupled by a central spring, the modes are in phase and out of phase.',
-  'echange-energie': 'In two weakly coupled oscillators with nearby frequencies, energy periodically passes from one oscillator to the other.',
-  corde: 'An incident sinusoidal wave differs from its reflected wave by the propagation direction.',
-  reflexion: 'The reflection coefficient compares incident and reflected amplitudes and depends on the characteristic and terminal impedances.',
-  'ondes-stationnaires': 'Total reflection can produce fixed nodes and antinodes on a string or in a guide.',
-  'corde-impedance': 'The wave speed and characteristic impedance of a stretched string depend on tension T and linear density μ.',
-  'extrema-reflexion': 'The phase of the reflection coefficient determines the positions of the maxima and minima of the resulting amplitude.',
-  'ondes-acoustiques': 'In a tube, pressure and particle velocity have incident and reflected components; their ratio characterises the acoustic impedance.'
-}
-
-for (const question of seedData.questions) {
-  const entry = EN_TRANSLATIONS[question.id]
-  if (entry?.prompt) question.prompt.en = entry.prompt
-  if (entry?.explanation) question.explanation.en = entry.explanation
-  question.choices.forEach((choice, i) => {
-    choice.en = entry?.choices?.[i] ?? choice.fr ?? ''
-  })
-  for (const step of question.steps ?? []) {
-    step.choices.forEach((choice) => { choice.en = choice.en ?? choice.fr ?? '' })
-  }
-}
-for (const chapter of seedData.chapters) {
-  for (const lesson of chapter.lessons) {
-    const en = EN_SUMMARIES[lesson.id]
-    if (en) lesson.summary.en = en
-  }
-}
-

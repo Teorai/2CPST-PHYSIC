@@ -12,10 +12,11 @@ import {
   EmailAuthProvider,
   type User
 } from 'firebase/auth'
-import { collection, deleteDoc, doc, getDoc, getDocs, runTransaction, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDoc, getDocs, increment, onSnapshot, runTransaction, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
 import { auth, firestore } from '../lib/firebase'
 import { isEnshEmail, isValidMatricule, normalizeEmail } from '../utils/identity'
 import { calculateLevelXp } from '../config/xp'
+import { useAppStore } from './useAppStore'
 
 export interface StudentProfile {
   name: string
@@ -200,8 +201,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     await runTransaction(firestore, async (transaction) => {
       const progressRef = doc(firestore, 'progress', uid, 'levels', levelId)
       const publicRef = doc(firestore, 'publicProfiles', uid)
+      const userRef = doc(firestore, 'users', uid)
       const progressSnapshot = await transaction.get(progressRef)
       const publicSnapshot = await transaction.get(publicRef)
+      const userSnapshot = await transaction.get(userRef)
       const previous = progressSnapshot.exists() ? progressSnapshot.data() : null
       const previousStars = Number(previous?.stars ?? 0)
       const safeStars = Math.min(3, Math.max(0, Math.round(stars)))
@@ -210,12 +213,20 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const firstCompletion = !progressSnapshot.exists()
       gained = calculateLevelXp(previousStars, safeStars, firstCompletion)
       const publicData = publicSnapshot.exists() ? publicSnapshot.data() : null
-      const currentXp = Number(publicData?.xp ?? 0)
-      const currentStars = Number(publicData?.totalStars ?? 0)
+      const userData = userSnapshot.exists() ? userSnapshot.data() : null
+      const currentXp = Number(publicData?.xp ?? userData?.xp ?? 0)
+      const currentStars = Number(publicData?.totalStars ?? userData?.stars ?? 0)
       const currentAccuracy = Number(publicData?.accuracy ?? 0)
       const xp = currentXp + gained
       const totalStars = currentStars + Math.max(0, safeStars - previousStars)
       const accuracy = firstCompletion ? safeScore : Math.round((currentAccuracy + safeScore) / 2)
+      transaction.update(userRef, {
+        xp: increment(gained),
+        stars: increment(Math.max(0, safeStars - previousStars)),
+        lessonsCompleted: increment(1),
+        name: profile.name,
+        group: profile.group
+      })
       transaction.set(progressRef, {
         moduleId,
         stars: safeStars,
@@ -261,6 +272,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         opened: true,
         readSeconds: Math.max(0, Math.round(readSeconds)),
         completedAt: serverTimestamp()
+      })
+      transaction.update(doc(firestore, 'users', uid), {
+        xp: increment(gained)
       })
       transaction.set(publicRef, {
         displayName: profile.name,
