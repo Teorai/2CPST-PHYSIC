@@ -5,12 +5,16 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, "Segoe UI", sans-serif;
+  font-family: "DM Sans", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
   color: var(--color-foreground);
   background: var(--color-background);
   color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  --font-sans: "DM Sans", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  --font-heading: "Bricolage Grotesque", "DM Sans", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "DM Sans", "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --bg: var(--color-background);
   --panel: var(--color-card);
   --panel-2: var(--color-muted);
@@ -22,14 +26,15 @@
   --gold: var(--color-accent);
 }
 
-html[lang="ar"] body {
-  font-family: Cairo, "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+html[lang="ar"] body,
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
   line-height: 1.65;
 }
 
 html[lang="fr"] body,
 html[lang="en"] body {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font-sans);
 }
 
 * {
@@ -42,6 +47,8 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background: var(--color-atom-bg);
+  font-family: var(--font-sans);
+  line-height: 1.6;
 }
 
 .atom-backdrop {
@@ -1080,7 +1087,8 @@ button {
 }
 
 .math-text-error {
-  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -2199,8 +2207,9 @@ a:active {
   max-width: 760px;
 }
 
-html[lang="ar"] body {
-  font-family: "Cairo", var(--font-body), sans-serif;
+html[lang="ar"] body,
+html[dir="rtl"] body {
+  font-family: var(--font-arabic);
 }
 
 html[data-theme="light"] {
@@ -3372,7 +3381,8 @@ html[data-theme="light"] .result-symbol {
   border-radius: 8px;
   background: transparent;
   color: var(--color-foreground);
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .admin-field {
@@ -3504,4 +3514,96 @@ html[data-theme="light"] .result-symbol {
   flex-wrap: wrap;
   gap: 8px;
   margin-top: 10px;
+}
+/* Typography system */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.brand,
+.loading-wordmark strong,
+.hero-card h1,
+.section-heading h1,
+.gateway-heading h1,
+.auth-card h1,
+.result-card h1,
+.panel-heading h2,
+.focus-card h2,
+.module-card h2,
+.course-card h2,
+.road-content h2,
+.profile-card h2,
+.settings-card h2,
+.admin-lock h2,
+.admin-card h2,
+.pin-modal h2,
+.quiz-panel h2,
+.study-card h2,
+.vault-empty h2 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-weight: 700;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+}
+
+html[lang="ar"] :is(h1, h2, h3, h4, h5, h6, .brand, .loading-wordmark strong),
+html[dir="rtl"] :is(h1, h2, h3, h4, h5, h6, .brand, .loading-wordmark strong) {
+  font-family: var(--font-arabic);
+  letter-spacing: normal;
+}
+
+.points-pill,
+.mini-profile small,
+.metric-card strong,
+.profile-stats b,
+.module-stats b,
+.leaderboard-head,
+.rank-number,
+.leader-row>strong,
+.leader-name b small,
+.level-stars,
+.road-node,
+.road-meta,
+.road-level-dot,
+.road-level-text small,
+.chapter-status,
+.chapter-row-copy span,
+.eyebrow,
+.nav-caption,
+.breadcrumb,
+.review-tag,
+.review-count,
+.preview-badge,
+.coming-badge,
+.quiz-progress,
+.quiz-timer,
+.focus-time strong,
+.course-bottom>span:first-child,
+.loading-counter,
+.loading-mark,
+.equation-builder-label,
+.equation-chip,
+.formula-block,
+.formula-drawer,
+.result-card p {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+html[lang="ar"] :is(.eyebrow, .nav-caption, .breadcrumb, .review-tag, .preview-badge, .coming-badge, .result-card p, .formula-drawer, .chapter-status, .road-level-text small, .leaderboard-head, .quiz-progress, .focus-time, .chapter-row-copy span),
+html[dir="rtl"] :is(.eyebrow, .nav-caption, .breadcrumb, .review-tag, .preview-badge, .coming-badge, .result-card p, .formula-drawer, .chapter-status, .road-level-text small, .leaderboard-head, .quiz-progress, .focus-time, .chapter-row-copy span) {
+  font-family: var(--font-arabic);
+  font-variant-numeric: tabular-nums;
 }

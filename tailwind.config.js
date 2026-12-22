@@ -29,8 +29,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'Cairo', 'sans-serif'],
-        heading: ['Inter', 'Cairo', 'sans-serif']
+        sans: ['"DM Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        heading: ['"Bricolage Grotesque"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        arabic: ['"IBM Plex Sans Arabic"', '"DM Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace']
       }
     }
   },

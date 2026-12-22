@@ -59,8 +59,10 @@
   --color-light-atom-glow: #1683BD;
   --color-light-atom-warm: #C57666;
   --color-light-atom-violet: #7658B8;
-  --font-heading: "Inter", "Cairo", sans-serif;
-  --font-body: "Inter", "Cairo", sans-serif;
+  --font-heading: "Bricolage Grotesque", "IBM Plex Sans Arabic", sans-serif;
+  --font-body: "DM Sans", "IBM Plex Sans Arabic", sans-serif;
+  --font-arabic: "IBM Plex Sans Arabic", "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 /* === COMPONENTS === */
