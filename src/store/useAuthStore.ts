@@ -78,7 +78,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ isAdmin: token.claims.admin === true })
     const snapshot = await getDoc(doc(firestore, 'users', user.uid))
     set({ profile: snapshot.exists() ? snapshot.data() as StudentProfile : null })
-    if (auth.currentUser?.emailVerified && snapshot.exists()) {
+    if (snapshot.exists()) {
       const profile = snapshot.data() as StudentProfile
       const publicRef = doc(firestore, 'publicProfiles', user.uid)
       const publicSnapshot = await getDoc(publicRef)
@@ -92,19 +92,23 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           levelBadge: 'Bronze',
           moduleId: 'physique_03',
           xpByModule: { physique_03: 0, physique_04: 0 }
-        })
+        }).catch(() => undefined)
       } else {
         await setDoc(publicRef, {
           displayName: profile.name,
           group: profile.group
-        }, { merge: true })
+        }, { merge: true }).catch(() => undefined)
       }
       void get().loadMistakes()
       const queueKey = 'physique-2cps:mistake-queue'
       const queue = JSON.parse(localStorage.getItem(queueKey) ?? '[]') as Array<{ chapterId: string; levelId: string; questionId: string; lastAnswer: unknown; moduleId?: 'physique_03' | 'physique_04' }>
       if (queue.length) {
-        for (const item of queue) await get().logMistake(item)
-        localStorage.removeItem(queueKey)
+        try {
+          for (const item of queue) await get().logMistake(item)
+          localStorage.removeItem(queueKey)
+        } catch {
+          return
+        }
       }
     }
   }),
@@ -142,7 +146,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
           if (lock.exists()) throw new Error('MATRICULE_ALREADY_USED')
           transaction.set(matriculeRef, { uid: user.uid })
         }
-        transaction.set(doc(firestore, 'users', user.uid), profile)
+        transaction.set(doc(firestore, 'users', user.uid), { ...profile, xp: 0, stars: 0, lessonsCompleted: 0 })
       })
       await sendEmailVerification(user)
       set({ loading: false })

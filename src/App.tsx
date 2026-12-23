@@ -326,14 +326,24 @@ function Courses() {
   </>
 }
 
-/** Returns true when the resource file is reachable (HTTP 2xx/3xx). */
+function resourceUrl(fileUrl: string): string {
+  if (/^[a-z][a-z\d+.-]*:/i.test(fileUrl)) return fileUrl
+  const path = fileUrl.startsWith('/') ? fileUrl : `/${fileUrl}`
+  return path.split('/').map((segment) => encodeURIComponent(segment)).join('/')
+}
+
 async function resourceExists(url: string): Promise<boolean> {
   try {
     const res = await fetch(url, { method: 'HEAD', cache: 'no-store' })
-    if (res.ok) return true
+    if (res.ok) {
+      const type = (res.headers.get('content-type') ?? '').toLowerCase()
+      return !type.includes('text/html')
+    }
     if (res.status === 405 || res.status === 403) {
       const get = await fetch(url, { method: 'GET', cache: 'no-store' })
-      return get.ok
+      if (!get.ok) return false
+      const type = (get.headers.get('content-type') ?? '').toLowerCase()
+      return !type.includes('text/html')
     }
     return false
   } catch {
@@ -341,33 +351,50 @@ async function resourceExists(url: string): Promise<boolean> {
   }
 }
 
-/**
- * Opens a resource PDF in a new tab, or shows a clear fallback when the file
- * has not been uploaded yet. `window.open` returns a window even for 404s, so
- * we check availability first instead of relying on the popup result.
- */
-async function openResource(fileUrl: string, language: Language) {
-  const url = encodeURI(fileUrl)
-  const exists = await resourceExists(url)
-  if (exists) {
-    const win = window.open(url, '_blank', 'noopener,noreferrer')
-    if (win) win.opener = null
-    return
-  }
-  // Some static hosts don't support HEAD; try opening directly as a last attempt.
-  const direct = window.open(url, '_blank', 'noopener,noreferrer')
-  if (direct) { direct.opener = null; return }
+function showResourceUnavailable(language: Language) {
+  document.querySelector('.pdf-fallback')?.remove()
   const message = language === 'ar'
-    ? 'هذا الملف غير مرفوع بعد. راجع اسم الملف أو رابط الـ PDF.'
+    ? 'الملف قريباً'
     : language === 'en'
-      ? 'This file has not been uploaded yet. Check the PDF link.'
-      : 'Ce fichier n’est pas encore téléversé. Vérifiez le lien PDF.'
+      ? 'PDF coming soon'
+      : 'Fichier bientôt disponible'
   const modal = document.createElement('div')
   modal.setAttribute('role', 'dialog')
   modal.className = 'pdf-fallback'
-  modal.innerHTML = `<p>${message}</p><button type="button">${language === 'ar' ? 'إغلاق' : language === 'en' ? 'Close' : 'Fermer'}</button>`
-  modal.querySelector('button')?.addEventListener('click', () => modal.remove())
+  const text = document.createElement('p')
+  text.textContent = message
+  const close = document.createElement('button')
+  close.type = 'button'
+  close.textContent = language === 'ar' ? 'إغلاق' : language === 'en' ? 'Close' : 'Fermer'
+  close.addEventListener('click', () => modal.remove())
+  modal.append(text, close)
   document.body.appendChild(modal)
+}
+
+function ResourceAction({ fileUrl, language, className, children }: { fileUrl: string; language: Language; className: string; children: ReactNode }) {
+  const url = resourceUrl(fileUrl)
+  const [available, setAvailable] = useState<boolean | null>(null)
+  useEffect(() => {
+    let cancelled = false
+    void resourceExists(url).then((ok) => { if (!cancelled) setAvailable(ok) })
+    return () => { cancelled = true }
+  }, [url])
+  if (available === false) {
+    return <button type="button" className={className} onClick={() => showResourceUnavailable(language)}>{children}</button>
+  }
+  return <a className={className} href={url} target="_blank" rel="noopener noreferrer" onClick={(event) => {
+    if (available === true) return
+    event.preventDefault()
+    void resourceExists(url).then((ok) => {
+      setAvailable(ok)
+      if (ok) {
+        const win = window.open(url, '_blank', 'noopener,noreferrer')
+        if (win) win.opener = null
+      } else {
+        showResourceUnavailable(language)
+      }
+    })
+  }}>{children}</a>
 }
 
 function CoursesResources({ language }: { language: Language }) {
@@ -387,9 +414,8 @@ function CoursesResources({ language }: { language: Language }) {
     resources: { fr: 'Ressources du module', ar: 'موارد الوحدة', en: 'Module resources' }
   } as const
   const visible = items.filter((item) => filter === 'all' ? true : filter === 'cours' ? item.kind === 'cours' : filter === 'tdtw' ? (item.kind === 'td' || item.kind === 'tw') : (item.kind === 'emd' || item.kind === 'emd_corrige'))
-  const openPdf = (fileUrl: string) => { void openResource(fileUrl, language) }
   return <section className="panel" style={{ marginTop: 24 }}><span className="eyebrow">{localizedText(labels.resources, language)}</span><div className="leaderboard-filters" role="group" aria-label={localizedText(labels.resources, language)} style={{ marginBottom: 16 }}>{(['all', 'cours', 'tdtw', 'emd'] as const).map((key) => <button type="button" key={key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>{localizedText(labels[key], language)}</button>)}</div><div className="resource-list">{visible.map((item) => {
-    return <div className="resource-row" key={item.id}><div style={{ flex: 1, minWidth: 0 }}><b><MathText text={localizedText(item.title, language)} /></b><small>{item.kind.toUpperCase()} · {item.chapterId}</small></div><span className="resource-actions"><button type="button" className="button button-primary" onClick={() => openPdf(item.fileUrl)}>{localizedText({ fr: 'Ouvrir le PDF', ar: 'افتح PDF', en: 'Open PDF' }, language)}</button><button type="button" className="button button-quiet" onClick={() => openPdf(item.fileUrl)}>{localizedText({ fr: 'Voir la fiche', ar: '??? ?????', en: 'View Sheet' }, language)}</button></span></div>
+    return <div className="resource-row" key={item.id}><div style={{ flex: 1, minWidth: 0 }}><b><MathText text={localizedText(item.title, language)} /></b><small>{item.kind.toUpperCase()} · {item.chapterId}</small></div><span className="resource-actions"><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-primary">{localizedText({ fr: 'Ouvrir le PDF', ar: 'افتح PDF', en: 'Open PDF' }, language)}</ResourceAction><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-quiet">{localizedText({ fr: 'Voir la fiche', ar: '??? ?????', en: 'View Sheet' }, language)}</ResourceAction></span></div>
   })}</div></section>
 }
 
@@ -546,12 +572,11 @@ function ChapterStudy() {
           {listed.length === 0 ? <p>{emptyCopy}</p> : (
             <ul className="resource-list">
               {listed.map((item) => {
-                const openPdf = () => { void openResource(item.fileUrl, language) }
                 return (
                   <li key={item.id}>
                     <span className="resource-title"><MathText text={localizedText(item.title, language)} /></span>
                     <small>{item.kind}</small>
-                    <span className="resource-actions"><button type="button" className="button button-primary" onClick={openPdf}>{language === 'ar' ? 'فتح PDF' : language === 'en' ? 'Open PDF' : 'Ouvrir le PDF'}</button><button type="button" className="button button-quiet" onClick={openPdf}>{language === 'ar' ? '??? ?????' : language === 'en' ? 'View Sheet' : 'Voir la fiche'}</button></span>
+                    <span className="resource-actions"><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-primary">{language === 'ar' ? 'فتح PDF' : language === 'en' ? 'Open PDF' : 'Ouvrir le PDF'}</ResourceAction><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-quiet">{language === 'ar' ? '??? ?????' : language === 'en' ? 'View Sheet' : 'Voir la fiche'}</ResourceAction></span>
                   </li>
                 )
               })}
@@ -592,7 +617,9 @@ function Quiz() {
   const language = useAppStore((s) => s.language)
   const moduleId = useAppStore((s) => s.currentModuleId)
   const [searchParams] = useSearchParams()
-  const level = getLevel(useAppStore.getState().learningData!, searchParams.get('level') ?? '') ?? null
+  const levelId = searchParams.get('level') ?? ''
+  const learningData = useAppStore((s) => s.learningData)!
+  const level = useMemo(() => getLevel(learningData, levelId) ?? null, [learningData, levelId])
   const chapterFilter = searchParams.get('chapter')
   const allQuestionsRaw = useAppStore((s) => s.learningData!.questions)
   const allQuestions = useMemo(
@@ -605,9 +632,10 @@ function Quiz() {
   const questions = useMemo(() => scoped.flatMap((item) => item.type === 'multi_step' && item.steps
     ? item.steps.map((step) => ({ ...item, id: `${item.id}#${step.id}`, prompt: step.prompt, choices: step.choices, answer: step.answer, explanation: step.explanation, type: 'choice' as const, steps: undefined }))
     : [item]), [scoped])
-  // Randomize question order and answer options once per session (stable while the session runs).
+  const [attemptId, setAttemptId] = useState(0)
+  const [attemptSeed, setAttemptSeed] = useState(() => Math.random())
   const shuffledQuestions = useMemo(() => {
-    const seed = String(level?.id ?? chapterFilter ?? 'focus') + String(Date.now())
+    const seed = `${level?.id ?? chapterFilter ?? 'focus'}:${attemptId}:${attemptSeed}`
     let s = 0
     for (let i = 0; i < seed.length; i += 1) s = (s * 31 + seed.charCodeAt(i)) >>> 0
     const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 }
@@ -620,7 +648,7 @@ function Quiz() {
       const newAnswer = opts.indexOf(q.choices[q.answer])
       return { ...q, choices: opts, answer: newAnswer }
     })
-  }, [questions, level?.id, chapterFilter])
+  }, [questions, level, chapterFilter, attemptId, attemptSeed])
   const awardPoints = useAppStore((s) => s.awardPoints)
   const [index, setIndex] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
@@ -685,6 +713,21 @@ function Quiz() {
     if (index + 1 >= shuffledQuestions.length) finish()
     else { setIndex(index + 1); setChoice(null); setAnswered(false) }
   }
+  const retry = () => {
+    setAttemptId((n) => n + 1)
+    setAttemptSeed(Math.random())
+    setIndex(0)
+    setChoice(null)
+    setAnswered(false)
+    setScore(0)
+    setFinished(false)
+    setXpGain(0)
+    setEquationResult(null)
+    setChallengeToast('')
+    startedAt.current = Date.now()
+    setRemaining(targetTimeSec)
+    finishedRef.current = false
+  }
   const clock = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`
   if (finished || shuffledQuestions.length === 0) {
     const stars = starsForScore(shuffledQuestions.length ? (score / shuffledQuestions.length) * 100 : 0, elapsedSec, targetTimeSec)
@@ -702,7 +745,7 @@ function Quiz() {
       else await navigator.clipboard?.writeText(challenge)
       setChallengeToast(language === 'ar' ? 'تم نسخ التحدي' : language === 'en' ? 'Challenge copied' : 'Défi copié')
     }
-    return <section className="panel result-card"><div className="result-symbol"><Icon name="star" size={38} /></div><span className="eyebrow">{t.focus}</span><h1>{t.result}</h1><p>{score} / {shuffledQuestions.length} · {xpGain > 0 ? `+${xpGain} XP` : `${score * 10} XP`}</p><div className="result-actions"><Link to={`/m/${useAppStore.getState().currentModuleId}/courses`} className="button button-primary">{t.courses}</Link><button type="button" className="button button-quiet" onClick={() => void share()}>{language === 'ar' ? 'تحدَّ زميلك' : language === 'en' ? 'Challenge a Friend' : 'Défier un camarade'}</button></div>{challengeToast && <div className="challenge-toast" role="status">{challengeToast}</div>}</section>
+    return <section className="panel result-card"><div className="result-symbol"><Icon name="star" size={38} /></div><span className="eyebrow">{t.focus}</span><h1>{t.result}</h1><p>{score} / {shuffledQuestions.length} · {xpGain > 0 ? `+${xpGain} XP` : `${score * 10} XP`}</p><div className="result-actions"><Link to={`/m/${useAppStore.getState().currentModuleId}/courses`} className="button button-primary">{t.courses}</Link><button type="button" className="button button-quiet" onClick={retry}>{language === 'ar' ? 'إعادة المحاولة' : language === 'en' ? 'Retry' : 'Réessayer'}</button><button type="button" className="button button-quiet" onClick={() => void share()}>{language === 'ar' ? 'تحدَّ زميلك' : language === 'en' ? 'Challenge a Friend' : 'Défier un camarade'}</button></div>{challengeToast && <div className="challenge-toast" role="status">{challengeToast}</div>}</section>
   }
   return <><SectionHeading eyebrow="FOCUS MODE · 10 MIN" title={t.focus} subtitle={t.focusSub} />
     <section className="panel quiz-panel"><div className="quiz-toprow"><Link className="button button-quiet" to={`/m/${moduleId}/road`} onClick={(e) => { if ((index > 0 || answered) && !window.confirm(language === 'ar' ? 'الخروج من المستوى؟ سيتم فقدان التقدم الحالي.' : language === 'en' ? 'Leave this level? Current progress will be lost.' : 'Quitter le niveau ? La progression en cours sera perdue.')) e.preventDefault() }}>{language === 'ar' ? 'خروج' : language === 'en' ? 'Exit' : 'Quitter'}</Link><details className="formula-drawer"><summary aria-label="f(x)">f(x)</summary><div>{useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons.filter((l) => l.formula).map((l) => <div key={l.id}><b><MathText text={localizedText(l.title, language)} /></b><MathText text={`\\[${l.formula}\\]`} /></div>)}</div></details></div><div className="quiz-progress"><span>QUESTION {index + 1} / {shuffledQuestions.length}</span><div className="progress-track"><span style={{ width: `${(index / shuffledQuestions.length) * 100}%` }} /></div><span className="quiz-timer"><Icon name="timer" size={14} /> {clock}</span></div>
@@ -725,47 +768,58 @@ function Leaderboard() {
   const [standings, setStandings] = useState<'overall' | 'physique_03' | 'physique_04'>('overall')
   useEffect(() => {
     let cancelled = false
-    const cached = sessionStorage.getItem('leaderboard:top50')
-    const cachedAt = Number(sessionStorage.getItem('leaderboard:top50:at') ?? '0')
-    const useCache = cached && Date.now() - cachedAt < 45_000
     const load = async () => {
       try {
         let entries: Array<{ uid: string; name: string; group: string; points: number; accuracy: number; stars: number; xpByModule: Record<string, number> }> = []
-        if (useCache) {
-          entries = JSON.parse(cached)
-        } else {
-          const snapshot = await getDocs(query(collection(firestore, 'publicProfiles'), orderBy('xp', 'desc'), orderBy('accuracy', 'desc'), limit(50)))
+        const uid = authUser?.uid
+        if (uid) {
+          const snapshot = await getDocs(query(collection(firestore, 'users'), orderBy('xp', 'desc'), limit(50)))
           entries = snapshot.docs.map((item) => {
             const data = item.data()
-            return { uid: item.id, name: String(data.displayName ?? ''), group: String(data.group ?? ''), points: Number(data.xp ?? 0), accuracy: Number(data.accuracy ?? 0), stars: Number(data.totalStars ?? 0), xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? {} }
-          }).filter((entry) => entry.points > 0)
-          if (authUser?.uid) {
-            const own = await getDoc(doc(firestore, 'publicProfiles', authUser.uid))
-            if (own.exists()) {
-              const data = own.data()
-              const current = { uid: own.id, name: String(data.displayName ?? ''), group: String(data.group ?? ''), points: Number(data.xp ?? 0), accuracy: Number(data.accuracy ?? 0), stars: Number(data.totalStars ?? 0), xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? {} }
-              if (current.points > 0 && !entries.some((entry) => entry.uid === current.uid)) entries.push(current)
+            const points = Number(data.xp ?? 0)
+            return {
+              uid: item.id,
+              name: String(data.name ?? data.displayName ?? 'Élève'),
+              group: String(data.group ?? ''),
+              points,
+              accuracy: Number(data.accuracy ?? 0),
+              stars: Number(data.totalStars ?? data.stars ?? 0),
+              xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? { physique_03: points, physique_04: 0 }
             }
+          })
+          const own = await getDoc(doc(firestore, 'users', uid))
+          if (own.exists()) {
+            const data = own.data()
+            const points = Number(data.xp ?? 0)
+            const current = {
+              uid: own.id,
+              name: String(data.name ?? data.displayName ?? 'Élève'),
+              group: String(data.group ?? ''),
+              points,
+              accuracy: Number(data.accuracy ?? 0),
+              stars: Number(data.totalStars ?? data.stars ?? 0),
+              xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? { physique_03: points, physique_04: 0 }
+            }
+            if (!entries.some((entry) => entry.uid === current.uid)) entries.push(current)
           }
           entries.sort((a, b) => b.points - a.points || b.accuracy - a.accuracy)
-          sessionStorage.setItem('leaderboard:top50', JSON.stringify(entries))
-          sessionStorage.setItem('leaderboard:top50:at', String(Date.now()))
         }
         if (!cancelled) setScores(entries)
+      } catch {
+        if (!cancelled) setScores([])
       } finally {
         if (!cancelled) setLoading(false)
       }
     }
-    if (authUser?.emailVerified) void load()
-    else if (!cancelled) setLoading(false)
+    void load()
     return () => { cancelled = true }
-  }, [authUser?.emailVerified, authUser?.uid])
+  }, [authUser?.uid])
   const profile = useAuthStore((s) => s.profile)
   const standingsScores = standings === 'overall'
     ? scores
     : scores.map((entry) => ({ ...entry, points: Number(entry.xpByModule[standings] ?? 0) })).filter((entry) => entry.points > 0)
-  const visible = (filter === 'group' && profile?.group ? standingsScores.filter((entry) => entry.group === profile.group) : standingsScores).sort((a, b) => b.points - a.points || b.stars - a.stars || b.accuracy - a.accuracy)
-  return <><SectionHeading eyebrow="COMMUNAUTÉ" title={t.leaderboardTitle} subtitle={t.leaderboardSub} /><div className="leaderboard-filters"><button type="button" className={standings === 'overall' ? 'active' : ''} onClick={() => setStandings('overall')}>{language === 'ar' ? 'المجموع' : language === 'en' ? 'Overall' : 'Global'}</button><button type="button" className={standings === 'physique_03' ? 'active' : ''} onClick={() => setStandings('physique_03')}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => window.dispatchEvent(new CustomEvent('ensh-toast',{detail:language==='ar'?'متاح في الفصل الثاني':language==='en'?'Available in Semester 2':'Disponible au semestre 2'}))}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div><div className="leaderboard-filters"><button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>{language === 'ar' ? 'كل الدفعة' : language === 'en' ? 'All Cohort' : 'Toute la cohorte'}</button><button type="button" className={filter === 'group' ? 'active' : ''} onClick={() => setFilter('group')}>{language === 'ar' ? 'فوجي' : language === 'en' ? 'By Group' : 'Par groupe'}</button></div><section className="panel leaderboard-panel"><div className="leaderboard-head"><span>{language === 'ar' ? 'المرتبة' : language === 'en' ? 'Rank' : 'Rang'}</span><span>{language === 'ar' ? 'الطالب' : language === 'en' ? 'Student' : 'Élève'}</span><span>XP</span></div>{loading ? <div className="leaderboard-skeleton" aria-label="Loading" /> : !authUser?.emailVerified ? <div className="leaderboard-empty">{language === 'ar' ? 'تحقق من بريد ENSH للظهور في الترتيب.' : language === 'en' ? 'Verify your ENSH email to appear on the leaderboard.' : 'Vérifie ton e-mail ENSH pour apparaître au classement.'}</div> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, i) => <div className={`leader-row ${entry.uid === authUser.uid ? 'my-rank' : ''}`} key={entry.uid}><span className="rank-number">{String(i + 1).padStart(2, '0')}</span><div className="leader-name"><span className="avatar purple">{entry.name.slice(0, 1).toUpperCase()}</span><b>{entry.name}{entry.uid === authUser.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}</b></div><strong>{entry.points} <small>XP</small></strong></div>)}</section></>
+  const visible = [...(filter === 'group' ? (profile?.group ? standingsScores.filter((entry) => entry.group === profile.group) : []) : standingsScores)].sort((a, b) => b.points - a.points || b.stars - a.stars || b.accuracy - a.accuracy)
+  return <><SectionHeading eyebrow="COMMUNAUTÉ" title={t.leaderboardTitle} subtitle={t.leaderboardSub} /><div className="leaderboard-filters"><button type="button" className={standings === 'overall' ? 'active' : ''} onClick={() => setStandings('overall')}>{language === 'ar' ? 'المجموع' : language === 'en' ? 'Overall' : 'Global'}</button><button type="button" className={standings === 'physique_03' ? 'active' : ''} onClick={() => setStandings('physique_03')}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => window.dispatchEvent(new CustomEvent('ensh-toast',{detail:language==='ar'?'متاح في الفصل الثاني':language==='en'?'Available in Semester 2':'Disponible au semestre 2'}))}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div><div className="leaderboard-filters"><button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>{language === 'ar' ? 'كل الدفعة' : language === 'en' ? 'All Cohort' : 'Toute la cohorte'}</button><button type="button" className={filter === 'group' ? 'active' : ''} onClick={() => setFilter('group')}>{language === 'ar' ? 'فوجي' : language === 'en' ? 'By Group' : 'Par groupe'}</button></div><section className="panel leaderboard-panel"><div className="leaderboard-head"><span>{language === 'ar' ? 'المرتبة' : language === 'en' ? 'Rank' : 'Rang'}</span><span>{language === 'ar' ? 'الطالب' : language === 'en' ? 'Student' : 'Élève'}</span><span>XP</span></div>{loading ? <div className="leaderboard-skeleton" aria-label="Loading" /> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, i) => <div className={`leader-row ${entry.uid === authUser?.uid ? 'my-rank' : ''}`} key={entry.uid}><span className="rank-number">{String(i + 1).padStart(2, '0')}</span><div className="leader-name"><span className="avatar purple">{entry.name.slice(0, 1).toUpperCase()}</span><b>{entry.name}{entry.uid === authUser?.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}{entry.group && <small>{entry.group}</small>}</b></div><strong>{entry.points} <small>XP</small></strong></div>)}</section></>
 }
 
 function Profile() {

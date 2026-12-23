@@ -25,7 +25,8 @@ service cloud.firestore {
     }
 
     match /users/{uid} {
-      allow read: if owns(uid);
+      allow get: if owns(uid);
+      allow list: if signedIn();
       allow create, update: if owns(uid)
         && request.auth.token.email is string
         && request.auth.token.email.matches('^[^@]+@ensh[.]dz$')

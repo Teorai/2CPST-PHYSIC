@@ -8,6 +8,9 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg'],
+      workbox: {
+        navigateFallbackDenylist: [/^\/content\//, /\.(?:pdf|jpe?g|png|webp)$/i]
+      },
       manifest: {
         name: 'Physique • 2CPS',
         short_name: 'Physique',
