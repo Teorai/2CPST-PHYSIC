@@ -35,7 +35,7 @@ Use semantic variables rather than raw hex colors in component styles.
 
 ## Typography and direction
 
-- Latin: **Inter**. Arabic: **Cairo**. Local fallbacks remain available when fonts cannot load.
+- Latin headings/display: **Bricolage Grotesque** (tracking `-0.02em`, weights 500/600/700). Latin body/UI: **DM Sans** (weights 400/500/600). Arabic: **IBM Plex Sans Arabic** (weights 400/500/600/700) applied automatically under `html[lang="ar"]` / `html[dir="rtl"]`. Math, XP, ranks, chapter numbers, and formulas: **JetBrains Mono** with `font-variant-numeric: tabular-nums`. Local fallbacks remain available when fonts cannot load.
 - Body text is at least 16px where space allows; metadata stays legible at 10px or above.
 - Preserve `dir="rtl"` and use logical CSS properties for directional layouts.
 

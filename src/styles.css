@@ -124,7 +124,8 @@ body {
 }
 
 button,
-input {
+input,
+textarea {
   font: inherit;
 }
 
@@ -3602,8 +3603,8 @@ html[dir="rtl"] :is(h1, h2, h3, h4, h5, h6, .brand, .loading-wordmark strong) {
   font-variant-numeric: tabular-nums;
 }
 
-html[lang="ar"] :is(.eyebrow, .nav-caption, .breadcrumb, .review-tag, .preview-badge, .coming-badge, .result-card p, .formula-drawer, .chapter-status, .road-level-text small, .leaderboard-head, .quiz-progress, .focus-time, .chapter-row-copy span),
-html[dir="rtl"] :is(.eyebrow, .nav-caption, .breadcrumb, .review-tag, .preview-badge, .coming-badge, .result-card p, .formula-drawer, .chapter-status, .road-level-text small, .leaderboard-head, .quiz-progress, .focus-time, .chapter-row-copy span) {
+html[lang="ar"] :is(.eyebrow, .nav-caption, .breadcrumb, .review-tag, .preview-badge, .coming-badge, .result-card p, .formula-drawer, .chapter-status, .road-level-text small, .leaderboard-head, .quiz-progress, .focus-time, .chapter-row-copy span, .leader-name b small, .course-bottom>span:first-child, .equation-builder-label),
+html[dir="rtl"] :is(.eyebrow, .nav-caption, .breadcrumb, .review-tag, .preview-badge, .coming-badge, .result-card p, .formula-drawer, .chapter-status, .road-level-text small, .leaderboard-head, .quiz-progress, .focus-time, .chapter-row-copy span, .leader-name b small, .course-bottom>span:first-child, .equation-builder-label) {
   font-family: var(--font-arabic);
   font-variant-numeric: tabular-nums;
 }

@@ -36,7 +36,7 @@ const copy = {
     leaderboardTitle: 'Classement', leaderboardSub: 'Les meilleurs scores de la cohorte ENSH.',
     profileTitle: 'Ton profil', name: 'Nom affiché', save: 'Enregistrer', totalPoints: 'Points cumulés',
     adminTitle: 'Espace admin', adminSub: 'Gestion du contenu du module.',
-    all: 'Tous les chapitres', solved: 'Leçon terminée',
+    all: 'Tous les chapitres', solved: 'Leçon terminée', review: 'À retenir',
     answer: 'Valider', next: 'Question suivante', result: 'Résultat', done: 'Terminer le quiz',
     explanation: 'Explication', timer: 'Temps focus', loading: 'Préparation de ton espace…',
     pinLabel: 'Code PIN administrateur', unlock: 'Déverrouiller', close: 'Fermer',
@@ -60,7 +60,7 @@ const copy = {
     leaderboardTitle: 'ترتيب تجريبي', leaderboardSub: 'نتائج افتراضية لعرض تجربة التطبيق.',
     profileTitle: 'ملفك الشخصي', name: 'الاسم الظاهر', save: 'حفظ', totalPoints: 'مجموع النقاط',
     adminTitle: 'مساحة الإدارة', adminSub: 'أدوات محلية لإدارة المحتوى التجريبي.',
-    all: 'كل الفصول', solved: 'تم إكمال الدرس',
+    all: 'كل الفصول', solved: 'تم إكمال الدرس', review: 'مراجعة',
     answer: 'تأكيد', next: 'السؤال التالي', result: 'النتيجة', done: 'إنهاء الاختبار',
     explanation: 'التفسير', timer: 'وقت التركيز', loading: 'جارٍ إعداد مساحتك…',
     pinLabel: 'رمز PIN للمسؤول', unlock: 'فتح القفل', close: 'إغلاق',
@@ -83,7 +83,7 @@ const copy = {
     leaderboardTitle: 'Leaderboard', leaderboardSub: 'Top scores from the ENSH cohort.',
     profileTitle: 'Your profile', name: 'Display name', save: 'Save', totalPoints: 'Total points',
     adminTitle: 'Admin area', adminSub: 'Module content management.',
-    all: 'All chapters', solved: 'Lesson completed',
+    all: 'All chapters', solved: 'Lesson completed', review: 'Review',
     answer: 'Validate', next: 'Next question', result: 'Result', done: 'Finish quiz',
     explanation: 'Explanation', timer: 'Focus time', loading: 'Preparing your space…',
     pinLabel: 'Administrator PIN code', unlock: 'Unlock', close: 'Close',
@@ -322,7 +322,7 @@ function Courses() {
   const chapters = useAppStore((s) => s.learningData!.chapters).filter((chapter) => !chapter.moduleId || chapter.moduleId === moduleId)
   return <><SectionHeading eyebrow="BIBLIOTHÈQUE" title={t.coursesTitle} subtitle={t.coursesSub} />
         <div className="course-grid">{chapters.map((chapter, i) => <Link className="panel course-card course-card-link" to={`/m/${moduleId}/courses/${chapter.id}`} key={chapter.id}><div className="course-card-top"><div className={`chapter-symbol color-${i % 5}`}><Icon name={chapterIcons[i % chapterIcons.length]} size={20} /></div></div><span className="eyebrow">CHAPITRE {String(i + 1).padStart(2, '0')}</span><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="course-bottom"><span>{chapter.lessons.length} {t.lessons.toLowerCase()}</span><span className="round-arrow" aria-hidden="true"><Icon name="arrow" size={15} /></span></div></Link>)}</div>
-    <CoursesResources language={language} moduleId={moduleId} />
+    <CoursesResources language={language} />
   </>
 }
 
@@ -370,7 +370,7 @@ async function openResource(fileUrl: string, language: Language) {
   document.body.appendChild(modal)
 }
 
-function CoursesResources({ language, moduleId }: { language: Language; moduleId: string }) {
+function CoursesResources({ language }: { language: Language }) {
   const [items, setItems] = useState<Array<{ id: string; chapterId: string; kind: string; title: Record<string, string>; fileUrl: string }>>([])
   const [filter, setFilter] = useState<'all' | 'cours' | 'tdtw' | 'emd'>('all')
   useEffect(() => {
@@ -448,7 +448,6 @@ function ChapterStudy() {
   const language = useAppStore((s) => s.language)
   const data = useAppStore((s) => s.learningData)!
   const chapter = data.chapters.find((item) => item.id === chapterId)
-  const t = copy[language]
   const [tab, setTab] = useState<'lesson' | 'formula' | 'td' | 'emd'>('lesson')
   const [resources, setResources] = useState<Array<{ id: string; chapterId: string; kind: string; title: { fr?: string; ar?: string; en?: string }; fileUrl: string }>>([])
   const [studiedActiveSection, setStudiedActiveSection] = useState<string>('concept')

@@ -12,11 +12,10 @@ import {
   EmailAuthProvider,
   type User
 } from 'firebase/auth'
-import { collection, deleteDoc, doc, getDoc, getDocs, increment, onSnapshot, runTransaction, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDoc, getDocs, increment, runTransaction, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
 import { auth, firestore } from '../lib/firebase'
 import { isEnshEmail, isValidMatricule, normalizeEmail } from '../utils/identity'
 import { calculateLevelXp } from '../config/xp'
-import { useAppStore } from './useAppStore'
 
 export interface StudentProfile {
   name: string
