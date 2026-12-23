@@ -1,16 +1,16 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useAppStore } from './store/useAppStore'
 import { parseLearningData } from './utils/content'
 import { getEffectiveBackgroundMode } from './utils/backgroundMode'
-import type { Language, LanguageMap } from './domain/types'
+import type { Language, LanguageMap, Question } from './domain/types'
 import { MathText } from './components/MathText'
 import { localizedText } from './utils/i18n'
 import { useAuthStore } from './store/useAuthStore'
 import { AuthEntry, LoginPage, RegisterPage } from './components/AuthPages'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
+import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore'
 import { firestore } from './lib/firebase'
 import { LoadingSplash } from './components/LoadingSplash'
 import { ModuleGateway } from './components/ModuleGateway'
@@ -20,9 +20,30 @@ import { MistakeVault } from './components/MistakeVault'
 import { buildChallengeCard } from './utils/challengeCard'
 import Diagram, { diagramForLesson } from './components/diagrams'
 import type { DiagramId } from './components/diagrams'
-import { chapterLevels, displayOrder, getLevel, starsForScore } from './utils/levels'
+import { chapterLevels, getLevel, starsForScore } from './utils/levels'
 
 const LiveBackground = lazy(() => import('./components/LiveBackground'))
+
+function shuffleInPlace<T>(items: T[]): T[] {
+  for (let i = items.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[items[i], items[j]] = [items[j], items[i]]
+  }
+  return items
+}
+
+function prepareQuizQuestions(questions: Question[], level: ReturnType<typeof getLevel> | null): Question[] {
+  const selected = shuffleInPlace([...questions])
+  const picked = level ? selected : selected.slice(0, Math.min(12, selected.length))
+  return picked.map((question) => {
+    const choices = shuffleInPlace([...question.choices])
+    return {
+      ...question,
+      choices,
+      answer: choices.indexOf(question.choices[question.answer])
+    }
+  })
+}
 const AtomBackground = lazy(() => import('./components/AtomBackground'))
 
 const copy = {
@@ -615,7 +636,8 @@ function Quiz() {
     if (routeModuleId === 'physique_03' || routeModuleId === 'physique_04') useAppStore.getState().setCurrentModule(routeModuleId)
   }, [routeModuleId])
   const language = useAppStore((s) => s.language)
-  const moduleId = useAppStore((s) => s.currentModuleId)
+  const storedModuleId = useAppStore((s) => s.currentModuleId)
+  const moduleId = routeModuleId === 'physique_03' || routeModuleId === 'physique_04' ? routeModuleId : storedModuleId
   const [searchParams] = useSearchParams()
   const levelId = searchParams.get('level') ?? ''
   const learningData = useAppStore((s) => s.learningData)!
@@ -633,22 +655,13 @@ function Quiz() {
     ? item.steps.map((step) => ({ ...item, id: `${item.id}#${step.id}`, prompt: step.prompt, choices: step.choices, answer: step.answer, explanation: step.explanation, type: 'choice' as const, steps: undefined }))
     : [item]), [scoped])
   const [attemptId, setAttemptId] = useState(0)
-  const [attemptSeed, setAttemptSeed] = useState(() => Math.random())
-  const shuffledQuestions = useMemo(() => {
-    const seed = `${level?.id ?? chapterFilter ?? 'focus'}:${attemptId}:${attemptSeed}`
-    let s = 0
-    for (let i = 0; i < seed.length; i += 1) s = (s * 31 + seed.charCodeAt(i)) >>> 0
-    const rand = () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296 }
-    const arr = [...questions]
-    for (let i = arr.length - 1; i > 0; i -= 1) { const j = Math.floor(rand() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]] }
-    const picked = level ? arr : arr.slice(0, Math.min(12, arr.length))
-    return picked.map((q) => {
-      const opts = [...q.choices]
-      for (let i = opts.length - 1; i > 0; i -= 1) { const j = Math.floor(rand() * (i + 1)); [opts[i], opts[j]] = [opts[j], opts[i]] }
-      const newAnswer = opts.indexOf(q.choices[q.answer])
-      return { ...q, choices: opts, answer: newAnswer }
-    })
-  }, [questions, level, chapterFilter, attemptId, attemptSeed])
+  const [shuffledQuestions, setShuffledQuestions] = useState<Question[]>([])
+  const questionsRef = useRef(questions)
+  const levelRef = useRef(level)
+  const initializedAttemptRef = useRef('')
+  const [initializedSessionKey, setInitializedSessionKey] = useState('')
+  const attemptKey = `${levelId}-${attemptId}`
+  const sessionKey = `${moduleId}:${chapterFilter ?? ''}:${attemptKey}`
   const awardPoints = useAppStore((s) => s.awardPoints)
   const [index, setIndex] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
@@ -665,6 +678,29 @@ function Quiz() {
   const finishRef = useRef<() => void>(() => undefined)
   const t = copy[language]
   const question = shuffledQuestions[index]
+  const targetTimeRef = useRef(targetTimeSec)
+  useLayoutEffect(() => {
+    questionsRef.current = questions
+    levelRef.current = level
+    targetTimeRef.current = targetTimeSec
+  }, [questions, level, targetTimeSec])
+  const initializeAttempt = useCallback((key: string) => {
+    if (initializedAttemptRef.current === key) return
+    initializedAttemptRef.current = key
+    setShuffledQuestions(prepareQuizQuestions(questionsRef.current, levelRef.current))
+    setInitializedSessionKey(key)
+    setIndex(0)
+    setChoice(null)
+    setAnswered(false)
+    setScore(0)
+    setFinished(false)
+    setXpGain(0)
+    setEquationResult(null)
+    setChallengeToast('')
+    startedAt.current = Date.now()
+    setRemaining(targetTimeRef.current)
+    finishedRef.current = false
+  }, [])
   const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt.current) / 1000))
   const logWrongAnswer = (lastAnswer: unknown) => {
     if (!question) return
@@ -693,6 +729,9 @@ function Quiz() {
   }
   finishRef.current = finish
   useEffect(() => {
+    initializeAttempt(sessionKey)
+  }, [initializeAttempt, sessionKey])
+  useEffect(() => {
     let hiddenAt = 0
     const onVis = () => {
       if (document.hidden) hiddenAt = Date.now()
@@ -714,21 +753,12 @@ function Quiz() {
     else { setIndex(index + 1); setChoice(null); setAnswered(false) }
   }
   const retry = () => {
-    setAttemptId((n) => n + 1)
-    setAttemptSeed(Math.random())
-    setIndex(0)
-    setChoice(null)
-    setAnswered(false)
-    setScore(0)
-    setFinished(false)
-    setXpGain(0)
-    setEquationResult(null)
-    setChallengeToast('')
-    startedAt.current = Date.now()
-    setRemaining(targetTimeSec)
-    finishedRef.current = false
+    const nextAttemptId = attemptId + 1
+    initializeAttempt(`${moduleId}:${chapterFilter ?? ''}:${levelId}-${nextAttemptId}`)
+    setAttemptId(nextAttemptId)
   }
   const clock = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`
+  if (initializedSessionKey !== sessionKey) return null
   if (finished || shuffledQuestions.length === 0) {
     const stars = starsForScore(shuffledQuestions.length ? (score / shuffledQuestions.length) * 100 : 0, elapsedSec, targetTimeSec)
     const challenge = buildChallengeCard({
@@ -751,7 +781,7 @@ function Quiz() {
     <section className="panel quiz-panel"><div className="quiz-toprow"><Link className="button button-quiet" to={`/m/${moduleId}/road`} onClick={(e) => { if ((index > 0 || answered) && !window.confirm(language === 'ar' ? 'الخروج من المستوى؟ سيتم فقدان التقدم الحالي.' : language === 'en' ? 'Leave this level? Current progress will be lost.' : 'Quitter le niveau ? La progression en cours sera perdue.')) e.preventDefault() }}>{language === 'ar' ? 'خروج' : language === 'en' ? 'Exit' : 'Quitter'}</Link><details className="formula-drawer"><summary aria-label="f(x)">f(x)</summary><div>{useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons.filter((l) => l.formula).map((l) => <div key={l.id}><b><MathText text={localizedText(l.title, language)} /></b><MathText text={`\\[${l.formula}\\]`} /></div>)}</div></details></div><div className="quiz-progress"><span>QUESTION {index + 1} / {shuffledQuestions.length}</span><div className="progress-track"><span style={{ width: `${(index / shuffledQuestions.length) * 100}%` }} /></div><span className="quiz-timer"><Icon name="timer" size={14} /> {clock}</span></div>
       <div className="quiz-chapter">{localizedText(useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.title, language)}</div>
       <Diagram id={(question.diagramId as DiagramId | undefined) ?? diagramForLesson(useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons[0]?.id ?? '', question.chapterId)} language={language} />
-      <h2><MathText text={localizedText(question.prompt, language)} /></h2>{question.type === 'equation_builder' ? <EquationBuilder language={language} chips={[...(question.chipPool ?? []), ...(question.distractors ?? [])]} acceptedAnswers={question.acceptedAnswers ?? []} disabled={answered} onValidate={(result) => { setEquationResult(result); setAnswered(true); setChoice(result.correct ? question.answer : -1); if (result.correct) { setScore(score + 1); graduate() } else logWrongAnswer(result.extra) }} /> : <div className="choice-list">{displayOrder(question.id, question.choices.length).map((origIdx, displayIdx) => { const item = question.choices[origIdx]; return <button disabled={answered} key={`${question.id}-${origIdx}`} onClick={() => setChoice(origIdx)} className={`choice ${choice === origIdx ? 'selected' : ''} ${answered && origIdx === question.answer ? 'correct' : ''} ${answered && choice === origIdx && origIdx !== question.answer ? 'incorrect' : ''}`}><span className="choice-letter">{String.fromCharCode(65 + displayIdx)}</span><span className="choice-content"><MathText text={localizedText(item, language)} displayStyle /></span></button> })}</div>}
+      <h2><MathText text={localizedText(question.prompt, language)} /></h2>{question.type === 'equation_builder' ? <EquationBuilder language={language} chips={[...(question.chipPool ?? []), ...(question.distractors ?? [])]} acceptedAnswers={question.acceptedAnswers ?? []} disabled={answered} onValidate={(result) => { setEquationResult(result); setAnswered(true); setChoice(result.correct ? question.answer : -1); if (result.correct) { setScore(score + 1); graduate() } else logWrongAnswer(result.extra) }} /> : <div className="choice-list">{question.choices.map((item, displayIdx) => { const origIdx = displayIdx; return <button disabled={answered} key={`${question.id}-${origIdx}`} onClick={() => setChoice(origIdx)} className={`choice ${choice === origIdx ? 'selected' : ''} ${answered && origIdx === question.answer ? 'correct' : ''} ${answered && choice === origIdx && origIdx !== question.answer ? 'incorrect' : ''}`}><span className="choice-letter">{String.fromCharCode(65 + displayIdx)}</span><span className="choice-content"><MathText text={localizedText(item, language)} displayStyle /></span></button> })}</div>}
       {answered && <div className="answer-explanation"><b>{t.explanation}</b>{equationResult && !equationResult.correct && <p>{language === 'ar' ? 'حدود ناقصة أو زائدة: راجع المعاملات والإشارات.' : language === 'en' ? 'Missing or extra terms: check coefficients and signs.' : 'Termes manquants ou supplémentaires : vérifiez les coefficients et les signes.'}</p>}<p><MathText text={localizedText(question.explanation, language)} /></p></div>}
       <div className="quiz-actions">{!answered ? (question.type === 'equation_builder' ? null : <button className="button button-primary" disabled={choice === null} onClick={() => { if (choice !== null) { setAnswered(true); if (choice === question.answer) { setScore(score + 1); graduate() } else logWrongAnswer(choice) } }}>{t.answer}</button>) : <button className="button button-primary" onClick={() => { setEquationResult(null); next() }}>{index + 1 === shuffledQuestions.length ? t.done : t.next}<Icon name="arrow" size={15} /></button>}</div>
     </section>
@@ -762,64 +792,92 @@ function Leaderboard() {
   const t = copy[useAppStore((s) => s.language)]
   const language = useAppStore((s) => s.language)
   const authUser = useAuthStore((s) => s.user)
+  const authLoading = useAuthStore((s) => s.loading)
+  const profile = useAuthStore((s) => s.profile)
   const [scores, setScores] = useState<Array<{ uid: string; name: string; group: string; points: number; accuracy: number; stars: number; xpByModule: Record<string, number> }>>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const [filter, setFilter] = useState<'all' | 'group'>('all')
+  const [selectedGroup, setSelectedGroup] = useState(profile?.group ?? 'Groupe 01')
   const [standings, setStandings] = useState<'overall' | 'physique_03' | 'physique_04'>('overall')
+  const authUid = authUser?.uid
   useEffect(() => {
+    if (authLoading) return
     let cancelled = false
+    if (!authUid) {
+      setScores([])
+      setError('')
+      setLoading(false)
+      return
+    }
+    setLoading(true)
+    setError('')
     const load = async () => {
       try {
-        let entries: Array<{ uid: string; name: string; group: string; points: number; accuracy: number; stars: number; xpByModule: Record<string, number> }> = []
-        const uid = authUser?.uid
-        if (uid) {
-          const snapshot = await getDocs(query(collection(firestore, 'users'), orderBy('xp', 'desc'), limit(50)))
-          entries = snapshot.docs.map((item) => {
-            const data = item.data()
-            const points = Number(data.xp ?? 0)
-            return {
-              uid: item.id,
-              name: String(data.name ?? data.displayName ?? 'Élève'),
-              group: String(data.group ?? ''),
-              points,
-              accuracy: Number(data.accuracy ?? 0),
-              stars: Number(data.totalStars ?? data.stars ?? 0),
-              xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? { physique_03: points, physique_04: 0 }
-            }
-          })
-          const own = await getDoc(doc(firestore, 'users', uid))
-          if (own.exists()) {
-            const data = own.data()
-            const points = Number(data.xp ?? 0)
-            const current = {
-              uid: own.id,
-              name: String(data.name ?? data.displayName ?? 'Élève'),
-              group: String(data.group ?? ''),
-              points,
-              accuracy: Number(data.accuracy ?? 0),
-              stars: Number(data.totalStars ?? data.stars ?? 0),
-              xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? { physique_03: points, physique_04: 0 }
-            }
-            if (!entries.some((entry) => entry.uid === current.uid)) entries.push(current)
+        const snapshot = await getDocs(query(collection(firestore, 'users'), orderBy('xp', 'desc'), limit(50)))
+        const entries = snapshot.docs.map((item) => {
+          const data = item.data()
+          const points = Number(data.xp ?? 0)
+          return {
+            uid: item.id,
+            name: String(data.name ?? data.displayName ?? 'Élève'),
+            group: String(data.group ?? ''),
+            points,
+            accuracy: Number(data.accuracy ?? 0),
+            stars: Number(data.stars ?? 0),
+            xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? { physique_03: points, physique_04: 0 }
           }
-          entries.sort((a, b) => b.points - a.points || b.accuracy - a.accuracy)
-        }
+        })
         if (!cancelled) setScores(entries)
-      } catch {
-        if (!cancelled) setScores([])
+      } catch (loadError) {
+        console.error('Failed to load leaderboard:', loadError)
+        if (!cancelled) {
+          setScores([])
+          setError(language === 'ar' ? 'تعذر تحميل الترتيب. حاول مرة أخرى.' : language === 'en' ? 'Unable to load rankings. Please try again.' : 'Impossible de charger le classement. Réessayez.')
+        }
       } finally {
         if (!cancelled) setLoading(false)
       }
     }
     void load()
     return () => { cancelled = true }
-  }, [authUser?.uid])
-  const profile = useAuthStore((s) => s.profile)
+  }, [authUid, authLoading, language])
+  useEffect(() => {
+    if (profile?.group) setSelectedGroup(profile.group)
+  }, [profile?.group])
   const standingsScores = standings === 'overall'
     ? scores
     : scores.map((entry) => ({ ...entry, points: Number(entry.xpByModule[standings] ?? 0) })).filter((entry) => entry.points > 0)
-  const visible = [...(filter === 'group' ? (profile?.group ? standingsScores.filter((entry) => entry.group === profile.group) : []) : standingsScores)].sort((a, b) => b.points - a.points || b.stars - a.stars || b.accuracy - a.accuracy)
-  return <><SectionHeading eyebrow="COMMUNAUTÉ" title={t.leaderboardTitle} subtitle={t.leaderboardSub} /><div className="leaderboard-filters"><button type="button" className={standings === 'overall' ? 'active' : ''} onClick={() => setStandings('overall')}>{language === 'ar' ? 'المجموع' : language === 'en' ? 'Overall' : 'Global'}</button><button type="button" className={standings === 'physique_03' ? 'active' : ''} onClick={() => setStandings('physique_03')}>Physique 03</button><button type="button" disabled aria-disabled="true" onClick={() => window.dispatchEvent(new CustomEvent('ensh-toast',{detail:language==='ar'?'متاح في الفصل الثاني':language==='en'?'Available in Semester 2':'Disponible au semestre 2'}))}>Physique 04 · {language==='ar'?'قريباً':language==='en'?'Coming soon':'Bientôt disponible'}</button></div><div className="leaderboard-filters"><button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>{language === 'ar' ? 'كل الدفعة' : language === 'en' ? 'All Cohort' : 'Toute la cohorte'}</button><button type="button" className={filter === 'group' ? 'active' : ''} onClick={() => setFilter('group')}>{language === 'ar' ? 'فوجي' : language === 'en' ? 'By Group' : 'Par groupe'}</button></div><section className="panel leaderboard-panel"><div className="leaderboard-head"><span>{language === 'ar' ? 'المرتبة' : language === 'en' ? 'Rank' : 'Rang'}</span><span>{language === 'ar' ? 'الطالب' : language === 'en' ? 'Student' : 'Élève'}</span><span>XP</span></div>{loading ? <div className="leaderboard-skeleton" aria-label="Loading" /> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, i) => <div className={`leader-row ${entry.uid === authUser?.uid ? 'my-rank' : ''}`} key={entry.uid}><span className="rank-number">{String(i + 1).padStart(2, '0')}</span><div className="leader-name"><span className="avatar purple">{entry.name.slice(0, 1).toUpperCase()}</span><b>{entry.name}{entry.uid === authUser?.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}{entry.group && <small>{entry.group}</small>}</b></div><strong>{entry.points} <small>XP</small></strong></div>)}</section></>
+  const visible = [...(filter === 'group' ? standingsScores.filter((entry) => entry.group === selectedGroup) : standingsScores)].sort((a, b) => b.points - a.points || b.stars - a.stars || b.accuracy - a.accuracy)
+  const groups = Array.from({ length: 8 }, (_, index) => `Groupe ${String(index + 1).padStart(2, '0')}`)
+  return <section className="leaderboard-shell relative z-10 bg-[#070d19]/80 backdrop-blur-md border border-white/10 rounded-2xl p-5 md:p-6">
+    <SectionHeading eyebrow="COMMUNAUTÉ" title={t.leaderboardTitle} subtitle={t.leaderboardSub} />
+    <div className="leaderboard-toolbar">
+      <div className="leaderboard-filters leaderboard-category-filters" role="group" aria-label={language === 'ar' ? 'المادة' : language === 'en' ? 'Subject' : 'Matière'}>
+        <button type="button" className={standings === 'overall' ? 'active' : ''} onClick={() => setStandings('overall')}>{language === 'ar' ? 'المجموع' : language === 'en' ? 'Overall' : 'Global'}</button>
+        <button type="button" className={standings === 'physique_03' ? 'active' : ''} onClick={() => setStandings('physique_03')}>Physique 03</button>
+        <button type="button" disabled aria-disabled="true">{language === 'ar' ? 'فيزياء 04 · قريباً' : language === 'en' ? 'Physique 04 · Coming soon' : 'Physique 04 · Bientôt'}</button>
+      </div>
+      <div className="leaderboard-group-controls">
+        <div className="leaderboard-filters leaderboard-cohort-filters" role="group" aria-label={language === 'ar' ? 'المجموعة' : language === 'en' ? 'Cohort' : 'Cohorte'}>
+          <button type="button" className={filter === 'all' ? 'active' : ''} onClick={() => setFilter('all')}>{language === 'ar' ? 'كل الدفعة' : language === 'en' ? 'All Cohort' : 'Toute la cohorte'}</button>
+          <button type="button" className={filter === 'group' ? 'active' : ''} onClick={() => setFilter('group')}>{language === 'ar' ? 'فوجي' : language === 'en' ? 'By Group' : 'Par groupe'}</button>
+        </div>
+        {filter === 'group' && <select aria-label={language === 'ar' ? 'اختر المجموعة' : language === 'en' ? 'Select group' : 'Choisir un groupe'} value={selectedGroup} onChange={(event) => setSelectedGroup(event.target.value)}>
+          {groups.map((group) => <option key={group} value={group}>{group}</option>)}
+        </select>}
+      </div>
+    </div>
+    <section className="leaderboard-panel">
+      <div className="leaderboard-head"><span>{language === 'ar' ? 'المرتبة' : language === 'en' ? 'Rank' : 'Rang'}</span><span>{language === 'ar' ? 'الطالب' : language === 'en' ? 'Name' : 'Nom'}</span><span>{language === 'ar' ? 'المجموعة' : language === 'en' ? 'Group' : 'Groupe'}</span><span>XP</span></div>
+      {loading ? <div className="leaderboard-skeleton" aria-label="Loading" /> : error ? <div className="leaderboard-empty" role="alert">{error}</div> : !authUser ? <div className="leaderboard-empty">{language === 'ar' ? 'سجّل الدخول لعرض الترتيب.' : language === 'en' ? 'Sign in to view the leaderboard.' : 'Connectez-vous pour voir le classement.'}</div> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, index) => <div className={`leader-row ${entry.uid === authUser.uid ? 'my-rank' : ''}`} key={entry.uid}>
+        <span className="rank-number">{String(index + 1).padStart(2, '0')}</span>
+        <div className="leader-name"><span className="avatar purple">{entry.name.slice(0, 1).toUpperCase()}</span><b>{entry.name}{entry.uid === authUser.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}</b></div>
+        <span className="leader-group">{entry.group || '—'}</span>
+        <strong>{entry.points} <small>XP</small></strong>
+      </div>)}
+    </section>
+  </section>
 }
 
 function Profile() {
