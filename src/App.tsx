@@ -10,13 +10,12 @@ import { MathText } from './components/MathText'
 import { localizedText } from './utils/i18n'
 import { useAuthStore } from './store/useAuthStore'
 import { AuthEntry, LoginPage, RegisterPage } from './components/AuthPages'
-import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
 import { firestore } from './lib/firebase'
 import { LoadingSplash } from './components/LoadingSplash'
 import { ModuleGateway } from './components/ModuleGateway'
 import { getModule } from './modules/modules'
 import { EquationBuilder } from './components/EquationBuilder'
-import { MistakeVault } from './components/MistakeVault'
 import { buildChallengeCard } from './utils/challengeCard'
 import Diagram, { diagramForLesson } from './components/diagrams'
 import type { DiagramId } from './components/diagrams'
@@ -68,8 +67,23 @@ const copy = {
     switchToDark: 'Passer au thème sombre', background: 'Fond animé', full: 'Complet',
     calm: 'Calme', off: 'Désactivé', backgroundHint: 'Le mode calme est activé automatiquement pendant le quiz.',
     preferences: 'Préférences', settingsIntro: 'Tes préférences sont enregistrées sur cet appareil.',
-    languageName: 'Langue / اللغة', change: 'Modifier',
-    login: 'Connexion', vault: 'Banque d’erreurs'
+    languageName: 'Langue', change: 'Modifier', brandTagline: 'Espace d’étude',
+    breadcrumb: 'ESPACE D’APPRENTISSAGE', navCaption: 'ESPACE ÉLÈVE', offline: 'Mode hors ligne actif',
+    roadEyebrow: 'PARCOURS', chapterLabel: 'CHAPITRE', stageLabel: 'ÉTAPE',
+    courseEyebrow: 'BIBLIOTHÈQUE', profileEyebrow: 'ESPACE PERSONNEL', student: 'ÉLÈVE',
+    community: 'COMMUNAUTÉ', formulaReference: 'RELATION À TITRE ILLUSTRATIF',
+    lessonCaveat: 'La lecture est déclarative et ne prouve pas la compréhension.',
+    question: 'QUESTION', focusEyebrow: 'MODE FOCUS · 10 MIN', exit: 'Quitter',
+    exitConfirm: 'Quitter le niveau ? La progression en cours sera perdue.',
+    retry: 'Réessayer', challengeFriend: 'Défier un camarade', challengeCopied: 'Défi copié',
+    xpWriteError: 'La progression est enregistrée localement, mais la synchronisation XP a échoué.',
+    required: 'requis',
+    currentPassword: 'Mot de passe actuel', newPassword: 'Nouveau mot de passe',
+    changePassword: 'Changer le mot de passe', updated: 'Modifié',
+    reauth: 'Réauthentification requise', logout: 'Déconnexion',
+    deleteAccount: 'Supprimer le compte et les données', accountDeleted: 'Compte supprimé',
+    passwordRequired: 'Mot de passe requis', threeLanguages: '3 langues',
+    login: 'Connexion'
   },
   ar: {
     home: 'الرئيسية', road: 'الخريطة', courses: 'الدروس', quiz: 'اختبار التركيز', leaderboard: 'المتصدرين',
@@ -78,7 +92,7 @@ const copy = {
     focus: 'جلسة تركيز', focusSub: 'سؤال واحد في كل مرة، دون ضغط.', start: 'ابدأ الاختبار',
     roadTitle: 'طريقك نحو الإتقان', roadSub: 'تقدم بالسرعة التي تناسبك، خطوة بعد خطوة.',
     coursesTitle: 'استكشف الدروس', coursesSub: 'مراجع للتعلم، اعتمد عليها مع مصادر المقرر الرسمية.',
-    leaderboardTitle: 'ترتيب تجريبي', leaderboardSub: 'نتائج افتراضية لعرض تجربة التطبيق.',
+    leaderboardTitle: 'لوحة المتصدرين', leaderboardSub: 'أفضل النتائج في دفعة المدرسة.',
     profileTitle: 'ملفك الشخصي', name: 'الاسم الظاهر', save: 'حفظ', totalPoints: 'مجموع النقاط',
     adminTitle: 'مساحة الإدارة', adminSub: 'أدوات محلية لإدارة المحتوى التجريبي.',
     all: 'كل الفصول', solved: 'تم إكمال الدرس', review: 'مراجعة',
@@ -92,7 +106,23 @@ const copy = {
     switchToDark: 'التبديل إلى المظهر الداكن', background: 'حركة الخلفية', full: 'كامل',
     calm: 'هادئ', off: 'إيقاف', backgroundHint: 'يتم تفعيل الوضع الهادئ تلقائيًا أثناء الاختبار.',
     preferences: 'التفضيلات', settingsIntro: 'تُحفظ تفضيلاتك على هذا الجهاز.',
-    languageName: 'اللغة / Langue', change: 'تغيير', login: 'تسجيل الدخول', vault: 'بنك أخطائي'
+    languageName: 'اللغة', change: 'تغيير', brandTagline: 'مساحة الدراسة',
+    breadcrumb: 'مساحة التعلم', navCaption: 'مساحة الطالب', offline: 'وضع العمل دون اتصال نشط',
+    roadEyebrow: 'المسار', chapterLabel: 'الفصل', stageLabel: 'المرحلة',
+    courseEyebrow: 'المكتبة', profileEyebrow: 'المساحة الشخصية', student: 'طالب',
+    community: 'المجتمع', formulaReference: 'علاقة توضيحية',
+    lessonCaveat: 'القراءة إقرار ذاتي ولا تثبت الفهم.',
+    question: 'السؤال', focusEyebrow: 'وضع التركيز · 10 دقائق', exit: 'خروج',
+    exitConfirm: 'هل تريد مغادرة المستوى؟ سيُفقد التقدم الحالي.',
+    retry: 'إعادة المحاولة', challengeFriend: 'تحدَّ زميلًا', challengeCopied: 'تم نسخ التحدي',
+    xpWriteError: 'تم حفظ التقدم محليًا، لكن تعذرت مزامنة نقاط XP.',
+    required: 'مطلوب',
+    currentPassword: 'كلمة المرور الحالية', newPassword: 'كلمة مرور جديدة',
+    changePassword: 'تغيير كلمة المرور', updated: 'تم التحديث',
+    reauth: 'إعادة المصادقة مطلوبة', logout: 'تسجيل الخروج',
+    deleteAccount: 'حذف الحساب والبيانات', accountDeleted: 'تم حذف الحساب',
+    passwordRequired: 'كلمة المرور مطلوبة', threeLanguages: '3 لغات',
+    login: 'تسجيل الدخول'
   },
   en: {
     home: 'Home', road: 'Road', courses: 'Courses', quiz: 'Focus Quiz', leaderboard: 'Leaderboard',
@@ -115,7 +145,23 @@ const copy = {
     switchToDark: 'Switch to dark theme', background: 'Animated background', full: 'Full',
     calm: 'Calm', off: 'Off', backgroundHint: 'Calm mode is activated automatically during quizzes.',
     preferences: 'Preferences', settingsIntro: 'Your preferences are saved on this device.',
-    languageName: 'Language', change: 'Change', login: 'Sign in', vault: 'Mistake Vault'
+    languageName: 'Language', change: 'Change', brandTagline: 'Study space',
+    breadcrumb: 'LEARNING SPACE', navCaption: 'STUDENT SPACE', offline: 'Offline mode active',
+    roadEyebrow: 'ROAD', chapterLabel: 'CHAPTER', stageLabel: 'STAGE',
+    courseEyebrow: 'LIBRARY', profileEyebrow: 'PERSONAL SPACE', student: 'STUDENT',
+    community: 'COMMUNITY', formulaReference: 'ILLUSTRATIVE RELATION',
+    lessonCaveat: 'Reading is self-reported and does not prove understanding.',
+    question: 'QUESTION', focusEyebrow: 'FOCUS MODE · 10 MIN', exit: 'Exit',
+    exitConfirm: 'Leave this level? Your current progress will be lost.',
+    retry: 'Retry', challengeFriend: 'Challenge a friend', challengeCopied: 'Challenge copied',
+    xpWriteError: 'Progress was saved locally, but XP synchronization failed.',
+    required: 'required',
+    currentPassword: 'Current password', newPassword: 'New password',
+    changePassword: 'Change password', updated: 'Updated',
+    reauth: 'Re-authentication required', logout: 'Sign out',
+    deleteAccount: 'Delete account and data', accountDeleted: 'Account deleted',
+    passwordRequired: 'Password required', threeLanguages: '3 languages',
+    login: 'Sign in'
   }
 } satisfies Record<Language, Record<string, string>>
 
@@ -216,7 +262,6 @@ function App() {
             <Route path="/courses" element={<ModuleRedirect suffix="/courses" />} />
             <Route path="/quiz" element={<ModuleRedirect suffix="/quiz" />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
-            <Route path="/vault" element={<MistakeVault />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/admin" element={<Admin />} />
             <Route path="/lesson/:chapterId/:lessonId" element={<LessonPage />} />
@@ -260,12 +305,12 @@ function Sidebar() {
   const profile = useAuthStore((s) => s.profile)
   const appDisplayName = useAppStore((s) => s.displayName)
   const primary: Array<[string, IconName, string]> = [[`/m/${moduleId}/road`, 'road', t.road], [`/m/${moduleId}/courses`, 'book', t.courses], ['/leaderboard', 'chart', t.leaderboard], ['/profile', 'user', t.profile]]
-  const secondary: Array<[string, IconName, string]> = [['/gateway', 'atom', t.home], [`/m/${moduleId}/quiz`, 'quiz', t.quiz], ['/vault', 'info', t.vault], ['/admin', 'settings', t.admin]]
+  const secondary: Array<[string, IconName, string]> = [['/gateway', 'atom', t.home], [`/m/${moduleId}/quiz`, 'quiz', t.quiz], ['/admin', 'settings', t.admin]]
   return <aside className="sidebar">
-    <Link to="/" className="brand"><span className="brand-mark"><Icon name="atom" size={22} /></span><span>Physique <small>2CPS • espace d’étude</small></span></Link>
-    <div className="nav-caption">ESPACE ÉLÈVE</div>
+    <Link to="/" className="brand"><span className="brand-mark"><Icon name="atom" size={22} /></span><span>Physique <small>2CPS · {t.brandTagline}</small></span></Link>
+    <div className="nav-caption">{t.navCaption}</div>
     <nav>{primary.map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => `nav-link nav-primary ${isActive ? 'active' : ''}`}><span className="nav-icon"><Icon name={icon} size={18} /></span>{label}</NavLink>)}{secondary.map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => `nav-link nav-secondary ${isActive ? 'active' : ''}`}><span className="nav-icon"><Icon name={icon} size={18} /></span>{label}</NavLink>)}</nav>
-    <div className="sidebar-bottom"><div className="mini-profile"><div className="avatar"><Icon name="star" size={15} /></div><div><b>{profile?.name || authUser?.displayName || appDisplayName}</b><small>{points} XP</small></div></div><div className="sync-state"><span className="status-dot" /> Mode hors ligne actif</div></div>
+    <div className="sidebar-bottom"><div className="mini-profile"><div className="avatar"><Icon name="star" size={15} /></div><div><b>{profile?.name || authUser?.displayName || appDisplayName}</b><small>{points} XP</small></div></div><div className="sync-state"><span className="status-dot" /> {t.offline}</div></div>
   </aside>
 }
 
@@ -279,7 +324,7 @@ function Topbar() {
   const setBackgroundMode = useAppStore((s) => s.setBackgroundMode)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const t = copy[language]
-  return <header className="topbar"><div className="breadcrumb">ESPACE D’APPRENTISSAGE <span>/</span> <b>{t.overview}</b></div><div className="top-actions"><span className="points-pill"><Icon name="star" size={14} /> {points} XP</span><div className="display-settings"><button className="display-settings-toggle" type="button" onClick={() => setSettingsOpen(!settingsOpen)} aria-label={t.displaySettings} aria-expanded={settingsOpen} aria-controls="display-settings-panel"><Icon name="settings" size={18} /></button>{settingsOpen && <div className="display-settings-panel" id="display-settings-panel" role="group" aria-label={t.displaySettings}><div className="setting-row"><span>{t.theme}</span><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? t.dark : t.light}</button></div><label htmlFor="background-mode">{t.background}</label><select id="background-mode" value={backgroundMode} onChange={(event) => { const mode = event.target.value; if (mode === 'full' || mode === 'calm' || mode === 'off') setBackgroundMode(mode) }}><option value="full">{t.full}</option><option value="calm">{t.calm}</option><option value="off">{t.off}</option></select></div>}</div><div className="language-menu" role="group" aria-label={t.languageName}>{(['ar', 'fr', 'en'] as const).map((item) => <button key={item} type="button" className={language === item ? 'active' : ''} onClick={() => setLanguage(item)} lang={item} aria-pressed={language === item}>{item.toUpperCase()}</button>)}</div><Link className="avatar top-avatar" to="/profile" aria-label={t.profile}><Icon name="star" size={15} /></Link></div></header>
+  return <header className="topbar"><div className="breadcrumb">{t.breadcrumb} <span>/</span> <b>{t.overview}</b></div><div className="top-actions"><span className="points-pill"><Icon name="star" size={14} /> {points} XP</span><div className="display-settings"><button className="display-settings-toggle" type="button" onClick={() => setSettingsOpen(!settingsOpen)} aria-label={t.displaySettings} aria-expanded={settingsOpen} aria-controls="display-settings-panel"><Icon name="settings" size={18} /></button>{settingsOpen && <div className="display-settings-panel" id="display-settings-panel" role="group" aria-label={t.displaySettings}><div className="setting-row"><span>{t.theme}</span><button className="theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? t.dark : t.light}</button></div><label htmlFor="background-mode">{t.background}</label><select id="background-mode" value={backgroundMode} onChange={(event) => { const mode = event.target.value; if (mode === 'full' || mode === 'calm' || mode === 'off') setBackgroundMode(mode) }}><option value="full">{t.full}</option><option value="calm">{t.calm}</option><option value="off">{t.off}</option></select></div>}</div><div className="language-menu" role="group" aria-label={t.languageName}>{(['ar', 'fr', 'en'] as const).map((item) => <button key={item} type="button" className={language === item ? 'active' : ''} onClick={() => setLanguage(item)} lang={item} aria-pressed={language === item}>{item.toUpperCase()}</button>)}</div><Link className="avatar top-avatar" to="/profile" aria-label={t.profile}><Icon name="star" size={15} /></Link></div></header>
 }
 
 function SectionHeading({ title, subtitle, eyebrow }: { title: string; subtitle?: string; eyebrow?: string }) {
@@ -296,16 +341,29 @@ function Road() {
   const t = copy[language]
   const data = useAppStore((s) => s.learningData)!
   const completed = useAppStore((s) => s.completedLessons)
+  const authUid = useAuthStore((s) => s.user?.uid)
   const moduleId = useAppStore((s) => s.currentModuleId)
+  useEffect(() => {
+    if (!authUid) return
+    let cancelled = false
+    void getDoc(doc(firestore, 'users', authUid)).then((snapshot) => {
+      if (cancelled || !snapshot.exists()) return
+      const savedStars = snapshot.data().starsByLevel
+      if (savedStars && typeof savedStars === 'object') {
+        useAppStore.getState().hydrateLevelStars(savedStars as Record<string, number>)
+      }
+    }).catch((error: unknown) => console.error('Failed to load saved Road stars:', error))
+    return () => { cancelled = true }
+  }, [authUid])
   const chapters = data.chapters.filter((chapter) => !chapter.moduleId || chapter.moduleId === moduleId)
-  return <><SectionHeading eyebrow="PARCOURS" title={t.roadTitle} subtitle={t.roadSub} />
+  return <><SectionHeading eyebrow={t.roadEyebrow} title={t.roadTitle} subtitle={t.roadSub} />
     <div className="road-list"><svg className="road-wave" viewBox="0 0 28 120" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M14 0C-2 22 30 38 14 60S30 98 14 120" /></svg>{chapters.map((chapter, index) => {
       const isComplete = chapter.lessons.length > 0 && chapter.lessons.every((lesson) => completed.includes(lesson.id))
       const previousComplete = chapters.slice(0, index).every((previous) => previous.lessons.length > 0 && previous.lessons.every((lesson) => completed.includes(lesson.id)))
       const isActive = !isComplete && previousComplete
       const isBoss = /boss|challenge/i.test(chapter.id)
       const state = isComplete ? 'complete' : isActive ? 'active' : 'upcoming'
-      return <div className="road-item" key={chapter.id} data-chapter-id={chapter.id}><div className={`road-node ${state} ${isBoss ? 'is-boss' : ''}`}>{isComplete ? <Icon name="check" size={16} /> : String(index + 1).padStart(2, '0')}</div><div className="panel road-card"><div className={`chapter-symbol color-${index % 5}`}><Icon name={chapterIcons[index % chapterIcons.length]} size={20} /></div><div className="road-content"><div className="road-meta"><span>ÉTAPE {String(index + 1).padStart(2, '0')}</span></div><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="lesson-chips">{chapter.lessons.map((lesson) => <Link key={lesson.id} to={`/m/${moduleId}/lesson/${chapter.id}/${lesson.id}`} className="lesson-chip"><MathText text={localizedText(lesson.title, language)} /> <span><Icon name="arrow" size={13} /></span></Link>)}</div><RoadLevels chapterId={chapter.id} moduleId={moduleId} language={language} /></div></div></div>
+      return <div className="road-item" key={chapter.id} data-chapter-id={chapter.id}><div className={`road-node ${state} ${isBoss ? 'is-boss' : ''}`}>{isComplete ? <Icon name="check" size={16} /> : String(index + 1).padStart(2, '0')}</div><div className="panel road-card"><div className={`chapter-symbol color-${index % 5}`}><Icon name={chapterIcons[index % chapterIcons.length]} size={20} /></div><div className="road-content"><div className="road-meta"><span>{t.stageLabel} {String(index + 1).padStart(2, '0')}</span></div><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="lesson-chips">{chapter.lessons.map((lesson) => <Link key={lesson.id} to={`/m/${moduleId}/lesson/${chapter.id}/${lesson.id}`} className="lesson-chip"><MathText text={localizedText(lesson.title, language)} /> <span><Icon name="arrow" size={13} /></span></Link>)}</div><RoadLevels chapterId={chapter.id} moduleId={moduleId} language={language} /></div></div></div>
     })}</div>
   </>
 }
@@ -323,7 +381,7 @@ function RoadLevels({ chapterId, moduleId, language }: { chapterId: string; modu
   return <div className="road-levels">{levels.map((level) => {
     const result = levelResults[level.id]
     const locked = level.kind === 'boss' && chapterStars < (level.requiredStars ?? 0)
-    const label = `${practiceLabels[language] ?? practiceLabels.fr} — ${localizedText(level.title, language)}`
+    const label = `${practiceLabels[language]} — ${localizedText(level.title, language)}`
     const node = <span className={`road-level-dot ${level.kind === 'boss' ? 'boss' : ''} ${result && result.stars > 0 ? 'done' : ''} ${locked ? 'locked' : ''}`} aria-hidden="true"><span>{level.kind === 'boss' ? '★' : level.questionIds.length}</span></span>
     const inner = <>{node}<span className="road-level-text"><b><MathText text={localizedText(level.title, language)} /></b><span className="level-stars" aria-label={`${result?.stars ?? 0}/3`}>{[1, 2, 3].map((n) => <span key={n} className={n <= (result?.stars ?? 0) ? '' : 'off'}>★</span>)}</span>{level.kind === 'boss' && <small>{chapterStars}/{(level.requiredStars ? Math.round(level.requiredStars / 0.65) : 0)} ⭐ · {language === 'ar' ? 'مطلوب' : language === 'en' ? 'required' : 'requis'} {level.requiredStars ?? 0}</small>}</span></>
     return locked
@@ -341,8 +399,8 @@ function Courses() {
   const t = copy[language]
   const moduleId = useAppStore((s) => s.currentModuleId)
   const chapters = useAppStore((s) => s.learningData!.chapters).filter((chapter) => !chapter.moduleId || chapter.moduleId === moduleId)
-  return <><SectionHeading eyebrow="BIBLIOTHÈQUE" title={t.coursesTitle} subtitle={t.coursesSub} />
-        <div className="course-grid">{chapters.map((chapter, i) => <Link className="panel course-card course-card-link" to={`/m/${moduleId}/courses/${chapter.id}`} key={chapter.id}><div className="course-card-top"><div className={`chapter-symbol color-${i % 5}`}><Icon name={chapterIcons[i % chapterIcons.length]} size={20} /></div></div><span className="eyebrow">CHAPITRE {String(i + 1).padStart(2, '0')}</span><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="course-bottom"><span>{chapter.lessons.length} {t.lessons.toLowerCase()}</span><span className="round-arrow" aria-hidden="true"><Icon name="arrow" size={15} /></span></div></Link>)}</div>
+  return <><SectionHeading eyebrow={t.courseEyebrow} title={t.coursesTitle} subtitle={t.coursesSub} />
+        <div className="course-grid">{chapters.map((chapter, i) => <Link className="panel course-card course-card-link" to={`/m/${moduleId}/courses/${chapter.id}`} key={chapter.id}><div className="course-card-top"><div className={`chapter-symbol color-${i % 5}`}><Icon name={chapterIcons[i % chapterIcons.length]} size={20} /></div></div><span className="eyebrow">{t.chapterLabel} {String(i + 1).padStart(2, '0')}</span><h2><MathText text={localizedText(chapter.title, language)} /></h2><p><MathText text={localizedText(chapter.subtitle, language)} /></p><div className="course-bottom"><span>{chapter.lessons.length} {t.lessons.toLowerCase()}</span><span className="round-arrow" aria-hidden="true"><Icon name="arrow" size={15} /></span></div></Link>)}</div>
     <CoursesResources language={language} />
   </>
 }
@@ -436,7 +494,7 @@ function CoursesResources({ language }: { language: Language }) {
   } as const
   const visible = items.filter((item) => filter === 'all' ? true : filter === 'cours' ? item.kind === 'cours' : filter === 'tdtw' ? (item.kind === 'td' || item.kind === 'tw') : (item.kind === 'emd' || item.kind === 'emd_corrige'))
   return <section className="panel" style={{ marginTop: 24 }}><span className="eyebrow">{localizedText(labels.resources, language)}</span><div className="leaderboard-filters" role="group" aria-label={localizedText(labels.resources, language)} style={{ marginBottom: 16 }}>{(['all', 'cours', 'tdtw', 'emd'] as const).map((key) => <button type="button" key={key} className={filter === key ? 'active' : ''} onClick={() => setFilter(key)}>{localizedText(labels[key], language)}</button>)}</div><div className="resource-list">{visible.map((item) => {
-    return <div className="resource-row" key={item.id}><div style={{ flex: 1, minWidth: 0 }}><b><MathText text={localizedText(item.title, language)} /></b><small>{item.kind.toUpperCase()} · {item.chapterId}</small></div><span className="resource-actions"><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-primary">{localizedText({ fr: 'Ouvrir le PDF', ar: 'افتح PDF', en: 'Open PDF' }, language)}</ResourceAction><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-quiet">{localizedText({ fr: 'Voir la fiche', ar: '??? ?????', en: 'View Sheet' }, language)}</ResourceAction></span></div>
+    return <div className="resource-row" key={item.id}><div style={{ flex: 1, minWidth: 0 }}><b><MathText text={localizedText(item.title, language)} /></b><small>{item.kind.toUpperCase()} · {item.chapterId}</small></div><span className="resource-actions"><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-primary">{localizedText({ fr: 'Ouvrir le PDF', ar: 'افتح PDF', en: 'Open PDF' }, language)}</ResourceAction><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-quiet">{localizedText({ fr: 'Voir la fiche', ar: 'عرض الورقة', en: 'View Sheet' }, language)}</ResourceAction></span></div>
   })}</div></section>
 }
 
@@ -473,7 +531,7 @@ function getSectionContent(sectionId: string, chapter: { id: string; title: Lang
   }[sectionId]
   const desc = {
     concept: language === 'ar' ? `نظام فيزيائي:${' '}${localizedText(chapter.title, language)}. ${localizedText(chapter.subtitle, language)}.` : language === 'en' ? `Physical system: ${localizedText(chapter.title, language)}. ${localizedText(chapter.subtitle, language)}.` : `Système physique : ${localizedText(chapter.title, language)}. ${localizedText(chapter.subtitle, language)}.` ,
-    formula: language === 'ar' ? ` energie: Ec, Ep, L = Ec - Ep, معادلة أويلر-لاغرانج.` : language === 'en' ? `Energies Ec and Ep, Lagrangian L = Ec − Ep, Euler–Lagrange equation, final differential equation.` : `Énergies Ec et Ep, lagrangien L = Ec − Ep, équation d’Euler–Lagrange, équation différentielle finale.` ,
+    formula: language === 'ar' ? `الطاقات Ec و Ep، لاغرانجيان L = Ec − Ep، ومعادلة أويلر–لاغرانج والمعادلة التفاضلية النهائية.` : language === 'en' ? `Energies Ec and Ep, Lagrangian L = Ec − Ep, Euler–Lagrange equation, final differential equation.` : `Énergies Ec et Ep, lagrangien L = Ec − Ep, équation d’Euler–Lagrange, équation différentielle finale.` ,
     intuition: language === 'ar' ? `تبادل الطاقة بين Ec و Ep، الطاقة الكلية Em = Ec + Ep ثابتة، رسم x(t) ضد v(f), الفخاخ الشائعة في الامتحان.` : language === 'en' ? `Energy exchange between Ec and Ep, total mechanical energy Em = Ec + Ep = const, x(t) vs v(t) graph, common exam traps.` : `Échange entre Ec et Ep, énergie mécanique totale Em = Ec + Ep = const, graphe x(t) vs v(t), pièges d’examen fréquents.` ,
   }[sectionId]
   const formula = {
@@ -539,7 +597,7 @@ function ChapterStudy() {
       <Diagram id={content.diagramId} language={language} constrained />
       <p>{content.description}</p>
       {content.formula && <MathText text={content.formula} displayStyle />}
-      <p className="lesson-caveat">{language === 'ar' ? 'محتوى توضيطي تعليمي, يرجى التحقق من المصاريف الوهية.' : language === 'en' ? 'Illustrative educational content; please verify with official course materials.' : 'Contenu illustratif à titre éducatif ; vérifiez avec les supports officiels du cours.'}</p>
+      <p className="lesson-caveat">{language === 'ar' ? 'محتوى تعليمي توضيحي؛ يُرجى التحقق منه بالرجوع إلى المراجع الرسمية للمقرر.' : language === 'en' ? 'Illustrative educational content; please verify with official course materials.' : 'Contenu illustratif à titre éducatif ; vérifiez avec les supports officiels du cours.'}</p>
     </article>
   ))
 
@@ -597,7 +655,7 @@ function ChapterStudy() {
                   <li key={item.id}>
                     <span className="resource-title"><MathText text={localizedText(item.title, language)} /></span>
                     <small>{item.kind}</small>
-                    <span className="resource-actions"><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-primary">{language === 'ar' ? 'فتح PDF' : language === 'en' ? 'Open PDF' : 'Ouvrir le PDF'}</ResourceAction><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-quiet">{language === 'ar' ? '??? ?????' : language === 'en' ? 'View Sheet' : 'Voir la fiche'}</ResourceAction></span>
+                    <span className="resource-actions"><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-primary">{language === 'ar' ? 'افتح PDF' : language === 'en' ? 'Open PDF' : 'Ouvrir le PDF'}</ResourceAction><ResourceAction fileUrl={item.fileUrl} language={language} className="button button-quiet">{language === 'ar' ? 'عرض الورقة' : language === 'en' ? 'View Sheet' : 'Voir la fiche'}</ResourceAction></span>
                   </li>
                 )
               })}
@@ -619,14 +677,13 @@ function LessonPage() {
   const chapter = data.chapters.find((item) => item.id === chapterId)
   const lesson = chapter?.lessons.find((item) => item.id === lessonId)
   const completeLesson = useAppStore((s) => s.completeLesson)
-  const awardPoints = useAppStore((s) => s.awardPoints)
   const completed = useAppStore((s) => s.completedLessons)
   const t = copy[language]
   const coursesPath = `/m/${moduleId ?? useAppStore.getState().currentModuleId}/courses`
   if (!chapter || !lesson) return <Navigate to={coursesPath} replace />
   const isDone = completed.includes(lesson.id)
   return <><Link to={coursesPath} className="back-link"><Icon name="back" size={15} />{t.courses}</Link><SectionHeading eyebrow={localizedText(chapter.title, language)} title={localizedText(lesson.title, language)} subtitle={localizedText(chapter.subtitle, language)} />
-    <article className="panel lesson-panel"><div className="lesson-callout"><Icon name="info" size={16} /><b>{t.review}</b></div><p><MathText text={localizedText(lesson.summary, language)} /></p>{lesson.formula && <div className="formula-block"><span className="eyebrow">RELATION À TITRE ILLUSTRATIF</span><MathText className="lesson-formula" text={`\\[${lesson.formula}\\]`} /></div>}<p className="lesson-caveat">Ce contenu est auto-déclaré comme étudié après ouverture et confirmation; il ne mesure pas la compréhension. / Reading is self-reported and does not prove understanding. / الدراسة معلنة ذاتيًا ولا تثبت الفهم.</p><button className="button button-primary" disabled={isDone} onClick={() => { completeLesson(lesson.id); awardPoints(15); void useAuthStore.getState().submitResource(`lesson-${lesson.id}`, 20, 1, true, useAppStore.getState().currentModuleId).catch(() => undefined) }}>{isDone ? <><Icon name="check" size={15} /> {t.solved}</> : `${t.solved} · +15 XP`}</button></article>
+    <article className="panel lesson-panel"><div className="lesson-callout"><Icon name="info" size={16} /><b>{t.review}</b></div><p><MathText text={localizedText(lesson.summary, language)} /></p>{lesson.formula && <div className="formula-block"><span className="eyebrow">{t.formulaReference}</span><MathText className="lesson-formula" text={`\\[${lesson.formula}\\]`} /></div>}<p className="lesson-caveat">{t.lessonCaveat}</p><button className="button button-primary" disabled={isDone} onClick={() => completeLesson(lesson.id)}>{isDone ? <><Icon name="check" size={15} /> {t.solved}</> : t.solved}</button></article>
   </>
 }
 
@@ -669,6 +726,7 @@ function Quiz() {
   const [score, setScore] = useState(0)
   const [finished, setFinished] = useState(false)
   const [xpGain, setXpGain] = useState(0)
+  const [completionError, setCompletionError] = useState('')
   const [equationResult, setEquationResult] = useState<{ correct: boolean; missing: string[]; extra: string[] } | null>(null)
   const [challengeToast, setChallengeToast] = useState('')
   const targetTimeSec = level?.targetTimeSec ?? 600
@@ -697,34 +755,28 @@ function Quiz() {
     setXpGain(0)
     setEquationResult(null)
     setChallengeToast('')
+    setCompletionError('')
     startedAt.current = Date.now()
     setRemaining(targetTimeRef.current)
     finishedRef.current = false
   }, [])
   const elapsedSec = Math.max(1, Math.round((Date.now() - startedAt.current) / 1000))
-  const logWrongAnswer = (lastAnswer: unknown) => {
-    if (!question) return
-    void useAuthStore.getState().logMistake({
-      moduleId: useAppStore.getState().currentModuleId,
-      chapterId: question.chapterId,
-      levelId: level?.id ?? 'focus-session',
-      questionId: question.id,
-      lastAnswer
-    }).catch(() => undefined)
-  }
-  const graduate = () => {
-    if (!question) return
-    void useAuthStore.getState().graduateMistake(question.id).catch(() => undefined)
-  }
   const finish = () => {
     if (finishedRef.current) return
     finishedRef.current = true
     const totalSec = Math.max(1, Math.round((Date.now() - startedAt.current) / 1000))
     const pct = shuffledQuestions.length ? (score / shuffledQuestions.length) * 100 : 0
     const stars = starsForScore(pct, totalSec, targetTimeSec)
-    awardPoints(score * 10)
     if (level) useAppStore.getState().recordLevelResult(level.id, { stars, bestScorePercent: pct, bestTimeSec: totalSec })
-    void useAuthStore.getState().submitLevel(level?.id ?? 'focus-session', stars, pct, totalSec, useAppStore.getState().currentModuleId).then((gain) => setXpGain(gain)).catch(() => setXpGain(0))
+    void useAuthStore.getState().submitLevel(level?.id ?? 'focus-session', stars, pct, totalSec, moduleId)
+      .then((gain) => {
+        awardPoints(gain)
+        setXpGain(gain)
+      })
+      .catch((error: unknown) => {
+        console.error('Failed to save quiz XP and stars:', error)
+        setCompletionError(t.xpWriteError)
+      })
     setFinished(true)
   }
   finishRef.current = finish
@@ -773,17 +825,17 @@ function Quiz() {
     const share = async () => {
       if (navigator.share) await navigator.share({ title: 'ENSH Physique', text: challenge })
       else await navigator.clipboard?.writeText(challenge)
-      setChallengeToast(language === 'ar' ? 'تم نسخ التحدي' : language === 'en' ? 'Challenge copied' : 'Défi copié')
+      setChallengeToast(t.challengeCopied)
     }
-    return <section className="panel result-card"><div className="result-symbol"><Icon name="star" size={38} /></div><span className="eyebrow">{t.focus}</span><h1>{t.result}</h1><p>{score} / {shuffledQuestions.length} · {xpGain > 0 ? `+${xpGain} XP` : `${score * 10} XP`}</p><div className="result-actions"><Link to={`/m/${useAppStore.getState().currentModuleId}/courses`} className="button button-primary">{t.courses}</Link><button type="button" className="button button-quiet" onClick={retry}>{language === 'ar' ? 'إعادة المحاولة' : language === 'en' ? 'Retry' : 'Réessayer'}</button><button type="button" className="button button-quiet" onClick={() => void share()}>{language === 'ar' ? 'تحدَّ زميلك' : language === 'en' ? 'Challenge a Friend' : 'Défier un camarade'}</button></div>{challengeToast && <div className="challenge-toast" role="status">{challengeToast}</div>}</section>
+    return <section className="panel result-card"><div className="result-symbol"><Icon name="star" size={38} /></div><span className="eyebrow">{t.focus}</span><h1>{t.result}</h1><p>{score} / {shuffledQuestions.length} · +{xpGain} XP</p>{completionError && <p role="alert">{completionError}</p>}<div className="result-actions"><Link to={`/m/${moduleId}/courses`} className="button button-primary">{t.courses}</Link><button type="button" className="button button-quiet" onClick={retry}>{t.retry}</button><button type="button" className="button button-quiet" onClick={() => void share()}>{t.challengeFriend}</button></div>{challengeToast && <div className="challenge-toast" role="status">{challengeToast}</div>}</section>
   }
-  return <><SectionHeading eyebrow="FOCUS MODE · 10 MIN" title={t.focus} subtitle={t.focusSub} />
-    <section className="panel quiz-panel"><div className="quiz-toprow"><Link className="button button-quiet" to={`/m/${moduleId}/road`} onClick={(e) => { if ((index > 0 || answered) && !window.confirm(language === 'ar' ? 'الخروج من المستوى؟ سيتم فقدان التقدم الحالي.' : language === 'en' ? 'Leave this level? Current progress will be lost.' : 'Quitter le niveau ? La progression en cours sera perdue.')) e.preventDefault() }}>{language === 'ar' ? 'خروج' : language === 'en' ? 'Exit' : 'Quitter'}</Link><details className="formula-drawer"><summary aria-label="f(x)">f(x)</summary><div>{useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons.filter((l) => l.formula).map((l) => <div key={l.id}><b><MathText text={localizedText(l.title, language)} /></b><MathText text={`\\[${l.formula}\\]`} /></div>)}</div></details></div><div className="quiz-progress"><span>QUESTION {index + 1} / {shuffledQuestions.length}</span><div className="progress-track"><span style={{ width: `${(index / shuffledQuestions.length) * 100}%` }} /></div><span className="quiz-timer"><Icon name="timer" size={14} /> {clock}</span></div>
+  return <><SectionHeading eyebrow={t.focusEyebrow} title={t.focus} subtitle={t.focusSub} />
+    <section className="panel quiz-panel"><div className="quiz-toprow"><Link className="button button-quiet" to={`/m/${moduleId}/road`} onClick={(event) => { if ((index > 0 || answered) && !window.confirm(t.exitConfirm)) event.preventDefault() }}>{t.exit}</Link><details className="formula-drawer"><summary aria-label="f(x)">f(x)</summary><div>{useAppStore.getState().learningData!.chapters.find((chapter) => chapter.id === question.chapterId)?.lessons.filter((lesson) => lesson.formula).map((lesson) => <div key={lesson.id}><b><MathText text={localizedText(lesson.title, language)} /></b><MathText text={`\\[${lesson.formula}\\]`} /></div>)}</div></details></div><div className="quiz-progress"><span>{t.question} {index + 1} / {shuffledQuestions.length}</span><div className="progress-track"><span style={{ width: `${(index / shuffledQuestions.length) * 100}%` }} /></div><span className="quiz-timer"><Icon name="timer" size={14} /> {clock}</span></div>
       <div className="quiz-chapter">{localizedText(useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.title, language)}</div>
       <Diagram id={(question.diagramId as DiagramId | undefined) ?? diagramForLesson(useAppStore.getState().learningData!.chapters.find((c) => c.id === question.chapterId)?.lessons[0]?.id ?? '', question.chapterId)} language={language} />
-      <h2><MathText text={localizedText(question.prompt, language)} /></h2>{question.type === 'equation_builder' ? <EquationBuilder language={language} chips={[...(question.chipPool ?? []), ...(question.distractors ?? [])]} acceptedAnswers={question.acceptedAnswers ?? []} disabled={answered} onValidate={(result) => { setEquationResult(result); setAnswered(true); setChoice(result.correct ? question.answer : -1); if (result.correct) { setScore(score + 1); graduate() } else logWrongAnswer(result.extra) }} /> : <div className="choice-list">{question.choices.map((item, displayIdx) => { const origIdx = displayIdx; return <button disabled={answered} key={`${question.id}-${origIdx}`} onClick={() => setChoice(origIdx)} className={`choice ${choice === origIdx ? 'selected' : ''} ${answered && origIdx === question.answer ? 'correct' : ''} ${answered && choice === origIdx && origIdx !== question.answer ? 'incorrect' : ''}`}><span className="choice-letter">{String.fromCharCode(65 + displayIdx)}</span><span className="choice-content"><MathText text={localizedText(item, language)} displayStyle /></span></button> })}</div>}
-      {answered && <div className="answer-explanation"><b>{t.explanation}</b>{equationResult && !equationResult.correct && <p>{language === 'ar' ? 'حدود ناقصة أو زائدة: راجع المعاملات والإشارات.' : language === 'en' ? 'Missing or extra terms: check coefficients and signs.' : 'Termes manquants ou supplémentaires : vérifiez les coefficients et les signes.'}</p>}<p><MathText text={localizedText(question.explanation, language)} /></p></div>}
-      <div className="quiz-actions">{!answered ? (question.type === 'equation_builder' ? null : <button className="button button-primary" disabled={choice === null} onClick={() => { if (choice !== null) { setAnswered(true); if (choice === question.answer) { setScore(score + 1); graduate() } else logWrongAnswer(choice) } }}>{t.answer}</button>) : <button className="button button-primary" onClick={() => { setEquationResult(null); next() }}>{index + 1 === shuffledQuestions.length ? t.done : t.next}<Icon name="arrow" size={15} /></button>}</div>
+      <h2><MathText text={localizedText(question.prompt, language)} /></h2>{question.type === 'equation_builder' ? <EquationBuilder language={language} chips={[...(question.chipPool ?? []), ...(question.distractors ?? [])]} acceptedAnswers={question.acceptedAnswers ?? []} disabled={answered} onValidate={(result) => { setEquationResult(result); setAnswered(true); setChoice(result.correct ? question.answer : -1); if (result.correct) setScore(score + 1) }} /> : <div className="choice-list">{question.choices.map((item, displayIdx) => { const origIdx = displayIdx; return <button disabled={answered} key={`${question.id}-${origIdx}`} onClick={() => setChoice(origIdx)} className={`choice ${choice === origIdx ? 'selected' : ''} ${answered && origIdx === question.answer ? 'correct' : ''} ${answered && choice === origIdx && origIdx !== question.answer ? 'incorrect' : ''}`}><span className="choice-letter">{String.fromCharCode(65 + displayIdx)}</span><span className="choice-content"><MathText text={localizedText(item, language)} displayStyle /></span></button> })}</div>}
+      {answered && <div className="answer-explanation"><b>{t.explanation}</b>{equationResult && !equationResult.correct && <p>{language === 'ar' ? 'تحقق من المعاملات والإشارات والحدود الناقصة أو الزائدة.' : language === 'en' ? 'Check coefficients, signs, and any missing or extra terms.' : 'Vérifiez les coefficients, les signes et les termes manquants ou en trop.'}</p>}<p><MathText text={localizedText(question.explanation, language)} /></p></div>}
+      <div className="quiz-actions">{!answered ? (question.type === 'equation_builder' ? null : <button className="button button-primary" disabled={choice === null} onClick={() => { if (choice !== null) { setAnswered(true); if (choice === question.answer) setScore(score + 1) } }}>{t.answer}</button>) : <button className="button button-primary" onClick={() => { setEquationResult(null); next() }}>{index + 1 === shuffledQuestions.length ? t.done : t.next}<Icon name="arrow" size={15} /></button>}</div>
     </section>
   </>
 }
@@ -815,19 +867,21 @@ function Leaderboard() {
     const load = async () => {
       try {
         const snapshot = await getDocs(query(collection(firestore, 'users'), orderBy('xp', 'desc'), limit(50)))
-        const entries = snapshot.docs.map((item) => {
+        const entriesByUid = new Map<string, { uid: string; name: string; group: string; points: number; accuracy: number; stars: number; xpByModule: Record<string, number> }>()
+        snapshot.docs.forEach((item) => {
           const data = item.data()
           const points = Number(data.xp ?? 0)
-          return {
+          entriesByUid.set(item.id, {
             uid: item.id,
-            name: String(data.name ?? data.displayName ?? 'Élève'),
+            name: String(data.name ?? data.displayName ?? (language === 'ar' ? 'طالب' : language === 'en' ? 'Student' : 'Élève')).trim(),
             group: String(data.group ?? ''),
             points,
             accuracy: Number(data.accuracy ?? 0),
             stars: Number(data.stars ?? 0),
             xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? { physique_03: points, physique_04: 0 }
-          }
+          })
         })
+        const entries = Array.from(entriesByUid.values())
         if (!cancelled) setScores(entries)
       } catch (loadError) {
         console.error('Failed to load leaderboard:', loadError)
@@ -851,7 +905,7 @@ function Leaderboard() {
   const visible = [...(filter === 'group' ? standingsScores.filter((entry) => entry.group === selectedGroup) : standingsScores)].sort((a, b) => b.points - a.points || b.stars - a.stars || b.accuracy - a.accuracy)
   const groups = Array.from({ length: 8 }, (_, index) => `Groupe ${String(index + 1).padStart(2, '0')}`)
   return <section className="leaderboard-shell relative z-10 bg-[#070d19]/80 backdrop-blur-md border border-white/10 rounded-2xl p-5 md:p-6">
-    <SectionHeading eyebrow="COMMUNAUTÉ" title={t.leaderboardTitle} subtitle={t.leaderboardSub} />
+    <SectionHeading eyebrow={t.community} title={t.leaderboardTitle} subtitle={t.leaderboardSub} />
     <div className="leaderboard-toolbar">
       <div className="leaderboard-filters leaderboard-category-filters" role="group" aria-label={language === 'ar' ? 'المادة' : language === 'en' ? 'Subject' : 'Matière'}>
         <button type="button" className={standings === 'overall' ? 'active' : ''} onClick={() => setStandings('overall')}>{language === 'ar' ? 'المجموع' : language === 'en' ? 'Overall' : 'Global'}</button>
@@ -870,9 +924,9 @@ function Leaderboard() {
     </div>
     <section className="leaderboard-panel">
       <div className="leaderboard-head"><span>{language === 'ar' ? 'المرتبة' : language === 'en' ? 'Rank' : 'Rang'}</span><span>{language === 'ar' ? 'الطالب' : language === 'en' ? 'Name' : 'Nom'}</span><span>{language === 'ar' ? 'المجموعة' : language === 'en' ? 'Group' : 'Groupe'}</span><span>XP</span></div>
-      {loading ? <div className="leaderboard-skeleton" aria-label="Loading" /> : error ? <div className="leaderboard-empty" role="alert">{error}</div> : !authUser ? <div className="leaderboard-empty">{language === 'ar' ? 'سجّل الدخول لعرض الترتيب.' : language === 'en' ? 'Sign in to view the leaderboard.' : 'Connectez-vous pour voir le classement.'}</div> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, index) => <div className={`leader-row ${entry.uid === authUser.uid ? 'my-rank' : ''}`} key={entry.uid}>
+      {loading ? <div className="leaderboard-skeleton" role="status" aria-label={language === 'ar' ? 'جارٍ التحميل' : language === 'en' ? 'Loading' : 'Chargement'} /> : error ? <div className="leaderboard-empty" role="alert">{error}</div> : !authUser ? <div className="leaderboard-empty">{language === 'ar' ? 'سجّل الدخول لعرض الترتيب.' : language === 'en' ? 'Sign in to view the leaderboard.' : 'Connectez-vous pour voir le classement.'}</div> : visible.length === 0 ? <div className="leaderboard-empty">{language === 'ar' ? 'لا توجد نتائج بعد.' : language === 'en' ? 'No scores yet.' : 'Aucun score pour le moment.'}</div> : visible.map((entry, index) => <div className={`leader-row ${entry.uid === authUser.uid ? 'my-rank' : ''}`} key={entry.uid}>
         <span className="rank-number">{String(index + 1).padStart(2, '0')}</span>
-        <div className="leader-name"><span className="avatar purple">{entry.name.slice(0, 1).toUpperCase()}</span><b>{entry.name}{entry.uid === authUser.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}</b></div>
+        <div className="leader-name"><span className="avatar purple">{(entry.name?.trim().charAt(0) || '?').toUpperCase()}</span><b>{entry.name || (language === 'ar' ? 'طالب' : language === 'en' ? 'Student' : 'Élève')}{entry.uid === authUser.uid && <small>{language === 'ar' ? 'أنت' : language === 'en' ? 'YOU' : 'TOI'}</small>}</b></div>
         <span className="leader-group">{entry.group || '—'}</span>
         <strong>{entry.points} <small>XP</small></strong>
       </div>)}
@@ -897,7 +951,40 @@ function Profile() {
   const [accountPassword, setAccountPassword] = useState('')
   const [accountNewPassword, setAccountNewPassword] = useState('')
   const [accountNotice, setAccountNotice] = useState('')
-  return <><SectionHeading eyebrow="ESPACE PERSONNEL" title={t.profileTitle} subtitle={t.settingsIntro} /><div className="profile-grid"><section className="panel profile-card"><div className="profile-avatar"><Icon name="star" size={28} /></div><span className="eyebrow">ÉLÈVE</span><h2>{profile?.name || authUser?.displayName || name}</h2><div className="profile-stats"><div><b>{points}</b><small>XP</small></div><div><b>{completed.length}</b><small>{t.solved}</small></div></div>{profile && <div className="profile-private"><span className="profile-private-line">{profile.email}</span><span className="profile-private-line">{profile.group}</span></div>}</section><section className="panel settings-card"><span className="eyebrow">{t.preferences}</span><h2>{t.profileTitle}</h2><label className="field-label" htmlFor="displayName">{t.name}</label><div className="name-form"><input id="displayName" value={draft} maxLength={30} onChange={(e) => setDraft(e.target.value)} /><button className="button button-primary" onClick={() => setName(draft)}>{t.save}</button></div><div className="settings-control"><label htmlFor="profile-theme">{t.theme}</label><button id="profile-theme" className="theme-toggle profile-theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? t.dark : t.light}</button></div><div className="settings-control"><label htmlFor="profile-background">{t.background}</label><select id="profile-background" value={backgroundMode} onChange={(event) => { const mode = event.target.value; if (mode === 'full' || mode === 'calm' || mode === 'off') setBackgroundMode(mode) }}><option value="full">{t.full}</option><option value="calm">{t.calm}</option><option value="off">{t.off}</option></select><small className="background-hint">{t.backgroundHint}</small></div><div className="settings-note"><Icon name="language" size={17} /><div><b>{t.languageName}</b><small>{language === 'fr' ? 'Français' : language === 'ar' ? 'العربية' : 'English'} · 3 languages</small></div><div className="language-menu profile-language-menu">{(['ar', 'fr', 'en'] as const).map((item) => <button key={item} type="button" className={language === item ? 'active' : ''} onClick={() => useAppStore.getState().setLanguage(item)} lang={item}>{item.toUpperCase()}</button>)}</div></div>{authUser ? <div className="account-actions"><div className="account-password-section"><label htmlFor="account-password">{language === 'ar' ? 'كلمة المرور الحالية' : language === 'en' ? 'Current password' : 'Mot de passe actuel'}</label><input id="account-password" type="password" autoComplete="current-password" value={accountPassword} onChange={(e) => setAccountPassword(e.target.value)} /><label htmlFor="account-new-password">{language === 'ar' ? 'كلمة مرور جديدة' : language === 'en' ? 'New password' : 'Nouveau mot de passe'}</label><input id="account-new-password" type="password" autoComplete="new-password" value={accountNewPassword} onChange={(e) => setAccountNewPassword(e.target.value)} /><button className="button button-quiet" type="button" onClick={() => void useAuthStore.getState().changePassword(accountPassword, accountNewPassword).then(() => { setAccountNotice(language === 'ar' ? 'تم التحديث' : language === 'en' ? 'Updated' : 'Modifié'); setAccountNewPassword('') }).catch(() => setAccountNotice(language === 'ar' ? 'أعد المصادقة' : language === 'en' ? 'Re-authentication required' : 'Ré-authentification requise'))}>{language === 'ar' ? 'تغيير كلمة المرور' : language === 'en' ? 'Change password' : 'Changer le mot de passe'}</button></div><div className="profile-actions-row"><div className="profile-quick-links"><Link className="button button-quiet" to={`/m/${useAppStore.getState().currentModuleId}/mistakes`}>{t.vault}</Link>{useAuthStore.getState().isAdmin && <Link className="button button-quiet" to={`/m/${useAppStore.getState().currentModuleId}/admin`}>{t.admin}</Link>}</div><button className="button button-quiet" type="button" onClick={() => void useAuthStore.getState().logout()}>Logout</button><button className="button button-destructive" type="button" onClick={() => void useAuthStore.getState().deleteAccount(accountPassword).then(() => setAccountNotice('Account deleted')).catch(() => setAccountNotice('Password required'))}>Delete account & data</button></div>{accountNotice && <small role="status">{accountNotice}</small>}</div> : <Link className="button button-primary full-button" to="/login">{t.login}</Link>}</section></div></>
+  return <>
+    <SectionHeading eyebrow={t.profileEyebrow} title={t.profileTitle} subtitle={t.settingsIntro} />
+    <div className="profile-grid">
+      <section className="panel profile-card">
+        <div className="profile-avatar"><Icon name="star" size={28} /></div>
+        <span className="eyebrow">{t.student}</span>
+        <h2>{profile?.name || authUser?.displayName || name}</h2>
+        <div className="profile-stats"><div><b>{points}</b><small>XP</small></div><div><b>{completed.length}</b><small>{t.solved}</small></div></div>
+        {profile && <div className="profile-private"><span className="profile-private-line">{profile.email}</span><span className="profile-private-line">{profile.group}</span></div>}
+      </section>
+      <section className="panel settings-card">
+        <span className="eyebrow">{t.preferences}</span>
+        <h2>{t.profileTitle}</h2>
+        <label className="field-label" htmlFor="displayName">{t.name}</label>
+        <div className="name-form"><input id="displayName" value={draft} maxLength={30} onChange={(event) => setDraft(event.target.value)} /><button className="button button-primary" onClick={() => setName(draft)}>{t.save}</button></div>
+        <div className="settings-control"><label htmlFor="profile-theme">{t.theme}</label><button id="profile-theme" className="theme-toggle profile-theme-toggle" type="button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? t.switchToLight : t.switchToDark}><Icon name={theme === 'dark' ? 'sun' : 'moon'} size={16} />{theme === 'dark' ? t.dark : t.light}</button></div>
+        <div className="settings-control"><label htmlFor="profile-background">{t.background}</label><select id="profile-background" value={backgroundMode} onChange={(event) => { const mode = event.target.value; if (mode === 'full' || mode === 'calm' || mode === 'off') setBackgroundMode(mode) }}><option value="full">{t.full}</option><option value="calm">{t.calm}</option><option value="off">{t.off}</option></select><small className="background-hint">{t.backgroundHint}</small></div>
+        <div className="settings-note"><Icon name="language" size={17} /><div><b>{t.languageName}</b><small>{language === 'fr' ? 'Français' : language === 'ar' ? 'العربية' : 'English'} · {t.threeLanguages}</small></div><div className="language-menu profile-language-menu">{(['ar', 'fr', 'en'] as const).map((item) => <button key={item} type="button" className={language === item ? 'active' : ''} onClick={() => useAppStore.getState().setLanguage(item)} lang={item}>{item.toUpperCase()}</button>)}</div></div>
+        {authUser ? <div className="account-actions">
+          <div className="account-password-section">
+            <label htmlFor="account-password">{t.currentPassword}</label><input id="account-password" type="password" autoComplete="current-password" value={accountPassword} onChange={(event) => setAccountPassword(event.target.value)} />
+            <label htmlFor="account-new-password">{t.newPassword}</label><input id="account-new-password" type="password" autoComplete="new-password" value={accountNewPassword} onChange={(event) => setAccountNewPassword(event.target.value)} />
+            <button className="button button-quiet" type="button" onClick={() => void useAuthStore.getState().changePassword(accountPassword, accountNewPassword).then(() => { setAccountNotice(t.updated); setAccountNewPassword('') }).catch((error: unknown) => { console.error('Password update failed:', error); setAccountNotice(t.reauth) })}>{t.changePassword}</button>
+          </div>
+          <div className="profile-actions-row">
+            <div className="profile-quick-links">{useAuthStore.getState().isAdmin && <Link className="button button-quiet" to="/admin">{t.admin}</Link>}</div>
+            <button className="button button-quiet" type="button" onClick={() => void useAuthStore.getState().logout()}>{t.logout}</button>
+            <button className="button button-destructive" type="button" onClick={() => void useAuthStore.getState().deleteAccount(accountPassword).then(() => setAccountNotice(t.accountDeleted)).catch((error: unknown) => { console.error('Account deletion failed:', error); setAccountNotice(t.passwordRequired) })}>{t.deleteAccount}</button>
+          </div>
+          {accountNotice && <small role="status">{accountNotice}</small>}
+        </div> : <Link className="button button-primary full-button" to="/login">{t.login}</Link>}
+      </section>
+    </div>
+  </>
 }
 
 function Admin() {

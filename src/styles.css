@@ -3148,87 +3148,11 @@ html[data-theme="light"] .result-symbol {
 }
 
 .equation-builder-actions,
-.result-actions,
-.vault-toolbar {
+.result-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-.vault-page {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.vault-toolbar {
-  justify-content: space-between;
-  margin-bottom: 14px;
-}
-
-.vault-toolbar [role="group"] {
-  display: flex;
-  gap: 6px;
-}
-
-.vault-toolbar [role="group"] button {
-  min-height: 44px;
-  padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--color-muted-foreground);
-}
-
-.vault-toolbar [role="group"] button.active {
-  color: var(--color-primary);
-  border-color: color-mix(in srgb, var(--color-primary) 34%, transparent);
-  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
-}
-
-.vault-empty {
-  display: grid;
-  justify-items: center;
-  min-height: 280px;
-  place-content: center;
-  text-align: center;
-}
-
-.vault-empty-icon {
-  display: grid;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 12px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--color-success) 38%, transparent);
-  border-radius: 50%;
-  color: var(--color-success);
-  background: color-mix(in srgb, var(--color-success) 8%, transparent);
-}
-
-.vault-list {
-  display: grid;
-  gap: 10px;
-}
-
-.vault-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 68px;
-  padding: 12px 14px;
-}
-
-.vault-item div {
-  display: grid;
-  gap: 4px;
-}
-
-.vault-item small,
-.vault-item>span {
-  color: var(--color-muted-foreground);
-  font-size: 11px;
 }
 
 .challenge-toast {
@@ -3541,8 +3465,7 @@ h6,
 .admin-card h2,
 .pin-modal h2,
 .quiz-panel h2,
-.study-card h2,
-.vault-empty h2 {
+.study-card h2 {
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
 }

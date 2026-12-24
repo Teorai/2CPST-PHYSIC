@@ -5,7 +5,7 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment
 } from '@firebase/rules-unit-testing'
-import { doc, getDoc, setDoc } from 'firebase/firestore'
+import { doc, getDoc, increment, setDoc, updateDoc } from 'firebase/firestore'
 
 let env: RulesTestEnvironment
 const rulesDescribe = process.env.FIRESTORE_EMULATOR_HOST ? describe : describe.skip
@@ -61,6 +61,19 @@ rulesDescribe('Firestore security rules', () => {
       totalStars: 1, accuracy: 100, levelBadge: 'Bronze',
       moduleId: 'physique_03', xpByModule: { physique_03: 25, physique_04: 0 }
     }))
+  })
+
+  it('allows an unverified ENSH account without a matricule to persist XP', async () => {
+    const student = env.authenticatedContext('student', {
+      email: 'student.user@ensh.dz',
+      email_verified: false
+    })
+    const userRef = doc(student.firestore(), 'users', 'student')
+    await assertSucceeds(setDoc(userRef, {
+      name: 'Student', group: 'Groupe 01', matricule: '', xp: 0,
+      stars: 0, lessonsCompleted: 0, email: 'student.user@ensh.dz'
+    }))
+    await assertSucceeds(updateDoc(userRef, { xp: increment(20) }))
   })
 
   it('does not allow a duplicated matricule lock', async () => {

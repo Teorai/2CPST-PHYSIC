@@ -12,10 +12,11 @@ import {
   EmailAuthProvider,
   type User
 } from 'firebase/auth'
-import { collection, deleteDoc, doc, getDoc, getDocs, increment, runTransaction, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDoc, getDocs, increment, runTransaction, serverTimestamp, updateDoc } from 'firebase/firestore'
 import { auth, firestore } from '../lib/firebase'
 import { isEnshEmail, isValidMatricule, normalizeEmail } from '../utils/identity'
 import { calculateLevelXp } from '../config/xp'
+import { useAppStore } from './useAppStore'
 
 export interface StudentProfile {
   name: string
@@ -25,17 +26,6 @@ export interface StudentProfile {
   language: 'fr' | 'ar' | 'en'
   theme: 'dark' | 'light'
   createdAt?: unknown
-}
-
-export interface MistakeItem {
-  id: string
-  moduleId: 'physique_03' | 'physique_04'
-  chapterId: string
-  levelId: string
-  questionId: string
-  wrongCount: number
-  lastWrongAt: unknown
-  lastAnswer: unknown
 }
 
 interface AuthState {
@@ -53,11 +43,6 @@ interface AuthState {
   updateProfile: (patch: Partial<Pick<StudentProfile, 'name' | 'group' | 'language' | 'theme'>>) => Promise<void>
   deleteAccount: (password: string) => Promise<void>
   submitLevel: (levelId: string, stars: number, bestScore: number, bestTimeSec: number, moduleId?: 'physique_03' | 'physique_04') => Promise<number>
-  submitResource: (resourceId: string, readSeconds: number, scrollDepth: number, markStudied: boolean, moduleId?: 'physique_03' | 'physique_04') => Promise<number>
-  logMistake: (input: { chapterId: string; levelId: string; questionId: string; lastAnswer: unknown; moduleId?: 'physique_03' | 'physique_04' }) => Promise<void>
-  graduateMistake: (questionId: string) => Promise<void>
-  mistakes: MistakeItem[]
-  loadMistakes: () => Promise<void>
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
@@ -65,11 +50,11 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   profile: null,
   isAdmin: false,
   loading: true,
-  mistakes: [],
   start: () => onAuthStateChanged(auth, async (user) => {
     set({ user, loading: false })
     if (!user) {
       set({ profile: null, isAdmin: false })
+      useAppStore.getState().setPoints(0)
       return
     }
     await user.reload()
@@ -77,38 +62,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     const token = await user.getIdTokenResult()
     set({ isAdmin: token.claims.admin === true })
     const snapshot = await getDoc(doc(firestore, 'users', user.uid))
+    useAppStore.getState().setPoints(Number(snapshot.data()?.xp ?? 0))
     set({ profile: snapshot.exists() ? snapshot.data() as StudentProfile : null })
     if (snapshot.exists()) {
-      const profile = snapshot.data() as StudentProfile
-      const publicRef = doc(firestore, 'publicProfiles', user.uid)
-      const publicSnapshot = await getDoc(publicRef)
-      if (!publicSnapshot.exists()) {
-        await setDoc(publicRef, {
-          displayName: profile.name,
-          group: profile.group,
-          xp: 0,
-          totalStars: 0,
-          accuracy: 0,
-          levelBadge: 'Bronze',
-          moduleId: 'physique_03',
-          xpByModule: { physique_03: 0, physique_04: 0 }
-        }).catch(() => undefined)
-      } else {
-        await setDoc(publicRef, {
-          displayName: profile.name,
-          group: profile.group
-        }, { merge: true }).catch(() => undefined)
-      }
-      void get().loadMistakes()
-      const queueKey = 'physique-2cps:mistake-queue'
-      const queue = JSON.parse(localStorage.getItem(queueKey) ?? '[]') as Array<{ chapterId: string; levelId: string; questionId: string; lastAnswer: unknown; moduleId?: 'physique_03' | 'physique_04' }>
-      if (queue.length) {
-        try {
-          for (const item of queue) await get().logMistake(item)
-          localStorage.removeItem(queueKey)
-        } catch {
-          return
-        }
+      const starsByLevel = snapshot.data().starsByLevel
+      if (starsByLevel && typeof starsByLevel === 'object') {
+        useAppStore.getState().hydrateLevelStars(starsByLevel as Record<string, number>)
       }
     }
   }),
@@ -203,30 +162,23 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     let gained = 0
     await runTransaction(firestore, async (transaction) => {
       const progressRef = doc(firestore, 'progress', uid, 'levels', levelId)
-      const publicRef = doc(firestore, 'publicProfiles', uid)
       const userRef = doc(firestore, 'users', uid)
       const progressSnapshot = await transaction.get(progressRef)
-      const publicSnapshot = await transaction.get(publicRef)
       const userSnapshot = await transaction.get(userRef)
       const previous = progressSnapshot.exists() ? progressSnapshot.data() : null
-      const previousStars = Number(previous?.stars ?? 0)
-      const safeStars = Math.min(3, Math.max(0, Math.round(stars)))
+      const userData = userSnapshot.exists() ? userSnapshot.data() : null
+      const currentStarsByLevel = (userData?.starsByLevel as Record<string, number> | undefined) ?? {}
+      const previousStars = Math.max(Number(previous?.stars ?? 0), Number(currentStarsByLevel[levelId] ?? 0))
+      const safeStars = Math.max(previousStars, Math.min(3, Math.max(0, Math.round(stars))))
       const safeScore = Math.min(100, Math.max(0, Math.round(bestScore)))
       const safeTime = Math.max(0, Math.round(bestTimeSec))
-      const firstCompletion = !progressSnapshot.exists()
+      const firstCompletion = previousStars === 0
       gained = calculateLevelXp(previousStars, safeStars, firstCompletion)
-      const publicData = publicSnapshot.exists() ? publicSnapshot.data() : null
-      const userData = userSnapshot.exists() ? userSnapshot.data() : null
-      const currentXp = Number(publicData?.xp ?? userData?.xp ?? 0)
-      const currentStars = Number(publicData?.totalStars ?? userData?.stars ?? 0)
-      const currentAccuracy = Number(publicData?.accuracy ?? 0)
-      const xp = currentXp + gained
-      const totalStars = currentStars + Math.max(0, safeStars - previousStars)
-      const accuracy = firstCompletion ? safeScore : Math.round((currentAccuracy + safeScore) / 2)
       transaction.update(userRef, {
         xp: increment(gained),
+        [`xpByModule.${moduleId}`]: increment(gained),
         stars: increment(Math.max(0, safeStars - previousStars)),
-        lessonsCompleted: increment(1),
+        starsByLevel: { ...currentStarsByLevel, [levelId]: safeStars },
         name: profile.name,
         group: profile.group
       })
@@ -238,104 +190,8 @@ export const useAuthStore = create<AuthState>((set, get) => ({
         attempts: Number(previous?.attempts ?? 0) + 1,
         completedAt: serverTimestamp()
       })
-      transaction.set(publicRef, {
-        displayName: profile.name,
-        group: profile.group,
-        xp,
-        totalStars,
-        accuracy,
-        levelBadge: xp >= 500 ? 'Gold' : xp >= 150 ? 'Silver' : 'Bronze',
-        moduleId,
-        xpByModule: {
-          ...(publicData?.xpByModule as Record<string, number> | undefined),
-          [moduleId]: Number((publicData?.xpByModule as Record<string, number> | undefined)?.[moduleId] ?? 0) + gained
-        }
-      }, { merge: true })
     })
     return gained
-  },
-  submitResource: async (resourceId, readSeconds, scrollDepth, markStudied, moduleId = 'physique_03') => {
-    const user = get().user
-    const profile = get().profile
-    if (!user || !profile) throw new Error('VERIFICATION_REQUIRED')
-    const uid = user.uid
-    const qualifies = markStudied || (readSeconds >= 20 && scrollDepth >= 0.6)
-    if (!qualifies) return 0
-    let gained = 0
-    await runTransaction(firestore, async (transaction) => {
-      const readingRef = doc(firestore, 'reading', uid, 'resources', resourceId)
-      const publicRef = doc(firestore, 'publicProfiles', uid)
-      const readingSnapshot = await transaction.get(readingRef)
-      if (readingSnapshot.exists()) return
-      const publicSnapshot = await transaction.get(publicRef)
-      const publicData = publicSnapshot.exists() ? publicSnapshot.data() : null
-      gained = 15
-      transaction.set(readingRef, {
-        moduleId,
-        opened: true,
-        readSeconds: Math.max(0, Math.round(readSeconds)),
-        completedAt: serverTimestamp()
-      })
-      transaction.update(doc(firestore, 'users', uid), {
-        xp: increment(gained)
-      })
-      transaction.set(publicRef, {
-        displayName: profile.name,
-        group: profile.group,
-        xp: Number(publicData?.xp ?? 0) + gained,
-        totalStars: Number(publicData?.totalStars ?? 0),
-        accuracy: Number(publicData?.accuracy ?? 0),
-        levelBadge: 'Bronze',
-        moduleId,
-        xpByModule: {
-          ...(publicData?.xpByModule as Record<string, number> | undefined),
-          [moduleId]: Number((publicData?.xpByModule as Record<string, number> | undefined)?.[moduleId] ?? 0) + gained
-        }
-      }, { merge: true })
-    })
-    return gained
-  },
-  loadMistakes: async () => {
-    const user = get().user
-    if (!user) {
-      set({ mistakes: [] })
-      return
-    }
-    const snapshot = await getDocs(collection(firestore, 'mistakes', user.uid, 'items'))
-    const mistakes = snapshot.docs.map((item) => ({
-      id: item.id,
-      ...(item.data() as Omit<MistakeItem, 'id'>)
-    }))
-    set({ mistakes })
-  },
-  logMistake: async ({ chapterId, levelId, questionId, lastAnswer, moduleId = 'physique_03' }) => {
-    const user = get().user
-    if (!user) {
-      const key = 'physique-2cps:mistake-queue'
-      const queued = JSON.parse(localStorage.getItem(key) ?? '[]') as unknown[]
-      queued.push({ chapterId, levelId, questionId, lastAnswer, moduleId, queuedAt: Date.now() })
-      localStorage.setItem(key, JSON.stringify(queued))
-      return
-    }
-    const ref = doc(firestore, 'mistakes', user.uid, 'items', questionId)
-    await runTransaction(firestore, async (transaction) => {
-      const existing = await transaction.get(ref)
-      const wrongCount = existing.exists() ? Number(existing.data().wrongCount ?? 0) + 1 : 1
-      transaction.set(ref, {
-        moduleId,
-        chapterId,
-        levelId,
-        questionId,
-        wrongCount,
-        lastWrongAt: serverTimestamp(),
-        lastAnswer
-      })
-    })
-  },
-  graduateMistake: async (questionId) => {
-    const user = get().user
-    if (!user) return
-    await deleteDoc(doc(firestore, 'mistakes', user.uid, 'items', questionId))
   },
   deleteAccount: async (password) => {
     const user = get().user
@@ -349,8 +205,6 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     await Promise.all(progressDocs.docs.map((snapshot) => deleteDoc(snapshot.ref)))
     const readingDocs = await getDocs(collection(firestore, 'reading', user.uid, 'resources'))
     await Promise.all(readingDocs.docs.map((snapshot) => deleteDoc(snapshot.ref)))
-    const mistakeDocs = await getDocs(collection(firestore, 'mistakes', user.uid, 'items'))
-    await Promise.all(mistakeDocs.docs.map((snapshot) => deleteDoc(snapshot.ref)))
     if (profile?.matricule) await deleteDoc(doc(firestore, 'matricules', profile.matricule))
     await deleteUser(user)
   }

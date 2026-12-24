@@ -96,6 +96,7 @@ export const seedData: LearningData = {
         { id: 'ondes-acoustiques', title: { fr: 'Réflexion acoustique', ar: 'الانعكاس الصوتي' , en: 'Acoustic Reflection' }, summary: { fr: 'Dans un tube, pression et vitesse particulaire possèdent des composantes incidente et réfléchie; leur rapport caractérise l’impédance acoustique.', ar: 'في الأنبوب، تتكون الضغوط والسرعة الجسيمية من مركبتين ساقطة ومنعكسة؛ وتحدد نسبتهما الممانعة الصوتية.' }, formula: 'p_i=\\rho V u_i,\\qquad R_p=\\frac{\\alpha-\\rho VS}{\\alpha+\\rho VS}' }
       ]
     }
+
   ],
   questions: [
     { id: 'q-ch1-1', chapterId: 'ch1', needsReview: false, prompt: { fr: 'Pour un oscillateur harmonique conservatif, quelle équation décrit son mouvement ?', ar: 'بالنسبة لمذبذب توافقي محافظ، أي معادلة تصف حركته؟' }, choices: [{ fr: "$\\ddot{q}+\\omega_0^2 q=0$", ar: "$\\ddot{q}+\\omega_0^2 q=0$" }, { fr: "$\\ddot{q}+2\\delta\\dot{q}=F(t)$", ar: "$\\ddot{q}+2\\delta\\dot{q}=F(t)$" }, { fr: "$\\dot{q}=\\omega_0 q$", ar: "$\\dot{q}=\\omega_0 q$" }, { fr: "$\\ddot{q}-\\omega_0^2 q=0$", ar: "$\\ddot{q}-\\omega_0^2 q=0$" }], answer: 0, explanation: { fr: 'Dans le cas conservatif, il n’y a ni amortissement ni excitation : l’accélération est proportionnelle à l’opposée du déplacement.', ar: 'في الحالة المحافظة لا يوجد خمود ولا استثارة: التسارع يتناسب عكسياً مع الإزاحة.' } },
@@ -3141,3 +3142,216 @@ export const seedData: LearningData = {
     }
   ]
 }
+
+// The expanded bank supersedes older seed entries that reused question IDs.
+const seenQuestionIds = new Set<string>()
+seedData.questions = [...seedData.questions].reverse().filter((question) => {
+  if (seenQuestionIds.has(question.id)) return false
+  seenQuestionIds.add(question.id)
+  return true
+}).reverse()
+
+const englishLessonSummaries: Record<string, string> = {
+      lagrange: 'Write the Lagrangian as kinetic energy Ec minus potential energy Ep, then apply Lagrange’s equations.',
+      harmonique: 'For a conservative one-degree-of-freedom oscillator, the natural angular frequency depends on the system’s stiffness and inertia.',
+      'ressort-masse': 'For a mass m attached to a spring of stiffness k, the natural angular frequency sets the period of free oscillation.',
+      'energie-conservation': 'Without damping or external excitation, kinetic and potential energy exchange while their sum remains constant.',
+      'pendule-simple': 'At small amplitudes, sin θ ≈ θ, so a simple pendulum behaves like a harmonic oscillator.',
+      'circuit-lc': 'In an ideal LC circuit, charge q oscillates freely between the capacitor and the inductor.',
+      'ressorts-equivalents': 'Series and parallel spring arrangements change the system’s equivalent stiffness.',
+      amorti: 'In the underdamped regime, motion combines exponential decay with a pseudo-periodic oscillation.',
+      regimes: 'Comparing δ with ω₀ distinguishes the three damping regimes.',
+      'amortissement-visqueux': 'Viscous friction acts opposite to velocity and is proportional to it.',
+      'pulsation-amortie': 'In the underdamped regime, oscillation has a real angular frequency below the natural frequency.',
+      'decrement-logarithmique': 'The logarithmic decrement compares successive same-sign amplitudes separated by one pseudo-period.',
+      'facteur-qualite': 'With weak damping, the quality factor increases as energy dissipation decreases.',
+      'fonction-dissipation': 'Rayleigh’s dissipation function represents half the instantaneous power dissipated by a viscous damper.',
+      forcee: 'In steady sinusoidal operation, amplitude depends on excitation frequency, damping, and natural frequency.',
+      impedance: 'The terminal impedance relates force to velocity at the excitation point.',
+      'regime-permanent': 'Once the transient has decayed, the sinusoidal response has the excitation frequency and an amplitude set by impedance.',
+      'phase-forcee': 'A forced response is generally out of phase with the applied force; the phase lag depends on frequency and damping.',
+      'pulsation-resonance': 'For a viscously damped oscillator, the amplitude peaks below the natural frequency when damping permits a resonance peak.',
+      'bande-passante': 'With weak damping, resonance bandwidth is related to damping and the quality factor.',
+      'excitation-support': 'An imposed support displacement acts as a generalized force that depends on its displacement and velocity.',
+      modes: 'Natural angular frequencies are found from the characteristic determinant for a two-degree-of-freedom system.',
+      battement: 'Beats occur when two nearby angular frequencies are superposed.',
+      'coordonnees-couplees': 'A two-degree-of-freedom system requires two independent coordinates and two coupled equations of motion.',
+      'modes-propres': 'Natural frequencies are obtained by setting the dynamic determinant of the undamped system to zero.',
+      'couplage-elastique': 'For two identical masses attached to identical springs and coupled by a central spring, the modes are in phase and out of phase.',
+      'echange-energie': 'In two weakly coupled oscillators with nearby frequencies, energy periodically transfers between the oscillators.',
+      corde: 'An incident sinusoidal wave differs from its reflected wave by its direction of propagation.',
+      reflexion: 'The reflection coefficient compares incident and reflected amplitudes and depends on characteristic impedance and terminal loading.',
+      'ondes-stationnaires': 'Total reflection can produce fixed nodes and antinodes on a string or inside a waveguide.',
+      'corde-impedance': 'The wave speed and characteristic impedance of a stretched string depend on tension T and linear mass density μ.',
+      'extrema-reflexion': 'The phase of the reflection coefficient determines the locations of maxima and minima in the resulting amplitude.',
+      'ondes-acoustiques': 'In a tube, pressure and particle velocity each have incident and reflected components; their ratio characterizes acoustic impedance.'
+    }
+
+    const englishQuestionTranslations: Record<string, { prompt: string; explanation: string; choices?: string[] }> = {
+      'q-ch1-1': {
+        prompt: 'Which equation describes the motion of a conservative harmonic oscillator?',
+        explanation: 'In the conservative case there is neither damping nor excitation: acceleration is proportional to the negative of displacement.'
+      },
+      'q-ch2-1': {
+        prompt: 'For which regime should δ be compared with ω₀?',
+        explanation: 'δ is the damping coefficient and ω₀ the natural angular frequency; comparing them determines the regime.',
+        choices: ['Free damped oscillations', 'Electromagnetic waves', 'Static equilibrium', 'Forced resonance']
+      },
+      'q-ch3-1': {
+        prompt: 'In the ENSH 2026 solution, when ω = √(K/m), what is the terminal impedance in the case shown?',
+        explanation: 'At ω = √(K/m), the mass and stiffness terms in the impedance cancel, leaving ZT = α.'
+      },
+      'q-ch4-1': {
+        prompt: 'How are the natural angular frequencies of a two-degree-of-freedom system obtained?',
+        explanation: 'The eigenvalue problem uses the stiffness matrix K and inertia matrix M.',
+        choices: ['From det(K − ω²M) = 0', 'From Ec = Ep', 'From R = 1', 'From v = λf']
+      },
+      'q-ch5-1': {
+        prompt: 'For a string under tension T, how can an incident wave traveling toward decreasing x and a reflected wave be written?',
+        explanation: 'The term eʲ(ωt−kx) represents a progressive incident wave; eʲ(ωt+kx) represents a reflected wave.'
+      },
+      'q-ch5-2': {
+        prompt: 'When α = Zc, what is the displacement reflection coefficient according to the solution?',
+        explanation: 'With α = Zc, the terminal impedance is matched and there is no reflected wave in this configuration.',
+        choices: ['The coefficient is zero: r = 0', 'The coefficient is 1', 'The coefficient is −1', 'The coefficient is infinite']
+      },
+      'q-ch5-3': {
+        prompt: 'Which relation gives the displacement reflection coefficient in terms of Zc and ZT?',
+        explanation: 'This standard relation connects characteristic impedance Zc to terminal impedance ZT.'
+      },
+      'q-ch1-2': {
+        prompt: 'For a mass m connected to a spring of stiffness k, what is the natural angular frequency?',
+        explanation: 'Linearizing around equilibrium gives ω₀² = k/m, so ω₀ = √(k/m).'
+      },
+      'q-ch1-3': {
+        prompt: 'What is the period of an ideal mass–spring oscillator?',
+        explanation: 'Since T₀ = 2π/ω₀ and ω₀ = √(k/m), T₀ = 2π√(m/k).'
+      },
+      'q-ch1-4': {
+        prompt: 'What is the natural angular frequency of a simple pendulum at small angles?',
+        explanation: 'Using the small-angle approximation, the equation is θ̈ + (g/l)θ = 0.'
+      },
+      'q-ch1-5': {
+        prompt: 'In an ideal LC circuit, which angular frequency characterizes the free oscillation of charge?',
+        explanation: 'The equation q̈ + q/(LC) = 0 gives ω₀² = 1/(LC).'
+      },
+      'q-ch1-6': {
+        prompt: 'Which quantity remains constant for an undamped free oscillator?',
+        explanation: 'Kinetic and potential energy exchange; their sum remains constant when there is no dissipation.',
+        choices: ['Total mechanical energy', 'Kinetic energy alone', 'Potential energy alone', 'Velocity at every instant']
+      },
+      'q-ch1-7': {
+        prompt: 'Two springs with stiffnesses k₁ and k₂ are connected in series. What is their equivalent stiffness?',
+        explanation: 'In series, extensions add under the same force, so 1/keq = 1/k₁ + 1/k₂.'
+      },
+      'q-ch2-2': {
+        prompt: 'What is the force exerted by a viscous damper with coefficient α?',
+        explanation: 'Viscous friction is proportional to velocity and acts opposite to the motion.'
+      },
+      'q-ch2-3': {
+        prompt: 'In q̈ + 2δq̇ + ω₀²q = 0, how is δ related to viscous coefficient α for a mass m?',
+        explanation: 'Dividing m q̈ + αq̇ + kq = 0 by m gives α/m = 2δ as the coefficient of q̇.'
+      },
+      'q-ch2-4': {
+        prompt: 'Which condition corresponds to the underdamped (pseudo-periodic) regime?',
+        explanation: 'When δ < ω₀, the roots are complex conjugates and the response oscillates with a decaying envelope.'
+      },
+      'q-ch2-5': {
+        prompt: 'Which angular frequency describes oscillations in the underdamped regime?',
+        explanation: 'The damped angular frequency is the imaginary part of the roots: ωd = √(ω₀² − δ²).'
+      },
+      'q-ch2-6': {
+        prompt: 'How is logarithmic decrement defined from two successive maxima with the same sign?',
+        explanation: 'The decrement is the logarithm of the ratio of successive amplitudes measured at the same phase.'
+      },
+      'q-ch2-7': {
+        prompt: 'Which Rayleigh dissipation function corresponds to a viscous damper with coefficient α?',
+        explanation: 'The dissipation function is half the viscous power αq̇².'
+      },
+      'q-ch3-2': {
+        prompt: 'Which equation describes a mass–spring–damper driven by a harmonic force F₀ cos(Ωt)?',
+        explanation: 'Newton’s law combines inertia, damping, elastic restoring force, and the applied force.'
+      },
+      'q-ch3-3': {
+        prompt: 'Which expression gives the steady-state amplitude of a forced, damped harmonic oscillator?',
+        explanation: 'The steady harmonic response is obtained by dividing F₀/m by the magnitude of the dynamic stiffness.'
+      },
+      'q-ch3-4': {
+        prompt: 'With weak viscous damping, which angular frequency maximizes displacement amplitude?',
+        explanation: 'Setting the derivative of amplitude with respect to Ω to zero gives ΩR² = ω₀² − 2δ²; the radicand must be non-negative.'
+      },
+      'q-ch3-5': {
+        prompt: 'How is the quality factor Q approximated for weak damping?',
+        explanation: 'When δ ≪ ω₀, the quality factor is inversely proportional to damping.'
+      },
+      'q-ch3-6': {
+        prompt: 'Which terminal mechanical impedance corresponds to a mass m, damper α, and spring k?',
+        explanation: 'For sinusoidal motion, inertia contributes jmΩ, the spring −jk/Ω, and the damper α.'
+      },
+      'q-ch3-7': {
+        prompt: 'Which equation describes a mass whose support moves as y(t), with viscous damping?',
+        explanation: 'The relative spring deformation is x−y and the relative damper velocity is ẋ−ẏ; moving these terms to the right gives this equation.'
+      },
+      'q-ch4-2': {
+        prompt: 'How many independent generalized coordinates describe two coupled masses, each moving along one axis?',
+        explanation: 'Each mass has an independent displacement here, so the system has two degrees of freedom.',
+        choices: ['Two', 'One', 'Three', 'None']
+      },
+      'q-ch4-3': {
+        prompt: 'Which characteristic condition determines the natural frequencies of an undamped linear system?',
+        explanation: 'A nonzero modal solution exists when the dynamic matrix K − ω²M is singular.'
+      },
+      'q-ch4-4': {
+        prompt: 'For two identical oscillators connected by a central spring kc, which angular frequency corresponds to the in-phase mode?',
+        explanation: 'In phase, both ends of the coupling spring move together, so it adds no restoring force to this mode.'
+      },
+      'q-ch4-5': {
+        prompt: 'In the same symmetric system, which angular frequency corresponds to the out-of-phase mode?',
+        explanation: 'Out of phase, the central spring stretches by twice the modal displacement; modal stiffness becomes k + 2kc.'
+      },
+      'q-ch4-6': {
+        prompt: 'Under which conditions does the beat phenomenon described in the course occur?',
+        explanation: 'Superposing two nearby angular frequencies produces a slow modulation of amplitude.',
+        choices: ['Two oscillations with nearby frequencies are superposed', 'Only one frequency is present', 'The frequencies are far apart', 'The system is static']
+      },
+      'q-ch4-7': {
+        prompt: 'Which element creates elastic coupling between two mechanical oscillators?',
+        explanation: 'The course distinguishes elastic (spring), inertial (mass), and viscous (damper) coupling.',
+        choices: ['A spring connecting the subsystems', 'A damper attached only to the frame', 'An isolated stationary mass', 'A light source']
+      },
+      'q-ch5-4': {
+        prompt: 'What is the speed of a transverse wave on a string with tension T and linear mass density μ?',
+        explanation: 'For an ideal string, wave speed is the square root of tension divided by linear mass density.'
+      },
+      'q-ch5-5': {
+        prompt: 'What is the characteristic impedance of this stretched string?',
+        explanation: 'For a string, Zc = μV; substituting V = √(T/μ) gives √(μT).'
+      },
+      'q-ch5-6': {
+        prompt: 'For a standing wave with |R| < 1, which expression gives the ratio of maximum to minimum amplitude?',
+        explanation: 'The amplitude envelopes are Ymax = 1 + |R| and Ymin = 1 − |R|, which gives this ratio.'
+      },
+      'q-ch5-7': {
+        prompt: 'In the ENSH acoustics solution, which pressure reflection coefficient is obtained at the damped end?',
+        explanation: 'The dynamic boundary condition gives the reflected-to-incident pressure ratio in this form.'
+      }
+    }
+
+    for (const chapter of seedData.chapters) {
+      for (const lesson of chapter.lessons) {
+        const summary = englishLessonSummaries[lesson.id]
+        if (summary && !lesson.summary.en) lesson.summary.en = summary
+      }
+    }
+
+    for (const question of seedData.questions) {
+      const translation = englishQuestionTranslations[question.id]
+      if (!translation) continue
+      if (!question.prompt.en) question.prompt.en = translation.prompt
+      if (!question.explanation.en) question.explanation.en = translation.explanation
+      question.choices.forEach((choice, index) => {
+        if (choice.en) return
+        const french = choice.fr ?? ''
+        choice.en = translation.choices?.[index] ?? (french.trim().startsWith('$') ? french : '')
+      })
+    }

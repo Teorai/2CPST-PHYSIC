@@ -11,12 +11,7 @@ export function detectLanguage(): Language {
 
 export function localizedText(map: LanguageMap | undefined, language: Language): string {
   if (!map) return ''
-  const chain: Language[] = language === 'en' ? ['en', 'fr', 'ar'] : [language, 'fr', 'en', 'ar']
-  for (const key of chain) {
-    const value = map[key]?.trim()
-    if (value) return value
-  }
-  return ''
+  return map[language]?.trim() ?? ''
 }
 
 export function migrateLanguageMap(value: unknown): LanguageMap {
@@ -32,7 +27,6 @@ export function migrateLanguageMap(value: unknown): LanguageMap {
       map.ar = candidate[`${language.toUpperCase()}AR`] as string
     }
   }
-  if (!map.en) map.en = map.fr || map.ar || ''
   return map
 }
 

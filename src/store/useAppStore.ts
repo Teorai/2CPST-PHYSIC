@@ -29,9 +29,11 @@ interface AppState {
   setTheme: (theme: ColorTheme) => void
   setBackgroundMode: (mode: BackgroundMode) => void
   setDisplayName: (name: string) => void
+  setPoints: (points: number) => void
   awardPoints: (amount: number) => void
   completeLesson: (id: string) => void
   recordLevelResult: (levelId: string, result: Omit<LevelResult, 'attempts'>) => void
+  hydrateLevelStars: (starsByLevel: Record<string, number>) => void
   markSectionStudied: (id: string) => void
   loadData: () => Promise<void>
   replaceData: (data: LearningData) => Promise<void>
@@ -43,7 +45,7 @@ export const useAppStore = create<AppState>()(persist((set, get) => ({
   theme: 'dark',
   backgroundMode: 'full',
   displayName: 'Élève',
-  points: 120,
+  points: 0,
   completedLessons: [],
   levelResults: {},
   studiedSections: [],
@@ -57,6 +59,7 @@ export const useAppStore = create<AppState>()(persist((set, get) => ({
     localStorage.setItem('physique-2cps:last-module', currentModuleId)
   },
   setDisplayName: (displayName) => set({ displayName: displayName.trim() || 'Élève' }),
+  setPoints: (points) => set({ points: Math.max(0, Math.floor(points)) }),
   awardPoints: (amount) => {
     set((state) => ({ points: state.points + Math.max(0, amount) }))
   },
@@ -75,6 +78,21 @@ export const useAppStore = create<AppState>()(persist((set, get) => ({
           }
         : { ...result, attempts: 1 }
       return { levelResults: { ...state.levelResults, [levelId]: merged } }
+    })
+  },
+  hydrateLevelStars: (starsByLevel) => {
+    set((state) => {
+      const levelResults = { ...state.levelResults }
+      for (const [levelId, stars] of Object.entries(starsByLevel)) {
+        const safeStars = Math.min(3, Math.max(0, Math.floor(Number(stars) || 0)))
+        const current = levelResults[levelId]
+        if (safeStars > (current?.stars ?? 0)) {
+          levelResults[levelId] = current
+            ? { ...current, stars: safeStars }
+            : { stars: safeStars, bestScorePercent: 0, bestTimeSec: 0, attempts: 0 }
+        }
+      }
+      return { levelResults }
     })
   },
   markSectionStudied: (id) => {

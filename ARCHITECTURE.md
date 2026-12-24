@@ -35,5 +35,3 @@ Sur Blaze, déplacer le calcul XP, les validations de niveau, l’anti-farming e
 `src/modules/modules.ts` is the source of truth for module titles, status and background scene IDs. Existing and newly authored chapters, lessons and questions carry `moduleId`.
 
 The initial loading view owns the lazy atom scene. Normal screens use `LiveBackground` with the calm, waves/vibration or electromagnetism/optics scene selected by route/module context. The live host uses fixed-step canvas rendering and releases lazy scene resources on unmount.
-
-`mistakes/{uid}/items/{questionId}` stores owner-only mistake records. Guest mistakes queue in localStorage and synchronize after login.
