@@ -12,7 +12,7 @@ import {
   EmailAuthProvider,
   type User
 } from 'firebase/auth'
-import { collection, deleteDoc, doc, getDocs, increment, onSnapshot, runTransaction, serverTimestamp, updateDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDocs, increment, onSnapshot, runTransaction, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore'
 import { auth, firestore } from '../lib/firebase'
 import { isEnshEmail, isValidMatricule, normalizeEmail } from '../utils/identity'
 import { calculateLevelXp } from '../config/xp'
@@ -43,6 +43,18 @@ interface AuthState {
   updateProfile: (patch: Partial<Pick<StudentProfile, 'name' | 'group' | 'language' | 'theme'>>) => Promise<void>
   deleteAccount: (password: string) => Promise<void>
   submitLevel: (levelId: string, stars: number, bestScore: number, bestTimeSec: number, moduleId?: 'physique_03' | 'physique_04') => Promise<number>
+  submitFocusSession: (earnedXp: number, moduleId?: 'physique_03' | 'physique_04') => Promise<number>
+}
+
+function userProfileFields(user: User, profile: StudentProfile | null) {
+  return {
+    name: profile?.name?.trim() || user.displayName?.trim() || user.email?.split('@')[0] || 'Student',
+    group: profile?.group ?? '',
+    matricule: profile?.matricule ?? '',
+    email: profile?.email ?? user.email ?? '',
+    language: profile?.language ?? 'en',
+    theme: profile?.theme ?? 'dark'
+  }
 }
 
 export const useAuthStore = create<AuthState>((set, get) => ({
@@ -174,9 +186,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
     set({ profile: get().profile ? { ...get().profile!, ...patch } : null })
   },
   submitLevel: async (levelId, stars, bestScore, bestTimeSec, moduleId = 'physique_03') => {
-    const user = get().user
+    const user = auth.currentUser
     const profile = get().profile
-    if (!user || !profile) throw new Error('VERIFICATION_REQUIRED')
+    if (!user) throw new Error('NOT_SIGNED_IN')
     const uid = user.uid
     let gained = 0
     await runTransaction(firestore, async (transaction) => {
@@ -193,14 +205,13 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       const safeTime = Math.max(0, Math.round(bestTimeSec))
       const firstCompletion = previousStars === 0
       gained = calculateLevelXp(previousStars, safeStars, firstCompletion)
-      transaction.update(userRef, {
+      transaction.set(userRef, {
+        ...userProfileFields(user, profile),
         xp: increment(gained),
-        [`xpByModule.${moduleId}`]: increment(gained),
+        xpByModule: { [moduleId]: increment(gained) },
         stars: increment(Math.max(0, safeStars - previousStars)),
         starsByLevel: { ...currentStarsByLevel, [levelId]: safeStars },
-        name: profile.name,
-        group: profile.group
-      })
+      }, { merge: true })
       transaction.set(progressRef, {
         moduleId,
         stars: safeStars,
@@ -211,6 +222,18 @@ export const useAuthStore = create<AuthState>((set, get) => ({
       })
     })
     return gained
+  },
+  submitFocusSession: async (earnedXp, moduleId = 'physique_03') => {
+    const user = auth.currentUser
+    if (!user) throw new Error('NOT_SIGNED_IN')
+    const safeEarnedXp = Math.max(0, Math.floor(earnedXp))
+    if (safeEarnedXp === 0) return 0
+    await setDoc(doc(firestore, 'users', user.uid), {
+      ...userProfileFields(user, get().profile),
+      xp: increment(safeEarnedXp),
+      xpByModule: { [moduleId]: increment(safeEarnedXp) }
+    }, { merge: true })
+    return safeEarnedXp
   },
   deleteAccount: async (password) => {
     const user = get().user

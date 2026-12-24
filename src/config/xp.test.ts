@@ -10,6 +10,10 @@ describe('XP calculation', () => {
     expect(calculateLevelXp(2, 2, false)).toBe(0)
   })
 
+  it('awards positive XP for a completed Focus session', () => {
+    expect(calculateLevelXp(0, 2, true)).toBeGreaterThan(0)
+  })
+
   it('awards only the improvement when stars increase', () => {
     expect(calculateLevelXp(1, 3, false)).toBe(50 - 10)
   })

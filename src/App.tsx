@@ -17,9 +17,11 @@ import { ModuleGateway } from './components/ModuleGateway'
 import { getModule } from './modules/modules'
 import { EquationBuilder } from './components/EquationBuilder'
 import { buildChallengeCard } from './utils/challengeCard'
+import { deduplicateLeaderboardEntries, type LeaderboardEntry } from './utils/leaderboard'
 import Diagram, { diagramForLesson } from './components/diagrams'
 import type { DiagramId } from './components/diagrams'
 import { chapterLevels, getLevel, starsForScore } from './utils/levels'
+import { calculateLevelXp } from './config/xp'
 
 const LiveBackground = lazy(() => import('./components/LiveBackground'))
 
@@ -76,7 +78,7 @@ const copy = {
     question: 'QUESTION', focusEyebrow: 'MODE FOCUS · 10 MIN', exit: 'Quitter',
     exitConfirm: 'Quitter le niveau ? La progression en cours sera perdue.',
     retry: 'Réessayer', challengeFriend: 'Défier un camarade', challengeCopied: 'Défi copié',
-    xpWriteError: 'La progression est enregistrée localement, mais la synchronisation XP a échoué.',
+    xpWriteError: 'Impossible d’enregistrer les XP sur votre compte. Vérifiez la connexion et réessayez.',
     required: 'requis',
     currentPassword: 'Mot de passe actuel', newPassword: 'Nouveau mot de passe',
     changePassword: 'Changer le mot de passe', updated: 'Modifié',
@@ -115,7 +117,7 @@ const copy = {
     question: 'السؤال', focusEyebrow: 'وضع التركيز · 10 دقائق', exit: 'خروج',
     exitConfirm: 'هل تريد مغادرة المستوى؟ سيُفقد التقدم الحالي.',
     retry: 'إعادة المحاولة', challengeFriend: 'تحدَّ زميلًا', challengeCopied: 'تم نسخ التحدي',
-    xpWriteError: 'تم حفظ التقدم محليًا، لكن تعذرت مزامنة نقاط XP.',
+    xpWriteError: 'تعذر حفظ نقاط XP في حسابك. تحقق من الاتصال وحاول مجددًا.',
     required: 'مطلوب',
     currentPassword: 'كلمة المرور الحالية', newPassword: 'كلمة مرور جديدة',
     changePassword: 'تغيير كلمة المرور', updated: 'تم التحديث',
@@ -154,7 +156,7 @@ const copy = {
     question: 'QUESTION', focusEyebrow: 'FOCUS MODE · 10 MIN', exit: 'Exit',
     exitConfirm: 'Leave this level? Your current progress will be lost.',
     retry: 'Retry', challengeFriend: 'Challenge a friend', challengeCopied: 'Challenge copied',
-    xpWriteError: 'Progress was saved locally, but XP synchronization failed.',
+    xpWriteError: 'XP could not be saved to your account. Check your connection and try again.',
     required: 'required',
     currentPassword: 'Current password', newPassword: 'New password',
     changePassword: 'Change password', updated: 'Updated',
@@ -767,12 +769,18 @@ function Quiz() {
     const pct = shuffledQuestions.length ? (score / shuffledQuestions.length) * 100 : 0
     const stars = starsForScore(pct, totalSec, targetTimeSec)
     if (level) useAppStore.getState().recordLevelResult(level.id, { stars, bestScorePercent: pct, bestTimeSec: totalSec })
-    void useAuthStore.getState().submitLevel(level?.id ?? 'focus-session', stars, pct, totalSec, moduleId)
+    const focusXp = level ? 0 : calculateLevelXp(0, stars, true)
+    if (!level) setXpGain(focusXp)
+    const submission = level
+      ? useAuthStore.getState().submitLevel(level.id, stars, pct, totalSec, moduleId)
+      : useAuthStore.getState().submitFocusSession(focusXp, moduleId)
+    void submission
       .then((gain) => {
         setXpGain(gain)
       })
       .catch((error: unknown) => {
-        console.error('Failed to save quiz XP and stars:', error)
+        const firebaseError = error as { code?: string; message?: string } | null
+        console.error('XP sync failed:', firebaseError?.code, firebaseError?.message)
         setCompletionError(t.xpWriteError)
       })
     setFinished(true)
@@ -844,7 +852,7 @@ function Leaderboard() {
   const authUser = useAuthStore((s) => s.user)
   const authLoading = useAuthStore((s) => s.loading)
   const profile = useAuthStore((s) => s.profile)
-  const [scores, setScores] = useState<Array<{ uid: string; name: string; group: string; points: number; accuracy: number; stars: number; xpByModule: Record<string, number> }>>([])
+  const [scores, setScores] = useState<LeaderboardEntry[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [filter, setFilter] = useState<'all' | 'group'>('all')
@@ -865,11 +873,10 @@ function Leaderboard() {
     const load = async () => {
       try {
         const snapshot = await getDocsFromServer(query(collection(firestore, 'users'), orderBy('xp', 'desc'), limit(50)))
-        const entriesByUid = new Map<string, { uid: string; name: string; group: string; points: number; accuracy: number; stars: number; xpByModule: Record<string, number> }>()
-        snapshot.docs.forEach((item) => {
+        const entries: LeaderboardEntry[] = snapshot.docs.map((item) => {
           const data = item.data()
           const points = Number(data.xp ?? 0)
-          entriesByUid.set(item.id, {
+          return {
             uid: item.id,
             name: String(data.name ?? data.displayName ?? (language === 'ar' ? 'طالب' : language === 'en' ? 'Student' : 'Élève')).trim(),
             group: String(data.group ?? ''),
@@ -877,10 +884,9 @@ function Leaderboard() {
             accuracy: Number(data.accuracy ?? 0),
             stars: Number(data.stars ?? 0),
             xpByModule: (data.xpByModule as Record<string, number> | undefined) ?? { physique_03: points, physique_04: 0 }
-          })
+          }
         })
-        const entries = Array.from(entriesByUid.values())
-        if (!cancelled) setScores(entries)
+        if (!cancelled) setScores(deduplicateLeaderboardEntries(entries))
       } catch (loadError) {
         console.error('Failed to load leaderboard:', loadError)
         if (!cancelled) {
