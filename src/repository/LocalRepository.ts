@@ -8,7 +8,19 @@ const STORAGE_KEY = 'physique-2cps:data:v1'
 function mergeMap(saved: LanguageMap, canonical?: LanguageMap): LanguageMap {
   const merged = { ...saved }
   for (const language of ['fr', 'en', 'ar'] as const) {
-    if (!merged[language]?.trim() && canonical?.[language]?.trim()) merged[language] = canonical[language]
+    const savedText = merged[language]?.trim()
+    const canonicalText = canonical?.[language]?.trim()
+    if (!savedText && canonicalText) {
+      merged[language] = canonicalText
+    } else if (
+      language === 'en' &&
+      savedText &&
+      savedText === merged.fr?.trim() &&
+      canonicalText &&
+      canonicalText !== canonical?.fr?.trim()
+    ) {
+      merged.en = canonicalText
+    }
   }
   return merged
 }

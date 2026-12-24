@@ -30,7 +30,6 @@ interface AppState {
   setBackgroundMode: (mode: BackgroundMode) => void
   setDisplayName: (name: string) => void
   setPoints: (points: number) => void
-  awardPoints: (amount: number) => void
   completeLesson: (id: string) => void
   recordLevelResult: (levelId: string, result: Omit<LevelResult, 'attempts'>) => void
   hydrateLevelStars: (starsByLevel: Record<string, number>) => void
@@ -60,9 +59,6 @@ export const useAppStore = create<AppState>()(persist((set, get) => ({
   },
   setDisplayName: (displayName) => set({ displayName: displayName.trim() || 'Élève' }),
   setPoints: (points) => set({ points: Math.max(0, Math.floor(points)) }),
-  awardPoints: (amount) => {
-    set((state) => ({ points: state.points + Math.max(0, amount) }))
-  },
   completeLesson: (id) => {
     if (!get().completedLessons.includes(id)) set((state) => ({ completedLessons: [...state.completedLessons, id] }))
   },
@@ -110,10 +106,13 @@ export const useAppStore = create<AppState>()(persist((set, get) => ({
   name: 'physique-2cps:app:v1',
   partialize: (state) => ({
     language: state.language, theme: state.theme, backgroundMode: state.backgroundMode,
-    displayName: state.displayName, points: state.points,
+    displayName: state.displayName,
     completedLessons: state.completedLessons,
     levelResults: state.levelResults,
     studiedSections: state.studiedSections,
     currentModuleId: state.currentModuleId
-  })
+  }),
+  onRehydrateStorage: () => (state) => {
+    state?.setPoints(0)
+  }
 }))

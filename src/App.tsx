@@ -10,7 +10,7 @@ import { MathText } from './components/MathText'
 import { localizedText } from './utils/i18n'
 import { useAuthStore } from './store/useAuthStore'
 import { AuthEntry, LoginPage, RegisterPage } from './components/AuthPages'
-import { collection, doc, getDoc, getDocs, limit, orderBy, query } from 'firebase/firestore'
+import { collection, doc, getDoc, getDocsFromServer, limit, orderBy, query } from 'firebase/firestore'
 import { firestore } from './lib/firebase'
 import { LoadingSplash } from './components/LoadingSplash'
 import { ModuleGateway } from './components/ModuleGateway'
@@ -68,7 +68,7 @@ const copy = {
     calm: 'Calme', off: 'Désactivé', backgroundHint: 'Le mode calme est activé automatiquement pendant le quiz.',
     preferences: 'Préférences', settingsIntro: 'Tes préférences sont enregistrées sur cet appareil.',
     languageName: 'Langue', change: 'Modifier', brandTagline: 'Espace d’étude',
-    breadcrumb: 'ESPACE D’APPRENTISSAGE', navCaption: 'ESPACE ÉLÈVE', offline: 'Mode hors ligne actif',
+    breadcrumb: 'ESPACE D’APPRENTISSAGE', navCaption: 'ESPACE ÉLÈVE',
     roadEyebrow: 'PARCOURS', chapterLabel: 'CHAPITRE', stageLabel: 'ÉTAPE',
     courseEyebrow: 'BIBLIOTHÈQUE', profileEyebrow: 'ESPACE PERSONNEL', student: 'ÉLÈVE',
     community: 'COMMUNAUTÉ', formulaReference: 'RELATION À TITRE ILLUSTRATIF',
@@ -107,7 +107,7 @@ const copy = {
     calm: 'هادئ', off: 'إيقاف', backgroundHint: 'يتم تفعيل الوضع الهادئ تلقائيًا أثناء الاختبار.',
     preferences: 'التفضيلات', settingsIntro: 'تُحفظ تفضيلاتك على هذا الجهاز.',
     languageName: 'اللغة', change: 'تغيير', brandTagline: 'مساحة الدراسة',
-    breadcrumb: 'مساحة التعلم', navCaption: 'مساحة الطالب', offline: 'وضع العمل دون اتصال نشط',
+    breadcrumb: 'مساحة التعلم', navCaption: 'مساحة الطالب',
     roadEyebrow: 'المسار', chapterLabel: 'الفصل', stageLabel: 'المرحلة',
     courseEyebrow: 'المكتبة', profileEyebrow: 'المساحة الشخصية', student: 'طالب',
     community: 'المجتمع', formulaReference: 'علاقة توضيحية',
@@ -146,7 +146,7 @@ const copy = {
     calm: 'Calm', off: 'Off', backgroundHint: 'Calm mode is activated automatically during quizzes.',
     preferences: 'Preferences', settingsIntro: 'Your preferences are saved on this device.',
     languageName: 'Language', change: 'Change', brandTagline: 'Study space',
-    breadcrumb: 'LEARNING SPACE', navCaption: 'STUDENT SPACE', offline: 'Offline mode active',
+    breadcrumb: 'LEARNING SPACE', navCaption: 'STUDENT SPACE',
     roadEyebrow: 'ROAD', chapterLabel: 'CHAPTER', stageLabel: 'STAGE',
     courseEyebrow: 'LIBRARY', profileEyebrow: 'PERSONAL SPACE', student: 'STUDENT',
     community: 'COMMUNITY', formulaReference: 'ILLUSTRATIVE RELATION',
@@ -310,7 +310,7 @@ function Sidebar() {
     <Link to="/" className="brand"><span className="brand-mark"><Icon name="atom" size={22} /></span><span>Physique <small>2CPS · {t.brandTagline}</small></span></Link>
     <div className="nav-caption">{t.navCaption}</div>
     <nav>{primary.map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => `nav-link nav-primary ${isActive ? 'active' : ''}`}><span className="nav-icon"><Icon name={icon} size={18} /></span>{label}</NavLink>)}{secondary.map(([to, icon, label]) => <NavLink key={to} to={to} className={({ isActive }) => `nav-link nav-secondary ${isActive ? 'active' : ''}`}><span className="nav-icon"><Icon name={icon} size={18} /></span>{label}</NavLink>)}</nav>
-    <div className="sidebar-bottom"><div className="mini-profile"><div className="avatar"><Icon name="star" size={15} /></div><div><b>{profile?.name || authUser?.displayName || appDisplayName}</b><small>{points} XP</small></div></div><div className="sync-state"><span className="status-dot" /> {t.offline}</div></div>
+    <div className="sidebar-bottom"><div className="mini-profile"><div className="avatar"><Icon name="star" size={15} /></div><div><b>{profile?.name || authUser?.displayName || appDisplayName}</b><small>{points} XP</small></div></div></div>
   </aside>
 }
 
@@ -719,7 +719,6 @@ function Quiz() {
   const [initializedSessionKey, setInitializedSessionKey] = useState('')
   const attemptKey = `${levelId}-${attemptId}`
   const sessionKey = `${moduleId}:${chapterFilter ?? ''}:${attemptKey}`
-  const awardPoints = useAppStore((s) => s.awardPoints)
   const [index, setIndex] = useState(0)
   const [choice, setChoice] = useState<number | null>(null)
   const [answered, setAnswered] = useState(false)
@@ -770,7 +769,6 @@ function Quiz() {
     if (level) useAppStore.getState().recordLevelResult(level.id, { stars, bestScorePercent: pct, bestTimeSec: totalSec })
     void useAuthStore.getState().submitLevel(level?.id ?? 'focus-session', stars, pct, totalSec, moduleId)
       .then((gain) => {
-        awardPoints(gain)
         setXpGain(gain)
       })
       .catch((error: unknown) => {
@@ -866,7 +864,7 @@ function Leaderboard() {
     setError('')
     const load = async () => {
       try {
-        const snapshot = await getDocs(query(collection(firestore, 'users'), orderBy('xp', 'desc'), limit(50)))
+        const snapshot = await getDocsFromServer(query(collection(firestore, 'users'), orderBy('xp', 'desc'), limit(50)))
         const entriesByUid = new Map<string, { uid: string; name: string; group: string; points: number; accuracy: number; stars: number; xpByModule: Record<string, number> }>()
         snapshot.docs.forEach((item) => {
           const data = item.data()

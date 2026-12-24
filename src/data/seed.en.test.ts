@@ -2,6 +2,12 @@ import { describe, expect, it } from 'vitest'
 import { seedData } from '../data/seed'
 
 describe('seed English coverage', () => {
+  it('translates the conservative oscillator question instead of copying its French prompt', () => {
+    const question = seedData.questions.find((item) => item.id === 'q-ch1-1')
+    expect(question?.prompt.en).toBe('Which equation describes the motion of a conservative harmonic oscillator?')
+    expect(question?.prompt.en).not.toBe(question?.prompt.fr)
+  })
+
   it('every question has a non-empty English prompt and explanation', () => {
     for (const q of seedData.questions) {
       expect(q.prompt.en, q.id).toBeTruthy()

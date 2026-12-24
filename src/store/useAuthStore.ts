@@ -12,7 +12,7 @@ import {
   EmailAuthProvider,
   type User
 } from 'firebase/auth'
-import { collection, deleteDoc, doc, getDoc, getDocs, increment, runTransaction, serverTimestamp, updateDoc } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDocs, increment, onSnapshot, runTransaction, serverTimestamp, updateDoc } from 'firebase/firestore'
 import { auth, firestore } from '../lib/firebase'
 import { isEnshEmail, isValidMatricule, normalizeEmail } from '../utils/identity'
 import { calculateLevelXp } from '../config/xp'
@@ -50,27 +50,46 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   profile: null,
   isAdmin: false,
   loading: true,
-  start: () => onAuthStateChanged(auth, async (user) => {
-    set({ user, loading: false })
-    if (!user) {
-      set({ profile: null, isAdmin: false })
+  start: () => {
+    let unsubscribeUser: (() => void) | undefined
+    let active = true
+    const unsubscribeAuth = onAuthStateChanged(auth, async (user) => {
+      unsubscribeUser?.()
+      unsubscribeUser = undefined
       useAppStore.getState().setPoints(0)
-      return
-    }
-    await user.reload()
-    set({ user: auth.currentUser })
-    const token = await user.getIdTokenResult()
-    set({ isAdmin: token.claims.admin === true })
-    const snapshot = await getDoc(doc(firestore, 'users', user.uid))
-    useAppStore.getState().setPoints(Number(snapshot.data()?.xp ?? 0))
-    set({ profile: snapshot.exists() ? snapshot.data() as StudentProfile : null })
-    if (snapshot.exists()) {
-      const starsByLevel = snapshot.data().starsByLevel
-      if (starsByLevel && typeof starsByLevel === 'object') {
-        useAppStore.getState().hydrateLevelStars(starsByLevel as Record<string, number>)
+      set({ user, loading: false, profile: null, isAdmin: false })
+      if (!user || !active) return
+
+      try {
+        await user.reload()
+        if (!active || auth.currentUser?.uid !== user.uid) return
+        set({ user: auth.currentUser })
+        const token = await user.getIdTokenResult()
+        if (!active || auth.currentUser?.uid !== user.uid) return
+        set({ isAdmin: token.claims.admin === true })
+        unsubscribeUser = onSnapshot(doc(firestore, 'users', user.uid), { includeMetadataChanges: true }, (snapshot) => {
+          if (!active || auth.currentUser?.uid !== user.uid || snapshot.metadata.fromCache) return
+          const data = snapshot.data()
+          useAppStore.getState().setPoints(Number(data?.xp ?? 0))
+          set({ profile: snapshot.exists() ? data as StudentProfile : null })
+          const starsByLevel = data?.starsByLevel
+          if (starsByLevel && typeof starsByLevel === 'object') {
+            useAppStore.getState().hydrateLevelStars(starsByLevel as Record<string, number>)
+          }
+        }, (error) => {
+          console.error('Failed to subscribe to the signed-in user profile:', error)
+          if (active && auth.currentUser?.uid === user.uid) useAppStore.getState().setPoints(0)
+        })
+      } catch (error) {
+        console.error('Failed to initialize the signed-in user profile:', error)
       }
+    })
+    return () => {
+      active = false
+      unsubscribeAuth()
+      unsubscribeUser?.()
     }
-  }),
+  },
   register: async ({ name, matricule = '', email, group, password, language, theme }) => {
     const normalizedEmail = normalizeEmail(email)
     if (!isEnshEmail(normalizedEmail)) throw new Error('INVALID_ENSH_EMAIL')
